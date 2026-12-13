@@ -1,4 +1,5 @@
-import type { DayWeather } from "./types";
+import "server-only";
+import type { DayWeather } from "@/lib/types";
 
 /**
  * Score de conforto QualPraia — versão 1.0.0 (função pura, sem IA).

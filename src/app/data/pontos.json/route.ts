@@ -1,4 +1,4 @@
-import { collectionDates, getRanking, ima, weather } from "@/lib/data";
+import { collectionDates, getRanking, ima, weather } from "@/server/data";
 
 export const dynamic = "force-static";
 export function GET() {

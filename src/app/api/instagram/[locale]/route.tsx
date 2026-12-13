@@ -1,8 +1,8 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
-import { instagramTexts } from "@/lib/instagram";
-import { ima } from "@/lib/data";
+import { instagramTexts } from "@/server/instagram";
+import { ima } from "@/server/data";
 import { isLocale, locales, messages } from "@/messages";
 
 export const dynamic = "force-static";

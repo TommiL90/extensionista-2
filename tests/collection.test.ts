@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { collectionRange, isSingleDate } from "@/lib/collection";
-import { collectionDates, collectionRangeText, formatDayMonth, ima } from "@/lib/data";
-import { instagramTexts } from "@/lib/instagram";
+import { collectionRange, isSingleDate } from "@/server/collection";
+import { collectionDates, collectionRangeText, formatDayMonth, ima } from "@/server/data";
+import { instagramTexts } from "@/server/instagram";
 import { messages } from "@/messages";
 
 const e = (collection_date: string | null) => ({ collection_date });

@@ -4,7 +4,7 @@ import { JsonLd } from "@/components/json-ld";
 import { StatusBadge } from "@/components/status-badge";
 import { posts } from "@/content/posts";
 import { Link } from "@/i18n/navigation";
-import { getRanking } from "@/lib/data";
+import { getRanking } from "@/server/data";
 import { pageMetadata, resolveLocale } from "@/lib/page";
 import { locales } from "@/messages";
 

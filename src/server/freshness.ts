@@ -1,4 +1,5 @@
-import type { PipelineStatus } from "./types";
+import "server-only";
+import type { PipelineStatus } from "@/lib/types";
 
 export const IMA_MAX_AGE_DAYS = 10; // relatório semanal na temporada (out–mar)
 export const WEATHER_MAX_AGE_HOURS = 12;

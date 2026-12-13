@@ -1,8 +1,8 @@
 import { CloudRain, Wind } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import type { RankedPoint } from "@/lib/ranking";
+import type { RankedPoint } from "@/server/ranking";
 import { htmlLang, type Locale, type Messages } from "@/messages";
-import { formatDate } from "@/lib/data";
+import { formatDate } from "@/server/data";
 import { GustBadge, StatusBadge } from "./status-badge";
 
 export function TopCard({ r, rank, locale, m }: { r: RankedPoint; rank: number; locale: Locale; m: Messages }) {

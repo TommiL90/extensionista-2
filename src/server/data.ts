@@ -1,3 +1,4 @@
+import "server-only";
 import pointsJson from "../../data/points.json";
 import imaJson from "../../data/ima-snapshot.json";
 import weatherJson from "../../data/weather.json";
@@ -6,7 +7,7 @@ import trafficJson from "../../data/traffic-peaks.json";
 import { rankDay } from "./ranking";
 import { computeFreshness, todayInFloripa } from "./freshness";
 import { collectionRange, isSingleDate, type CollectionRange } from "./collection";
-import type { ImaSnapshot, PipelineStatus, Point, WeatherSnapshot } from "./types";
+import type { ImaSnapshot, PipelineStatus, Point, WeatherSnapshot } from "@/lib/types";
 import { fmt, type Messages } from "@/messages";
 
 export const points = pointsJson as Point[];

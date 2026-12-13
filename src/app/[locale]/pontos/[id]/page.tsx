@@ -4,8 +4,8 @@ import { FreshnessBar } from "@/components/freshness-bar";
 import { JsonLd } from "@/components/json-ld";
 import { GustBadge, StatusBadge } from "@/components/status-badge";
 import { Link } from "@/i18n/navigation";
-import { SITE_URL, formatDate, getRanking, points, traffic, weather, weekday } from "@/lib/data";
-import { comfortScore, WEIGHTS } from "@/lib/score";
+import { SITE_URL, formatDate, getRanking, points, traffic, weather, weekday } from "@/server/data";
+import { comfortScore, WEIGHTS } from "@/server/score";
 import { pageMetadata, resolveLocale } from "@/lib/page";
 import { htmlLang, locales } from "@/messages";
 

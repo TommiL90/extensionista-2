@@ -1,9 +1,10 @@
+import "server-only";
 /**
  * Parser determinístico do relatório PDF de balneabilidade do IMA/SC.
  * Recebe o texto extraído do PDF e devolve os pontos de Florianópolis.
  * Fail-closed: lança erro se a estrutura esperada não for encontrada.
  */
-export type Condition = "PROPRIA" | "IMPROPRIA" | "SUSPENSO";
+import type { Condition } from "@/lib/types";
 
 export interface ParsedPoint {
   point_number: number;

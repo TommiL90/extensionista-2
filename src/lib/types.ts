@@ -1,5 +1,4 @@
-import type { Condition } from "./ima-parser";
-export type { Condition };
+export type Condition = "PROPRIA" | "IMPROPRIA" | "SUSPENSO";
 export type Zone = "norte" | "leste" | "sul" | "centro";
 
 export interface Point {

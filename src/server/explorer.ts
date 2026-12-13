@@ -1,3 +1,4 @@
+import "server-only";
 import type { ExplorerLabels, ExplorerPoint } from "@/components/beach-explorer";
 import type { RankingResult } from "./ranking";
 import { htmlLang, type Locale, type Messages } from "@/messages";

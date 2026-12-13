@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { posts } from "@/content/posts";
-import { SITE_URL, ima, points, weather } from "@/lib/data";
+import { SITE_URL, ima, points, weather } from "@/server/data";
 import { locales } from "@/messages";
 
 export default function sitemap(): MetadataRoute.Sitemap {

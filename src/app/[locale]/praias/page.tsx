@@ -1,7 +1,7 @@
 import { BeachExplorer } from "@/components/beach-explorer";
 import { FreshnessBar } from "@/components/freshness-bar";
-import { getRanking } from "@/lib/data";
-import { explorerData } from "@/lib/explorer";
+import { getRanking } from "@/server/data";
+import { explorerData } from "@/server/explorer";
 import { pageMetadata, resolveLocale, type LocaleParams } from "@/lib/page";
 import { fmt } from "@/messages";
 

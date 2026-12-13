@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { comfortScore, waterSubscore, WEIGHTS } from "@/lib/score";
-import { buildTop5, rankDay } from "@/lib/ranking";
+import { comfortScore, waterSubscore, WEIGHTS } from "@/server/score";
+import { buildTop5, rankDay } from "@/server/ranking";
 import type { DayWeather, Point, PointWeather, SanitaryEntry } from "@/lib/types";
 
 const day = (o: Partial<DayWeather> = {}): DayWeather => ({ date: "2026-12-14", temp_max: 28, apparent_mean: 27, wind_mean: 8, wind_dir: 90, gust_max: 18, precip_sum: 0, precip_prob_max: 0, cloud_mean: 0, uv_max: 8, weather_code: 0, ...o });

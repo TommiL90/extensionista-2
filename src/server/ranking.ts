@@ -1,5 +1,6 @@
+import "server-only";
 import { comfortScore, GUST_WARNING_KMH, type ScoreBreakdown } from "./score";
-import type { DayWeather, Point, PointWeather, SanitaryEntry, Zone } from "./types";
+import type { DayWeather, Point, PointWeather, SanitaryEntry, Zone } from "@/lib/types";
 
 export interface RankedPoint {
   point: Point;

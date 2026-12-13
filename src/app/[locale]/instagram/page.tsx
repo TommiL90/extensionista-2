@@ -1,4 +1,4 @@
-import { instagramTexts } from "@/lib/instagram";
+import { instagramTexts } from "@/server/instagram";
 import { pageMetadata, resolveLocale, type LocaleParams } from "@/lib/page";
 
 export async function generateMetadata({ params }: LocaleParams) {

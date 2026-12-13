@@ -1,4 +1,4 @@
-import { getFreshness, ima, status, weather } from "@/lib/data";
+import { getFreshness, ima, status, weather } from "@/server/data";
 
 export const dynamic = "force-dynamic";
 export function GET() {

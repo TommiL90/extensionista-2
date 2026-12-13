@@ -5,8 +5,8 @@ import { JsonLd } from "@/components/json-ld";
 import { TopCard } from "@/components/point-card";
 import { posts } from "@/content/posts";
 import { Link } from "@/i18n/navigation";
-import { SITE_URL, collectionDates, formatDate, getRanking, ima, weather } from "@/lib/data";
-import { explorerData } from "@/lib/explorer";
+import { SITE_URL, collectionDates, formatDate, getRanking, ima, weather } from "@/server/data";
+import { explorerData } from "@/server/explorer";
 import { pageMetadata, resolveLocale, type LocaleParams } from "@/lib/page";
 import { fmt, htmlLang } from "@/messages";
 

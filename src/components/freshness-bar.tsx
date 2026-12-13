@@ -1,5 +1,5 @@
 import { Clock } from "lucide-react";
-import { collectionRangeText, formatDateTime, getFreshness, ima, weather } from "@/lib/data";
+import { collectionRangeText, formatDateTime, getFreshness, ima, weather } from "@/server/data";
 import { fmt, htmlLang, type Locale, type Messages } from "@/messages";
 
 export function FreshnessBar({ locale, m }: { locale: Locale; m: Messages }) {

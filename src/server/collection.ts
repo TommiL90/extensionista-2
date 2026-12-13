@@ -1,4 +1,5 @@
-import type { SanitaryEntry } from "./types";
+import "server-only";
+import type { SanitaryEntry } from "@/lib/types";
 
 export interface CollectionRange { from: string; to: string }
 

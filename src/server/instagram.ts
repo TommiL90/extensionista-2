@@ -1,3 +1,4 @@
+import "server-only";
 import { collectionRange, isSingleDate } from "./collection";
 import { formatDate, formatDayMonth, getRanking } from "./data";
 import { fmt, htmlLang, messages, type Locale } from "@/messages";

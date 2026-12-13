@@ -8,8 +8,8 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { extractText, getDocumentProxy } from "unpdf";
-import { parseImaReportText } from "../src/lib/ima-parser";
-import { slugify, zoneForBeach } from "../src/lib/zones";
+import { parseImaReportText } from "../src/server/ima-parser";
+import { slugify, zoneForBeach } from "../src/server/zones";
 import type { DayWeather, ImaSnapshot, PipelineStatus, Point, PointWeather, SanitaryEntry, WeatherSnapshot } from "../src/lib/types";
 
 const IMA = "https://balneabilidade.ima.sc.gov.br/";

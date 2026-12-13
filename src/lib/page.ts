@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
-import { SITE_URL } from "./data";
+import { SITE_URL } from "@/server/data";
 import { isLocale, locales, messages, ogLocale, type Locale } from "@/messages";
 
 export type LocaleParams = { params: Promise<{ locale: string }> };

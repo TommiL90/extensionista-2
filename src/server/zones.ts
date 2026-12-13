@@ -1,4 +1,5 @@
-import type { Zone } from "./types";
+import "server-only";
+import type { Zone } from "@/lib/types";
 
 /** Zona aproximada por praia (curadoria manual a partir do nome do balneário do IMA). */
 const RULES: [RegExp, Zone][] = [

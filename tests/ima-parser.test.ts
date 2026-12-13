@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { parseImaReportText } from "@/lib/ima-parser";
-import { computeFreshness } from "@/lib/freshness";
+import { parseImaReportText } from "@/server/ima-parser";
+import { computeFreshness } from "@/server/freshness";
 
 const text = readFileSync(new URL("./fixtures/ima-relatorio-2-2026-12-11.txt", import.meta.url), "utf8");
 

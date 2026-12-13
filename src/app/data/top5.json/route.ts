@@ -1,5 +1,5 @@
-import { SITE_URL, collectionDates, getRanking, ima, weather } from "@/lib/data";
-import { SCORE_VERSION } from "@/lib/score";
+import { SITE_URL, collectionDates, getRanking, ima, weather } from "@/server/data";
+import { SCORE_VERSION } from "@/server/score";
 
 export const dynamic = "force-static";
 export function GET() {

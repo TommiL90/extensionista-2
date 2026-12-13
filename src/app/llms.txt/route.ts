@@ -1,4 +1,4 @@
-import { SITE_URL, collectionRangeText, formatDate, getRanking, ima, weather } from "@/lib/data";
+import { SITE_URL, collectionRangeText, formatDate, getRanking, ima, weather } from "@/server/data";
 import { messages } from "@/messages";
 
 export const dynamic = "force-static";

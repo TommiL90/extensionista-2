@@ -1,7 +1,7 @@
 import { JsonLd } from "@/components/json-ld";
-import { ima } from "@/lib/data";
+import { ima } from "@/server/data";
 import { pageMetadata, resolveLocale, type LocaleParams } from "@/lib/page";
-import { SCORE_VERSION, WEIGHTS } from "@/lib/score";
+import { SCORE_VERSION, WEIGHTS } from "@/server/score";
 import { fmt } from "@/messages";
 
 export async function generateMetadata({ params }: LocaleParams) {
