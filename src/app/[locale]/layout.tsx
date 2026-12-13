@@ -1,3 +1,5 @@
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { Onest, Unbounded } from "next/font/google";
@@ -25,6 +27,8 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
         <main id="conteudo" className="mx-auto max-w-6xl px-4 py-6">{children}</main>
         <SiteFooter locale={locale} m={m} />
         <SwRegister />
+        <Analytics />
+        <SpeedInsights />
         </NextIntlClientProvider>
       </body>
     </html>

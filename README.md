@@ -76,7 +76,8 @@ Automático: `.github/workflows/refresh-data.yml` roda a cada 3 h, executa os te
 2. O `vercel.json` já define `bunVersion: "1.x"` (runtime Bun da Vercel), `bun install` e `bun run build`.
 3. Variáveis de ambiente: `NEXT_PUBLIC_SITE_URL` (URL final) e `NEXT_PUBLIC_FEEDBACK_FORM_URL` (Google Form).
 4. **Firewall → Bot Management:** desativar o bloqueio de "AI bots" para que ChatGPT, Claude, Gemini e Perplexity possam ler o site. Testar: `curl -A "GPTBot" -I https://SEU-DOMINIO/pt` deve responder 200.
-5. Depois de publicar: Google Search Console e Bing Webmaster Tools com o `/sitemap.xml`.
+5. **Analytics:** depois do primeiro deploy, ativar **Web Analytics** e **Speed Insights** no dashboard do projeto na Vercel (aba Analytics e aba Speed Insights, botão Enable). O código já inclui os componentes de Analytics e Speed Insights; o service worker não intercepta as rotas /_vercel/.
+6. Depois de publicar: Google Search Console e Bing Webmaster Tools com o `/sitemap.xml`.
 
 ## Registro de acessos (evidência III)
 Não há persistência própria (sem banco, sem login). Para prints de fluxo de dados use o Vercel Web Analytics ou o painel do Google Forms; ver `docs/EXPERIENCIA.md`.
