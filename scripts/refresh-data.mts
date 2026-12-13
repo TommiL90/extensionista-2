@@ -1,0 +1,136 @@
+/**
+ * Pipeline de dados QualPraia (sem IA). Uso: npm run data:refresh [-- --only=weather|ima]
+ * 1) IMA/SC: relatório PDF mais recente (condição + data) + payload JSON do mapa oficial (coordenadas)
+ *    + análises por ponto (E. coli das últimas 5 coletas).
+ * 2) Open-Meteo: previsão horária nas coordenadas de cada ponto, agregada por dia (9h–17h).
+ * Fail-closed: se algo falhar, mantém o último snapshot válido e registra o erro em data/status.json.
+ */
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { extractText, getDocumentProxy } from "unpdf";
+import { parseImaReportText } from "../src/lib/ima-parser";
+import { slugify, zoneForBeach } from "../src/lib/zones";
+import type { DayWeather, ImaSnapshot, PipelineStatus, Point, PointWeather, SanitaryEntry, WeatherSnapshot } from "../src/lib/types";
+
+const IMA = "https://balneabilidade.ima.sc.gov.br/";
+const DATA = new URL("../data/", import.meta.url);
+const read = <T>(f: string, fb: T): T => (existsSync(new URL(f, DATA)) ? JSON.parse(readFileSync(new URL(f, DATA), "utf8")) : fb);
+const write = (f: string, v: unknown) => writeFileSync(new URL(f, DATA), JSON.stringify(v, null, 2) + "\n");
+const log = (...a: unknown[]) => console.log("[pipeline]", ...a);
+const now = new Date().toISOString();
+const only = process.argv.find((a) => a.startsWith("--only="))?.split("=")[1];
+
+async function post<T>(path: string, body: Record<string, string> = {}): Promise<T> {
+  const r = await fetch(IMA + path, { method: "POST", body: new URLSearchParams(body) });
+  if (!r.ok) throw new Error(path + " HTTP " + r.status);
+  return r.json() as Promise<T>;
+}
+
+interface MapaItem { CODIGO: string; MUNICIPIO: string; PONTO_NOME: string; BALNEARIO: string; LOCALIZACAO: string; LATITUDE: string; LONGITUDE: string; ULTIMA_COLETA: string; CONDICAO: string }
+interface Analise { DATA: string; CONDICAO: string; CHUVA: string; RESULTADO: string }
+
+async function refreshIma(): Promise<void> {
+  const lista = (await (await fetch(IMA + "relatorio/lista")).json()) as { NUMERO: string; DATA_RELATORIO: string }[];
+  const latest = lista.map((l) => l.DATA_RELATORIO).sort().at(-1);
+  if (!latest) throw new Error("Lista de relatórios vazia");
+  const pdfUrl = IMA + "relatorio/downloadPDF/" + latest;
+  const pdfRes = await fetch(pdfUrl);
+  if (!pdfRes.ok) throw new Error("PDF HTTP " + pdfRes.status);
+  const buf = new Uint8Array(await pdfRes.arrayBuffer());
+  const { text } = await extractText(await getDocumentProxy(buf), { mergePages: true });
+  const report = parseImaReportText(text);
+  log("relatório", report.report_number, report.report_date, report.points.length, "pontos");
+
+  const mapa = (await post<MapaItem[]>("relatorio/mapa")).filter((m) => /^Florian/i.test(m.MUNICIPIO));
+  const byNumber = new Map(mapa.map((m) => [Number(m.PONTO_NOME.replace(/\D/g, "")), m]));
+  const wanted = [...report.points.map((p) => p.point_number), ...report.suspended];
+  const missing = wanted.filter((n) => !byNumber.has(n));
+  if (missing.length) throw new Error("Pontos do PDF sem marcador no mapa: " + missing.join(","));
+
+  const points: Point[] = [];
+  const entries: SanitaryEntry[] = [];
+  for (const n of wanted.sort((a, b) => a - b)) {
+    const m = byNumber.get(n)!;
+    const lat = Number(m.LATITUDE), lon = Number(m.LONGITUDE);
+    if (!(lat < -27.35 && lat > -27.85 && lon < -48.35 && lon > -48.65)) throw new Error("Ponto " + n + " fora de Florianópolis");
+    points.push({
+      point_id: n, beach_id: slugify(m.BALNEARIO), beach_name: m.BALNEARIO, reference: m.LOCALIZACAO,
+      municipality: "Florianópolis", zone: zoneForBeach(m.BALNEARIO), latitude: lat, longitude: lon,
+      coord_source: "ima_map_payload", coord_precision_m: null, coord_reviewed_at: now.slice(0, 10),
+      coord_notes: "Lida do payload JSON do mapa público do IMA (relatorio/mapa). Não é coordenada oficial publicada no PDF.",
+    });
+    const parsed = report.points.find((p) => p.point_number === n);
+    let history: SanitaryEntry["history"] = [];
+    try {
+      const a = await post<Analise[]>("relatorio/analisesPonto", { codigo: m.CODIGO });
+      history = a.slice(0, 5).map((x) => ({
+        date: x.DATA.split("/").reverse().join("-"), e_coli: /^\d+(\.\d+)?$/.test(x.RESULTADO) ? Number(x.RESULTADO) : null,
+        condition: x.CONDICAO, rain: x.CHUVA || null,
+      }));
+    } catch (e) { log("sem análises para ponto", n, String(e)); }
+    const last = history.find((h) => h.date === parsed?.collection_date);
+    entries.push({
+      point_id: n, condition: parsed ? parsed.condition : "SUSPENSO",
+      collection_date: parsed?.collection_date ?? null, e_coli: last?.e_coli ?? null, history,
+    });
+  }
+  const hash = createHash("sha256").update(JSON.stringify(entries)).digest("hex").slice(0, 16);
+  const snap: ImaSnapshot = { report_number: report.report_number, report_date: report.report_date, source_url: pdfUrl, fetched_at: now, hash, entries };
+  write("points.json", points);
+  write("ima-snapshot.json", snap);
+  log("IMA ok", points.length, "pontos, hash", hash);
+}
+
+const HOURLY = ["temperature_2m", "apparent_temperature", "wind_speed_10m", "wind_direction_10m", "wind_gusts_10m", "precipitation", "precipitation_probability", "cloud_cover", "uv_index", "weather_code"];
+
+async function refreshWeather(): Promise<void> {
+  const points = read<Point[]>("points.json", []);
+  if (!points.length) throw new Error("data/points.json vazio");
+  const out: PointWeather[] = [];
+  for (let i = 0; i < points.length; i += 43) {
+    const batch = points.slice(i, i + 43);
+    const url = "https://api.open-meteo.com/v1/forecast?" + new URLSearchParams({
+      latitude: batch.map((p) => p.latitude).join(","), longitude: batch.map((p) => p.longitude).join(","),
+      hourly: HOURLY.join(","), timezone: "America/Sao_Paulo", forecast_days: "6", cell_selection: "sea", wind_speed_unit: "kmh",
+    });
+    const r = await fetch(url);
+    if (!r.ok) throw new Error("Open-Meteo HTTP " + r.status + " " + (await r.text()).slice(0, 200));
+    const json = (await r.json()) as any[];
+    const arr = Array.isArray(json) ? json : [json];
+    if (arr.length !== batch.length) throw new Error("Open-Meteo devolveu " + arr.length + " de " + batch.length);
+    arr.forEach((res, k) => out.push({ point_id: batch[k].point_id, grid_latitude: res.latitude, grid_longitude: res.longitude, days: aggregate(res.hourly) }));
+  }
+  const snap: WeatherSnapshot = { fetched_at: now, cell_selection: "sea", model_note: "Open-Meteo best_match; grade de ~9–11 km; agregação 9h–17h (America/Sao_Paulo).", points: out };
+  write("weather.json", snap);
+  log("clima ok", out.length, "pontos; células distintas:", new Set(out.map((o) => o.grid_latitude + "," + o.grid_longitude)).size);
+}
+
+const mean = (a: number[]) => (a.length ? a.reduce((s, v) => s + v, 0) / a.length : 0);
+const r1 = (n: number) => Math.round(n * 10) / 10;
+function aggregate(h: Record<string, (number | null)[]> & { time: string[] }): DayWeather[] {
+  const days = new Map<string, number[]>();
+  h.time.forEach((t, i) => { const hr = Number(t.slice(11, 13)); if (hr >= 9 && hr <= 17) { const d = t.slice(0, 10); days.set(d, [...(days.get(d) ?? []), i]); } });
+  const v = (k: string, idx: number[]) => idx.map((i) => h[k][i]).filter((x): x is number => x != null);
+  return [...days.entries()].map(([date, idx]) => {
+    const codes = v("weather_code", idx);
+    return {
+      date, temp_max: r1(Math.max(...v("temperature_2m", idx))), apparent_mean: r1(mean(v("apparent_temperature", idx))),
+      wind_mean: r1(mean(v("wind_speed_10m", idx))), wind_dir: Math.round(mean(v("wind_direction_10m", idx))),
+      gust_max: r1(Math.max(...v("wind_gusts_10m", idx))), precip_sum: r1(v("precipitation", idx).reduce((s, x) => s + x, 0)),
+      precip_prob_max: Math.max(0, ...v("precipitation_probability", idx)), cloud_mean: Math.round(mean(v("cloud_cover", idx))),
+      uv_max: r1(Math.max(0, ...v("uv_index", idx))), weather_code: codes.length ? Math.max(...codes) : 0,
+    };
+  });
+}
+
+const status = read<PipelineStatus>("status.json", {
+  ima: { ok: false, last_attempt_at: now, last_success_at: null, error: null },
+  weather: { ok: false, last_attempt_at: now, last_success_at: null, error: null },
+});
+for (const [key, fn] of [["ima", refreshIma], ["weather", refreshWeather]] as const) {
+  if (only && only !== key) continue;
+  status[key].last_attempt_at = now;
+  try { await fn(); Object.assign(status[key], { ok: true, last_success_at: now, error: null }); }
+  catch (e) { log("FALHA", key, String(e)); Object.assign(status[key], { ok: false, error: String(e) }); process.exitCode = 0; }
+}
+write("status.json", status);
