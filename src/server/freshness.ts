@@ -2,7 +2,7 @@ import "server-only";
 import type { PipelineStatus } from "@/lib/types";
 
 export const IMA_MAX_AGE_DAYS = 10; // relatório semanal na temporada (out–mar)
-export const WEATHER_MAX_AGE_HOURS = 12;
+export const WEATHER_MAX_AGE_HOURS = 20; // atualização 2×/dia (07:00 e 12:00); maior intervalo normal = 12:00 → 07:00 (19 h)
 
 export interface Freshness { imaStale: boolean; weatherStale: boolean }
 

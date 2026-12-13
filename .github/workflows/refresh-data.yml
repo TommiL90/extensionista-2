@@ -2,7 +2,8 @@ name: Atualizar dados (IMA + Open-Meteo)
 
 on:
   schedule:
-    - cron: "15 */3 * * *" # a cada 3 horas (UTC)
+    - cron: "0 10 * * *" # 07:00 America/Sao_Paulo (UTC-3)
+    - cron: "0 15 * * *" # 12:00 America/Sao_Paulo (UTC-3)
   workflow_dispatch:
 
 permissions:

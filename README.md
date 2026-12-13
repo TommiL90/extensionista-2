@@ -67,9 +67,9 @@ Next.js roda sobre o runtime do Bun (`bun --bun`) em dev, build e start.
 ## Atualizar os dados
 ```bash
 bun run data:refresh               # IMA + clima
-bun scripts/refresh-data.ts --only=weather
+bun --conditions=react-server scripts/refresh-data.ts --only=weather
 ```
-Automático: `.github/workflows/refresh-data.yml` roda a cada 3 h, executa os testes e faz commit de `data/` se algo mudou (a Vercel publica a nova versão).
+Automático: `.github/workflows/refresh-data.yml` roda duas vezes por dia, às 07:00 e às 12:00 (horário de Brasília, UTC-3; crons 0 10 * * * e 0 15 * * * em UTC), executa os testes e faz commit de `data/` se algo mudou (a Vercel publica a nova versão).
 
 ## Deploy na Vercel
 1. Importar o repositório `TommiL90/extensionista-2` em vercel.com (plano Hobby, gratuito).
