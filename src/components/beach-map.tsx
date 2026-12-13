@@ -24,7 +24,7 @@ export function BeachMap({ points, labels, locale, highlight }: { points: Explor
               <div className="space-y-1.5 text-sm">
                 <p className="font-bold">{p.beach} · {labels.point} {p.id}</p>
                 <p className="font-semibold">{labels.status[p.condition]}</p>
-                {p.collection && <p>{labels.collection}: {p.collection.split("-").reverse().join("/")}</p>}
+                {p.collection && <p>{labels.collection}: {p.collectionLabel ?? p.collection.split("-").reverse().join("/")}</p>}
                 <p className="flex flex-wrap gap-2 pt-1">
                   <a className="underline" href={"/" + locale + "/pontos/" + p.id}>{labels.details}</a>
                   <a className="underline" href={wazeUrl(p.lat, p.lng)} target="_blank" rel="noopener">{labels.waze}</a>

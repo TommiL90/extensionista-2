@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/json-ld";
 import { TopCard } from "@/components/point-card";
 import { posts } from "@/content/posts";
 import { Link } from "@/i18n/navigation";
-import { SITE_URL, formatDate, getRanking, ima, weather } from "@/lib/data";
+import { SITE_URL, collectionDates, formatDate, getRanking, ima, weather } from "@/lib/data";
 import { explorerData } from "@/lib/explorer";
 import { pageMetadata, resolveLocale, type LocaleParams } from "@/lib/page";
 import { fmt, htmlLang } from "@/messages";
@@ -19,14 +19,16 @@ export default async function Home({ params }: LocaleParams) {
   const { locale, m } = await resolveLocale(params);
   const lang = htmlLang[locale];
   const rank = getRanking();
-  const { points, labels } = explorerData(rank, m);
+  const { points, labels } = explorerData(rank, m, locale);
+  const c = collectionDates();
+  const coverage = c ? (c.from === c.to ? c.from : c.from + "/" + c.to) : ima.report_date;
   const answer = fmt(m.answer, { date: formatDate(rank.date, lang), list: rank.top.map((t) => t.point.beach_name).join(", ") });
   return (
     <div className="space-y-10">
       <JsonLd data={[
         { "@context": "https://schema.org", "@type": "WebSite", name: "QualPraia", url: SITE_URL + "/" + locale, inLanguage: lang, description: m.metaDescription, publisher: { "@type": "Organization", name: "QualPraia", url: SITE_URL, logo: SITE_URL + "/brand/logo-icon.svg", sameAs: ["https://github.com/TommiL90/extensionista-2"] } },
         { "@context": "https://schema.org", "@type": "WebPage", name: m.top5Title, dateModified: weather.fetched_at, inLanguage: lang, about: { "@type": "Place", name: "Florianópolis, SC, Brasil" } },
-        { "@context": "https://schema.org", "@type": "Dataset", name: "QualPraia — balneabilidade IMA/SC + previsão Open-Meteo (Florianópolis)", description: m.methodText, creator: [{ "@type": "Organization", name: "IMA/SC" }, { "@type": "Organization", name: "QualPraia" }], temporalCoverage: ima.report_date, license: "https://creativecommons.org/licenses/by/4.0/", distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: SITE_URL + "/data/pontos.json" }, { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: SITE_URL + "/data/top5.json" }] },
+        { "@context": "https://schema.org", "@type": "Dataset", name: "QualPraia — balneabilidade IMA/SC + previsão Open-Meteo (Florianópolis)", description: m.methodText, creator: [{ "@type": "Organization", name: "IMA/SC" }, { "@type": "Organization", name: "QualPraia" }], temporalCoverage: coverage, license: "https://creativecommons.org/licenses/by/4.0/", distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: SITE_URL + "/data/pontos.json" }, { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: SITE_URL + "/data/top5.json" }] },
       ]} />
       <section aria-labelledby="hero" className="space-y-3">
         <h1 id="hero" className="text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl">{m.tagline}</h1>

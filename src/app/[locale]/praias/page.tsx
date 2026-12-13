@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: LocaleParams) {
 export default async function Praias({ params }: LocaleParams) {
   const { locale, m } = await resolveLocale(params);
   const rank = getRanking();
-  const { points, labels } = explorerData(rank, m);
+  const { points, labels } = explorerData(rank, m, locale);
   const p = points.filter((x) => x.condition === "PROPRIA").length, i = points.filter((x) => x.condition === "IMPROPRIA").length;
   return (
     <div className="space-y-4">

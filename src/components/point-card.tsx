@@ -1,7 +1,8 @@
 import { CloudRain, Wind } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import type { RankedPoint } from "@/lib/ranking";
-import type { Locale, Messages } from "@/messages";
+import { htmlLang, type Locale, type Messages } from "@/messages";
+import { formatDate } from "@/lib/data";
 import { GustBadge, StatusBadge } from "./status-badge";
 
 export function TopCard({ r, rank, locale, m }: { r: RankedPoint; rank: number; locale: Locale; m: Messages }) {
@@ -13,6 +14,7 @@ export function TopCard({ r, rank, locale, m }: { r: RankedPoint; rank: number; 
           <Link href={"/pontos/" + r.point.point_id} locale={locale} className="after:absolute after:inset-0 focus-visible:outline-none">{r.point.beach_name}</Link>
         </h3>
         <p className="text-sm text-muted-foreground">{m.point} {r.point.point_id} · {m.zones[r.point.zone]}</p>
+        <p className="text-sm text-muted-foreground">{m.collection}: {r.sanitary.collection_date ? <time dateTime={r.sanitary.collection_date}>{formatDate(r.sanitary.collection_date, htmlLang[locale])}</time> : m.notAvailable}</p>
         <div className="flex flex-wrap gap-1.5"><StatusBadge condition={r.sanitary.condition} label={m.status[r.sanitary.condition]} />{r.gustWarning && <GustBadge label={m.gust} />}</div>
         {r.day && (
           <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm">

@@ -5,7 +5,9 @@ import statusJson from "../../data/status.json";
 import trafficJson from "../../data/traffic-peaks.json";
 import { rankDay } from "./ranking";
 import { computeFreshness, todayInFloripa } from "./freshness";
+import { collectionRange, isSingleDate, type CollectionRange } from "./collection";
 import type { ImaSnapshot, PipelineStatus, Point, WeatherSnapshot } from "./types";
+import { fmt, type Messages } from "@/messages";
 
 export const points = pointsJson as Point[];
 export const ima = imaJson as unknown as ImaSnapshot;
@@ -30,6 +32,25 @@ export function getFreshness(now = new Date()) {
 }
 
 export const latestCollection = () => ima.entries.map((e) => e.collection_date).filter(Boolean).sort().at(-1) as string;
+
+/** Menor e maior data de coleta entre os pontos (cada ponto com sua própria última coleta). */
+export const collectionDates = (): CollectionRange | null => collectionRange(ima.entries);
+
+/** "dd/mm" localizado, para intervalos de coleta. */
+export function formatDayMonth(iso: string, locale: string) {
+  // alguns idiomas (es) ignoram "2-digit"; força zero à esquerda para ficar "07/12"
+  return new Intl.DateTimeFormat(locale, { day: "2-digit", month: "2-digit", timeZone: "UTC" })
+    .formatToParts(new Date(iso + "T12:00:00Z"))
+    .map((p) => (p.type === "day" || p.type === "month" ? p.value.padStart(2, "0") : p.value))
+    .join("");
+}
+
+/** Texto do intervalo: data única se todos os pontos coincidem, senão "Coletas de X a Y". */
+export function collectionRangeText(m: Messages, locale: string, range: CollectionRange | null = collectionDates()): string {
+  if (!range) return m.notAvailable;
+  if (isSingleDate(range)) return fmt(m.collectionSingle, { date: formatDate(range.from, locale) });
+  return fmt(m.collectionRange, { from: formatDayMonth(range.from, locale), to: formatDayMonth(range.to, locale) });
+}
 
 export function formatDate(iso: string, locale: string) {
   return new Intl.DateTimeFormat(locale, { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" }).format(new Date(iso + "T12:00:00Z"));

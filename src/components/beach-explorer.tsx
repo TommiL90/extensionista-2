@@ -6,7 +6,9 @@ import type { Condition, Zone } from "@/lib/types";
 import type { Locale } from "@/messages";
 import { StatusBadge } from "./status-badge";
 
-export interface ExplorerPoint { id: number; beach: string; reference: string; zone: Zone; lat: number; lng: number; condition: Condition; collection: string | null; score: number | null; rank: number | null }
+export interface ExplorerPoint { id: number; beach: string; reference: string; zone: Zone; lat: number; lng: number; condition: Condition; collection: string | null; collectionLabel?: string | null; score: number | null; rank: number | null }
+
+const displayDate = (p: ExplorerPoint) => p.collectionLabel ?? p.collection?.split("-").reverse().join("/") ?? null;
 export interface ExplorerLabels { list: string; map: string; all: string; zones: Record<Zone, string>; status: Record<Condition, string>; point: string; score: string; collection: string; details: string; waze: string; gmaps: string; directions: string }
 
 const BeachMap = dynamic(() => import("./beach-map").then((m) => m.BeachMap), { ssr: false, loading: () => <div className="h-full w-full animate-pulse rounded-2xl bg-muted" /> });
@@ -34,6 +36,7 @@ export function BeachExplorer({ points, labels, locale, defaultView = "list", de
               <div className="min-w-0">
                 <Link href={"/pontos/" + p.id} locale={locale} className="font-semibold underline-offset-2 hover:underline">{p.beach}</Link>
                 <p className="text-sm text-muted-foreground">{labels.point} {p.id} · {labels.zones[p.zone]}{p.score != null ? " · " + labels.score + " " + p.score : ""}</p>
+                {p.collection && <p className="text-sm text-muted-foreground">{labels.collection}: <time dateTime={p.collection}>{displayDate(p)}</time></p>}
               </div>
               <StatusBadge condition={p.condition} label={labels.status[p.condition]} />
             </li>
