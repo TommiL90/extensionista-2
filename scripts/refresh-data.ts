@@ -81,6 +81,7 @@ async function refreshIma(): Promise<void> {
   log("IMA ok", points.length, "pontos, hash", hash);
 }
 
+type OpenMeteoResponse = { latitude: number; longitude: number; hourly: Record<string, (number | null)[]> & { time: string[] } };
 const HOURLY = ["temperature_2m", "apparent_temperature", "wind_speed_10m", "wind_direction_10m", "wind_gusts_10m", "precipitation", "precipitation_probability", "cloud_cover", "uv_index", "weather_code"];
 
 async function refreshWeather(): Promise<void> {
@@ -95,8 +96,8 @@ async function refreshWeather(): Promise<void> {
     });
     const r = await fetch(url);
     if (!r.ok) throw new Error("Open-Meteo HTTP " + r.status + " " + (await r.text()).slice(0, 200));
-    const json = (await r.json()) as any[];
-    const arr = Array.isArray(json) ? json : [json];
+    const json = (await r.json()) as OpenMeteoResponse | OpenMeteoResponse[];
+    const arr: OpenMeteoResponse[] = Array.isArray(json) ? json : [json];
     if (arr.length !== batch.length) throw new Error("Open-Meteo devolveu " + arr.length + " de " + batch.length);
     arr.forEach((res, k) => out.push({ point_id: batch[k].point_id, grid_latitude: res.latitude, grid_longitude: res.longitude, days: aggregate(res.hourly) }));
   }
