@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-13T23:28:48.472Z",
+  "fetched_at": "2026-12-13T23:40:41.436Z",
   "cell_selection": "sea",
   "model_note": "Open-Meteo best_match; grade de ~9–11 km; agregação 9h–17h (America/Sao_Paulo).",
   "points": [
@@ -31,7 +31,7 @@
           "precip_sum": 3.6,
           "precip_prob_max": 54,
           "cloud_mean": 98,
-          "uv_max": 8.3,
+          "uv_max": 7.7,
           "weather_code": 81
         },
         {
@@ -44,7 +44,7 @@
           "precip_sum": 1.7,
           "precip_prob_max": 70,
           "cloud_mean": 97,
-          "uv_max": 5.9,
+          "uv_max": 4.7,
           "weather_code": 53
         },
         {
@@ -57,7 +57,7 @@
           "precip_sum": 17.6,
           "precip_prob_max": 65,
           "cloud_mean": 97,
-          "uv_max": 8.8,
+          "uv_max": 7.7,
           "weather_code": 81
         },
         {
@@ -70,7 +70,7 @@
           "precip_sum": 0,
           "precip_prob_max": 4,
           "cloud_mean": 13,
-          "uv_max": 9.1,
+          "uv_max": 9.3,
           "weather_code": 1
         },
         {
@@ -83,7 +83,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 27,
-          "uv_max": 9.7,
+          "uv_max": 9.5,
           "weather_code": 45
         }
       ]
@@ -116,7 +116,7 @@
           "precip_sum": 3.6,
           "precip_prob_max": 54,
           "cloud_mean": 98,
-          "uv_max": 8.3,
+          "uv_max": 7.7,
           "weather_code": 81
         },
         {
@@ -129,7 +129,7 @@
           "precip_sum": 1.7,
           "precip_prob_max": 70,
           "cloud_mean": 97,
-          "uv_max": 5.9,
+          "uv_max": 4.7,
           "weather_code": 53
         },
         {
@@ -142,7 +142,7 @@
           "precip_sum": 17.6,
           "precip_prob_max": 65,
           "cloud_mean": 97,
-          "uv_max": 8.8,
+          "uv_max": 7.7,
           "weather_code": 81
         },
         {
@@ -155,7 +155,7 @@
           "precip_sum": 0,
           "precip_prob_max": 4,
           "cloud_mean": 13,
-          "uv_max": 9.1,
+          "uv_max": 9.3,
           "weather_code": 1
         },
         {
@@ -168,7 +168,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 27,
-          "uv_max": 9.7,
+          "uv_max": 9.5,
           "weather_code": 45
         }
       ]
@@ -201,7 +201,7 @@
           "precip_sum": 3.6,
           "precip_prob_max": 54,
           "cloud_mean": 98,
-          "uv_max": 8.3,
+          "uv_max": 7.7,
           "weather_code": 81
         },
         {
@@ -214,7 +214,7 @@
           "precip_sum": 1.7,
           "precip_prob_max": 70,
           "cloud_mean": 97,
-          "uv_max": 5.9,
+          "uv_max": 4.7,
           "weather_code": 53
         },
         {
@@ -227,7 +227,7 @@
           "precip_sum": 17.6,
           "precip_prob_max": 65,
           "cloud_mean": 97,
-          "uv_max": 8.8,
+          "uv_max": 7.7,
           "weather_code": 81
         },
         {
@@ -240,7 +240,7 @@
           "precip_sum": 0,
           "precip_prob_max": 4,
           "cloud_mean": 13,
-          "uv_max": 9.1,
+          "uv_max": 9.3,
           "weather_code": 1
         },
         {
@@ -253,7 +253,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 27,
-          "uv_max": 9.7,
+          "uv_max": 9.5,
           "weather_code": 45
         }
       ]
@@ -286,7 +286,7 @@
           "precip_sum": 4.5,
           "precip_prob_max": 54,
           "cloud_mean": 98,
-          "uv_max": 8,
+          "uv_max": 9.5,
           "weather_code": 81
         },
         {
@@ -299,7 +299,7 @@
           "precip_sum": 3.2,
           "precip_prob_max": 70,
           "cloud_mean": 98,
-          "uv_max": 6.9,
+          "uv_max": 5.3,
           "weather_code": 95
         },
         {
@@ -312,7 +312,7 @@
           "precip_sum": 10.7,
           "precip_prob_max": 65,
           "cloud_mean": 97,
-          "uv_max": 8.9,
+          "uv_max": 9,
           "weather_code": 81
         },
         {
@@ -338,7 +338,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 29,
-          "uv_max": 9.6,
+          "uv_max": 9.5,
           "weather_code": 1
         }
       ]
@@ -371,7 +371,7 @@
           "precip_sum": 4.5,
           "precip_prob_max": 54,
           "cloud_mean": 98,
-          "uv_max": 8,
+          "uv_max": 9.5,
           "weather_code": 81
         },
         {
@@ -384,7 +384,7 @@
           "precip_sum": 3.2,
           "precip_prob_max": 70,
           "cloud_mean": 98,
-          "uv_max": 6.9,
+          "uv_max": 5.3,
           "weather_code": 95
         },
         {
@@ -397,7 +397,7 @@
           "precip_sum": 10.7,
           "precip_prob_max": 65,
           "cloud_mean": 97,
-          "uv_max": 8.9,
+          "uv_max": 9,
           "weather_code": 81
         },
         {
@@ -423,7 +423,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 29,
-          "uv_max": 9.6,
+          "uv_max": 9.5,
           "weather_code": 1
         }
       ]
@@ -456,7 +456,7 @@
           "precip_sum": 4.5,
           "precip_prob_max": 54,
           "cloud_mean": 98,
-          "uv_max": 8,
+          "uv_max": 9.5,
           "weather_code": 81
         },
         {
@@ -469,7 +469,7 @@
           "precip_sum": 3.2,
           "precip_prob_max": 70,
           "cloud_mean": 98,
-          "uv_max": 6.9,
+          "uv_max": 5.3,
           "weather_code": 95
         },
         {
@@ -482,7 +482,7 @@
           "precip_sum": 10.7,
           "precip_prob_max": 65,
           "cloud_mean": 97,
-          "uv_max": 8.9,
+          "uv_max": 9,
           "weather_code": 81
         },
         {
@@ -508,7 +508,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 29,
-          "uv_max": 9.6,
+          "uv_max": 9.5,
           "weather_code": 1
         }
       ]
@@ -541,7 +541,7 @@
           "precip_sum": 4.5,
           "precip_prob_max": 54,
           "cloud_mean": 98,
-          "uv_max": 8,
+          "uv_max": 9.5,
           "weather_code": 81
         },
         {
@@ -554,7 +554,7 @@
           "precip_sum": 3.2,
           "precip_prob_max": 70,
           "cloud_mean": 98,
-          "uv_max": 6.9,
+          "uv_max": 5.3,
           "weather_code": 95
         },
         {
@@ -567,7 +567,7 @@
           "precip_sum": 10.7,
           "precip_prob_max": 65,
           "cloud_mean": 97,
-          "uv_max": 8.9,
+          "uv_max": 9,
           "weather_code": 81
         },
         {
@@ -593,7 +593,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 29,
-          "uv_max": 9.6,
+          "uv_max": 9.5,
           "weather_code": 1
         }
       ]
@@ -626,7 +626,7 @@
           "precip_sum": 4.5,
           "precip_prob_max": 54,
           "cloud_mean": 98,
-          "uv_max": 8,
+          "uv_max": 9.5,
           "weather_code": 81
         },
         {
@@ -639,7 +639,7 @@
           "precip_sum": 3.2,
           "precip_prob_max": 70,
           "cloud_mean": 98,
-          "uv_max": 6.9,
+          "uv_max": 5.3,
           "weather_code": 95
         },
         {
@@ -652,7 +652,7 @@
           "precip_sum": 10.7,
           "precip_prob_max": 65,
           "cloud_mean": 97,
-          "uv_max": 8.9,
+          "uv_max": 9,
           "weather_code": 81
         },
         {
@@ -678,7 +678,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 29,
-          "uv_max": 9.6,
+          "uv_max": 9.5,
           "weather_code": 1
         }
       ]
@@ -711,7 +711,7 @@
           "precip_sum": 3.6,
           "precip_prob_max": 54,
           "cloud_mean": 98,
-          "uv_max": 7.8,
+          "uv_max": 8.8,
           "weather_code": 81
         },
         {
@@ -724,7 +724,7 @@
           "precip_sum": 1.7,
           "precip_prob_max": 70,
           "cloud_mean": 97,
-          "uv_max": 5.1,
+          "uv_max": 4.3,
           "weather_code": 53
         },
         {
@@ -737,7 +737,7 @@
           "precip_sum": 17.6,
           "precip_prob_max": 65,
           "cloud_mean": 97,
-          "uv_max": 8.9,
+          "uv_max": 8.5,
           "weather_code": 81
         },
         {
@@ -750,7 +750,7 @@
           "precip_sum": 0,
           "precip_prob_max": 4,
           "cloud_mean": 13,
-          "uv_max": 9.1,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -763,7 +763,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 27,
-          "uv_max": 9.6,
+          "uv_max": 9.4,
           "weather_code": 45
         }
       ]
@@ -796,7 +796,7 @@
           "precip_sum": 3.6,
           "precip_prob_max": 54,
           "cloud_mean": 98,
-          "uv_max": 7.8,
+          "uv_max": 8.8,
           "weather_code": 81
         },
         {
@@ -809,7 +809,7 @@
           "precip_sum": 1.7,
           "precip_prob_max": 70,
           "cloud_mean": 97,
-          "uv_max": 5.1,
+          "uv_max": 4.3,
           "weather_code": 53
         },
         {
@@ -822,7 +822,7 @@
           "precip_sum": 17.6,
           "precip_prob_max": 65,
           "cloud_mean": 97,
-          "uv_max": 8.9,
+          "uv_max": 8.5,
           "weather_code": 81
         },
         {
@@ -835,7 +835,7 @@
           "precip_sum": 0,
           "precip_prob_max": 4,
           "cloud_mean": 13,
-          "uv_max": 9.1,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -848,7 +848,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 27,
-          "uv_max": 9.6,
+          "uv_max": 9.4,
           "weather_code": 45
         }
       ]
@@ -881,7 +881,7 @@
           "precip_sum": 3.6,
           "precip_prob_max": 54,
           "cloud_mean": 98,
-          "uv_max": 7.8,
+          "uv_max": 8.8,
           "weather_code": 81
         },
         {
@@ -894,7 +894,7 @@
           "precip_sum": 1.7,
           "precip_prob_max": 70,
           "cloud_mean": 97,
-          "uv_max": 5.1,
+          "uv_max": 4.3,
           "weather_code": 53
         },
         {
@@ -907,7 +907,7 @@
           "precip_sum": 17.6,
           "precip_prob_max": 65,
           "cloud_mean": 97,
-          "uv_max": 8.9,
+          "uv_max": 8.5,
           "weather_code": 81
         },
         {
@@ -920,7 +920,7 @@
           "precip_sum": 0,
           "precip_prob_max": 4,
           "cloud_mean": 13,
-          "uv_max": 9.1,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -933,7 +933,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 27,
-          "uv_max": 9.6,
+          "uv_max": 9.4,
           "weather_code": 45
         }
       ]
@@ -966,7 +966,7 @@
           "precip_sum": 3.4,
           "precip_prob_max": 54,
           "cloud_mean": 97,
-          "uv_max": 7.8,
+          "uv_max": 8.8,
           "weather_code": 81
         },
         {
@@ -979,7 +979,7 @@
           "precip_sum": 1.5,
           "precip_prob_max": 70,
           "cloud_mean": 95,
-          "uv_max": 5.1,
+          "uv_max": 4.3,
           "weather_code": 53
         },
         {
@@ -992,7 +992,7 @@
           "precip_sum": 23.7,
           "precip_prob_max": 65,
           "cloud_mean": 99,
-          "uv_max": 8.9,
+          "uv_max": 8.5,
           "weather_code": 82
         },
         {
@@ -1005,7 +1005,7 @@
           "precip_sum": 0,
           "precip_prob_max": 4,
           "cloud_mean": 32,
-          "uv_max": 9.1,
+          "uv_max": 9.5,
           "weather_code": 2
         },
         {
@@ -1018,7 +1018,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 20,
-          "uv_max": 9.6,
+          "uv_max": 9.4,
           "weather_code": 1
         }
       ]
@@ -1051,7 +1051,7 @@
           "precip_sum": 3.4,
           "precip_prob_max": 54,
           "cloud_mean": 97,
-          "uv_max": 7.8,
+          "uv_max": 8.8,
           "weather_code": 81
         },
         {
@@ -1064,7 +1064,7 @@
           "precip_sum": 1.5,
           "precip_prob_max": 70,
           "cloud_mean": 95,
-          "uv_max": 5.1,
+          "uv_max": 4.3,
           "weather_code": 53
         },
         {
@@ -1077,7 +1077,7 @@
           "precip_sum": 23.7,
           "precip_prob_max": 65,
           "cloud_mean": 99,
-          "uv_max": 8.9,
+          "uv_max": 8.5,
           "weather_code": 82
         },
         {
@@ -1090,7 +1090,7 @@
           "precip_sum": 0,
           "precip_prob_max": 4,
           "cloud_mean": 32,
-          "uv_max": 9.1,
+          "uv_max": 9.5,
           "weather_code": 2
         },
         {
@@ -1103,7 +1103,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 20,
-          "uv_max": 9.6,
+          "uv_max": 9.4,
           "weather_code": 1
         }
       ]
@@ -1136,7 +1136,7 @@
           "precip_sum": 3.4,
           "precip_prob_max": 51,
           "cloud_mean": 97,
-          "uv_max": 7.8,
+          "uv_max": 8.8,
           "weather_code": 81
         },
         {
@@ -1149,7 +1149,7 @@
           "precip_sum": 1.5,
           "precip_prob_max": 59,
           "cloud_mean": 95,
-          "uv_max": 5.1,
+          "uv_max": 4.3,
           "weather_code": 53
         },
         {
@@ -1162,7 +1162,7 @@
           "precip_sum": 23.7,
           "precip_prob_max": 78,
           "cloud_mean": 99,
-          "uv_max": 8.9,
+          "uv_max": 8.5,
           "weather_code": 82
         },
         {
@@ -1175,7 +1175,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 32,
-          "uv_max": 9.1,
+          "uv_max": 9.5,
           "weather_code": 2
         },
         {
@@ -1188,7 +1188,7 @@
           "precip_sum": 0,
           "precip_prob_max": 2,
           "cloud_mean": 20,
-          "uv_max": 9.6,
+          "uv_max": 9.4,
           "weather_code": 1
         }
       ]
@@ -1221,7 +1221,7 @@
           "precip_sum": 3.4,
           "precip_prob_max": 51,
           "cloud_mean": 97,
-          "uv_max": 7.8,
+          "uv_max": 8.8,
           "weather_code": 81
         },
         {
@@ -1234,7 +1234,7 @@
           "precip_sum": 1.5,
           "precip_prob_max": 59,
           "cloud_mean": 95,
-          "uv_max": 5.1,
+          "uv_max": 4.3,
           "weather_code": 53
         },
         {
@@ -1247,7 +1247,7 @@
           "precip_sum": 23.7,
           "precip_prob_max": 78,
           "cloud_mean": 99,
-          "uv_max": 8.9,
+          "uv_max": 8.5,
           "weather_code": 82
         },
         {
@@ -1260,7 +1260,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 32,
-          "uv_max": 9.1,
+          "uv_max": 9.5,
           "weather_code": 2
         },
         {
@@ -1273,7 +1273,7 @@
           "precip_sum": 0,
           "precip_prob_max": 2,
           "cloud_mean": 20,
-          "uv_max": 9.6,
+          "uv_max": 9.4,
           "weather_code": 1
         }
       ]
@@ -1306,7 +1306,7 @@
           "precip_sum": 3.4,
           "precip_prob_max": 51,
           "cloud_mean": 97,
-          "uv_max": 7.8,
+          "uv_max": 8.8,
           "weather_code": 81
         },
         {
@@ -1319,7 +1319,7 @@
           "precip_sum": 1.5,
           "precip_prob_max": 59,
           "cloud_mean": 95,
-          "uv_max": 5.1,
+          "uv_max": 4.3,
           "weather_code": 53
         },
         {
@@ -1332,7 +1332,7 @@
           "precip_sum": 23.7,
           "precip_prob_max": 78,
           "cloud_mean": 99,
-          "uv_max": 8.9,
+          "uv_max": 8.5,
           "weather_code": 82
         },
         {
@@ -1345,7 +1345,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 32,
-          "uv_max": 9.1,
+          "uv_max": 9.5,
           "weather_code": 2
         },
         {
@@ -1358,7 +1358,7 @@
           "precip_sum": 0,
           "precip_prob_max": 2,
           "cloud_mean": 20,
-          "uv_max": 9.6,
+          "uv_max": 9.4,
           "weather_code": 1
         }
       ]
@@ -1391,7 +1391,7 @@
           "precip_sum": 3.4,
           "precip_prob_max": 51,
           "cloud_mean": 97,
-          "uv_max": 7.8,
+          "uv_max": 8.8,
           "weather_code": 81
         },
         {
@@ -1404,7 +1404,7 @@
           "precip_sum": 1.5,
           "precip_prob_max": 59,
           "cloud_mean": 95,
-          "uv_max": 5.1,
+          "uv_max": 4.3,
           "weather_code": 53
         },
         {
@@ -1417,7 +1417,7 @@
           "precip_sum": 23.7,
           "precip_prob_max": 78,
           "cloud_mean": 99,
-          "uv_max": 8.9,
+          "uv_max": 8.5,
           "weather_code": 82
         },
         {
@@ -1430,7 +1430,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 32,
-          "uv_max": 9.1,
+          "uv_max": 9.5,
           "weather_code": 2
         },
         {
@@ -1443,7 +1443,7 @@
           "precip_sum": 0,
           "precip_prob_max": 2,
           "cloud_mean": 20,
-          "uv_max": 9.6,
+          "uv_max": 9.4,
           "weather_code": 1
         }
       ]
@@ -1476,7 +1476,7 @@
           "precip_sum": 3.4,
           "precip_prob_max": 51,
           "cloud_mean": 97,
-          "uv_max": 7.8,
+          "uv_max": 8.8,
           "weather_code": 81
         },
         {
@@ -1489,7 +1489,7 @@
           "precip_sum": 1.5,
           "precip_prob_max": 59,
           "cloud_mean": 95,
-          "uv_max": 5.1,
+          "uv_max": 4.3,
           "weather_code": 53
         },
         {
@@ -1502,7 +1502,7 @@
           "precip_sum": 23.7,
           "precip_prob_max": 78,
           "cloud_mean": 99,
-          "uv_max": 8.9,
+          "uv_max": 8.5,
           "weather_code": 82
         },
         {
@@ -1515,7 +1515,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 32,
-          "uv_max": 9.1,
+          "uv_max": 9.5,
           "weather_code": 2
         },
         {
@@ -1528,7 +1528,7 @@
           "precip_sum": 0,
           "precip_prob_max": 2,
           "cloud_mean": 20,
-          "uv_max": 9.6,
+          "uv_max": 9.4,
           "weather_code": 1
         }
       ]
@@ -1561,7 +1561,7 @@
           "precip_sum": 3.4,
           "precip_prob_max": 51,
           "cloud_mean": 97,
-          "uv_max": 7.8,
+          "uv_max": 8.8,
           "weather_code": 81
         },
         {
@@ -1574,7 +1574,7 @@
           "precip_sum": 1.5,
           "precip_prob_max": 59,
           "cloud_mean": 95,
-          "uv_max": 5.1,
+          "uv_max": 4.3,
           "weather_code": 53
         },
         {
@@ -1587,7 +1587,7 @@
           "precip_sum": 23.7,
           "precip_prob_max": 78,
           "cloud_mean": 99,
-          "uv_max": 8.9,
+          "uv_max": 8.5,
           "weather_code": 82
         },
         {
@@ -1600,7 +1600,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 32,
-          "uv_max": 9.1,
+          "uv_max": 9.5,
           "weather_code": 2
         },
         {
@@ -1613,7 +1613,7 @@
           "precip_sum": 0,
           "precip_prob_max": 2,
           "cloud_mean": 20,
-          "uv_max": 9.6,
+          "uv_max": 9.4,
           "weather_code": 1
         }
       ]
@@ -1646,7 +1646,7 @@
           "precip_sum": 2.5,
           "precip_prob_max": 51,
           "cloud_mean": 94,
-          "uv_max": 7.8,
+          "uv_max": 8.8,
           "weather_code": 80
         },
         {
@@ -1659,7 +1659,7 @@
           "precip_sum": 1.2,
           "precip_prob_max": 59,
           "cloud_mean": 95,
-          "uv_max": 5.1,
+          "uv_max": 4.3,
           "weather_code": 53
         },
         {
@@ -1672,7 +1672,7 @@
           "precip_sum": 26.1,
           "precip_prob_max": 78,
           "cloud_mean": 100,
-          "uv_max": 8.9,
+          "uv_max": 8.5,
           "weather_code": 82
         },
         {
@@ -1685,7 +1685,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 24,
-          "uv_max": 9.1,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -1698,7 +1698,7 @@
           "precip_sum": 0,
           "precip_prob_max": 2,
           "cloud_mean": 24,
-          "uv_max": 9.6,
+          "uv_max": 9.4,
           "weather_code": 2
         }
       ]
@@ -1731,7 +1731,7 @@
           "precip_sum": 2.5,
           "precip_prob_max": 51,
           "cloud_mean": 94,
-          "uv_max": 7.8,
+          "uv_max": 8.8,
           "weather_code": 80
         },
         {
@@ -1744,7 +1744,7 @@
           "precip_sum": 1.2,
           "precip_prob_max": 59,
           "cloud_mean": 95,
-          "uv_max": 5.1,
+          "uv_max": 4.3,
           "weather_code": 53
         },
         {
@@ -1757,7 +1757,7 @@
           "precip_sum": 26.1,
           "precip_prob_max": 78,
           "cloud_mean": 100,
-          "uv_max": 8.9,
+          "uv_max": 8.5,
           "weather_code": 82
         },
         {
@@ -1770,7 +1770,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 24,
-          "uv_max": 9.1,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -1783,7 +1783,7 @@
           "precip_sum": 0,
           "precip_prob_max": 2,
           "cloud_mean": 24,
-          "uv_max": 9.6,
+          "uv_max": 9.4,
           "weather_code": 2
         }
       ]
@@ -1816,7 +1816,7 @@
           "precip_sum": 2.5,
           "precip_prob_max": 51,
           "cloud_mean": 94,
-          "uv_max": 7.8,
+          "uv_max": 8.8,
           "weather_code": 80
         },
         {
@@ -1829,7 +1829,7 @@
           "precip_sum": 1.2,
           "precip_prob_max": 59,
           "cloud_mean": 95,
-          "uv_max": 5.1,
+          "uv_max": 4.3,
           "weather_code": 53
         },
         {
@@ -1842,7 +1842,7 @@
           "precip_sum": 26.1,
           "precip_prob_max": 78,
           "cloud_mean": 100,
-          "uv_max": 8.9,
+          "uv_max": 8.5,
           "weather_code": 82
         },
         {
@@ -1855,7 +1855,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 24,
-          "uv_max": 9.1,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -1868,7 +1868,7 @@
           "precip_sum": 0,
           "precip_prob_max": 2,
           "cloud_mean": 24,
-          "uv_max": 9.6,
+          "uv_max": 9.4,
           "weather_code": 2
         }
       ]
@@ -1901,7 +1901,7 @@
           "precip_sum": 2.5,
           "precip_prob_max": 51,
           "cloud_mean": 94,
-          "uv_max": 8.3,
+          "uv_max": 9.5,
           "weather_code": 80
         },
         {
@@ -1914,7 +1914,7 @@
           "precip_sum": 1.2,
           "precip_prob_max": 59,
           "cloud_mean": 95,
-          "uv_max": 6,
+          "uv_max": 5.3,
           "weather_code": 53
         },
         {
@@ -1927,7 +1927,7 @@
           "precip_sum": 26.1,
           "precip_prob_max": 78,
           "cloud_mean": 100,
-          "uv_max": 9.3,
+          "uv_max": 8.1,
           "weather_code": 82
         },
         {
@@ -1940,7 +1940,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 24,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -1953,7 +1953,7 @@
           "precip_sum": 0,
           "precip_prob_max": 2,
           "cloud_mean": 24,
-          "uv_max": 9.6,
+          "uv_max": 9.5,
           "weather_code": 2
         }
       ]
@@ -1986,7 +1986,7 @@
           "precip_sum": 1.7,
           "precip_prob_max": 51,
           "cloud_mean": 89,
-          "uv_max": 8.3,
+          "uv_max": 9.5,
           "weather_code": 80
         },
         {
@@ -1999,7 +1999,7 @@
           "precip_sum": 1.1,
           "precip_prob_max": 59,
           "cloud_mean": 92,
-          "uv_max": 6,
+          "uv_max": 5.3,
           "weather_code": 51
         },
         {
@@ -2012,7 +2012,7 @@
           "precip_sum": 25.6,
           "precip_prob_max": 78,
           "cloud_mean": 99,
-          "uv_max": 9.3,
+          "uv_max": 8.1,
           "weather_code": 82
         },
         {
@@ -2025,7 +2025,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 13,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -2038,7 +2038,7 @@
           "precip_sum": 0,
           "precip_prob_max": 2,
           "cloud_mean": 29,
-          "uv_max": 9.6,
+          "uv_max": 9.5,
           "weather_code": 2
         }
       ]
@@ -2071,7 +2071,7 @@
           "precip_sum": 1.7,
           "precip_prob_max": 51,
           "cloud_mean": 89,
-          "uv_max": 8.3,
+          "uv_max": 9.5,
           "weather_code": 80
         },
         {
@@ -2084,7 +2084,7 @@
           "precip_sum": 1.1,
           "precip_prob_max": 59,
           "cloud_mean": 92,
-          "uv_max": 6,
+          "uv_max": 5.3,
           "weather_code": 51
         },
         {
@@ -2097,7 +2097,7 @@
           "precip_sum": 25.6,
           "precip_prob_max": 78,
           "cloud_mean": 99,
-          "uv_max": 9.3,
+          "uv_max": 8.1,
           "weather_code": 82
         },
         {
@@ -2110,7 +2110,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 13,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -2123,7 +2123,7 @@
           "precip_sum": 0,
           "precip_prob_max": 2,
           "cloud_mean": 29,
-          "uv_max": 9.6,
+          "uv_max": 9.5,
           "weather_code": 2
         }
       ]
@@ -2156,7 +2156,7 @@
           "precip_sum": 2.5,
           "precip_prob_max": 51,
           "cloud_mean": 94,
-          "uv_max": 8.3,
+          "uv_max": 9.5,
           "weather_code": 80
         },
         {
@@ -2169,7 +2169,7 @@
           "precip_sum": 1.2,
           "precip_prob_max": 59,
           "cloud_mean": 95,
-          "uv_max": 6,
+          "uv_max": 5.3,
           "weather_code": 53
         },
         {
@@ -2182,7 +2182,7 @@
           "precip_sum": 26.1,
           "precip_prob_max": 78,
           "cloud_mean": 100,
-          "uv_max": 9.3,
+          "uv_max": 8.1,
           "weather_code": 82
         },
         {
@@ -2195,7 +2195,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 24,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -2208,7 +2208,7 @@
           "precip_sum": 0,
           "precip_prob_max": 2,
           "cloud_mean": 24,
-          "uv_max": 9.6,
+          "uv_max": 9.5,
           "weather_code": 2
         }
       ]
@@ -2241,7 +2241,7 @@
           "precip_sum": 1.7,
           "precip_prob_max": 35,
           "cloud_mean": 89,
-          "uv_max": 8.3,
+          "uv_max": 9.5,
           "weather_code": 80
         },
         {
@@ -2254,7 +2254,7 @@
           "precip_sum": 1.1,
           "precip_prob_max": 54,
           "cloud_mean": 92,
-          "uv_max": 6,
+          "uv_max": 5.3,
           "weather_code": 51
         },
         {
@@ -2267,7 +2267,7 @@
           "precip_sum": 25.6,
           "precip_prob_max": 73,
           "cloud_mean": 99,
-          "uv_max": 9.3,
+          "uv_max": 8.1,
           "weather_code": 82
         },
         {
@@ -2280,7 +2280,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 13,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -2293,7 +2293,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 29,
-          "uv_max": 9.6,
+          "uv_max": 9.5,
           "weather_code": 2
         }
       ]
@@ -2326,7 +2326,7 @@
           "precip_sum": 1.7,
           "precip_prob_max": 35,
           "cloud_mean": 89,
-          "uv_max": 8.3,
+          "uv_max": 9.5,
           "weather_code": 80
         },
         {
@@ -2339,7 +2339,7 @@
           "precip_sum": 1.1,
           "precip_prob_max": 54,
           "cloud_mean": 92,
-          "uv_max": 6,
+          "uv_max": 5.3,
           "weather_code": 51
         },
         {
@@ -2352,7 +2352,7 @@
           "precip_sum": 25.6,
           "precip_prob_max": 73,
           "cloud_mean": 99,
-          "uv_max": 9.3,
+          "uv_max": 8.1,
           "weather_code": 82
         },
         {
@@ -2365,7 +2365,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 13,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -2378,7 +2378,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 29,
-          "uv_max": 9.6,
+          "uv_max": 9.5,
           "weather_code": 2
         }
       ]
@@ -2411,7 +2411,7 @@
           "precip_sum": 1.7,
           "precip_prob_max": 35,
           "cloud_mean": 84,
-          "uv_max": 8.3,
+          "uv_max": 9.5,
           "weather_code": 55
         },
         {
@@ -2424,7 +2424,7 @@
           "precip_sum": 1.2,
           "precip_prob_max": 54,
           "cloud_mean": 91,
-          "uv_max": 6,
+          "uv_max": 5.3,
           "weather_code": 53
         },
         {
@@ -2437,7 +2437,7 @@
           "precip_sum": 25.5,
           "precip_prob_max": 73,
           "cloud_mean": 100,
-          "uv_max": 9.3,
+          "uv_max": 8.1,
           "weather_code": 82
         },
         {
@@ -2450,7 +2450,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 7,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -2463,7 +2463,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 30,
-          "uv_max": 9.6,
+          "uv_max": 9.5,
           "weather_code": 2
         }
       ]
@@ -2496,7 +2496,7 @@
           "precip_sum": 1.7,
           "precip_prob_max": 35,
           "cloud_mean": 84,
-          "uv_max": 8.3,
+          "uv_max": 9.5,
           "weather_code": 55
         },
         {
@@ -2509,7 +2509,7 @@
           "precip_sum": 1.2,
           "precip_prob_max": 54,
           "cloud_mean": 91,
-          "uv_max": 5.5,
+          "uv_max": 6.3,
           "weather_code": 53
         },
         {
@@ -2522,7 +2522,7 @@
           "precip_sum": 25.5,
           "precip_prob_max": 73,
           "cloud_mean": 100,
-          "uv_max": 9.3,
+          "uv_max": 8.8,
           "weather_code": 82
         },
         {
@@ -2535,7 +2535,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 7,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -2548,7 +2548,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 30,
-          "uv_max": 9.7,
+          "uv_max": 9.5,
           "weather_code": 2
         }
       ]
@@ -2581,7 +2581,7 @@
           "precip_sum": 3.2,
           "precip_prob_max": 35,
           "cloud_mean": 94,
-          "uv_max": 7.7,
+          "uv_max": 8.6,
           "weather_code": 80
         },
         {
@@ -2594,7 +2594,7 @@
           "precip_sum": 4.3,
           "precip_prob_max": 54,
           "cloud_mean": 95,
-          "uv_max": 5.1,
+          "uv_max": 5.9,
           "weather_code": 96
         },
         {
@@ -2607,7 +2607,7 @@
           "precip_sum": 15,
           "precip_prob_max": 73,
           "cloud_mean": 99,
-          "uv_max": 9,
+          "uv_max": 9.4,
           "weather_code": 81
         },
         {
@@ -2620,7 +2620,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 20,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -2633,7 +2633,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 24,
-          "uv_max": 9.7,
+          "uv_max": 9.5,
           "weather_code": 1
         }
       ]
@@ -2666,7 +2666,7 @@
           "precip_sum": 3.2,
           "precip_prob_max": 54,
           "cloud_mean": 94,
-          "uv_max": 7.7,
+          "uv_max": 8.6,
           "weather_code": 80
         },
         {
@@ -2679,7 +2679,7 @@
           "precip_sum": 4.3,
           "precip_prob_max": 70,
           "cloud_mean": 95,
-          "uv_max": 5.1,
+          "uv_max": 5.9,
           "weather_code": 96
         },
         {
@@ -2692,7 +2692,7 @@
           "precip_sum": 15,
           "precip_prob_max": 65,
           "cloud_mean": 99,
-          "uv_max": 9,
+          "uv_max": 9.4,
           "weather_code": 81
         },
         {
@@ -2705,7 +2705,7 @@
           "precip_sum": 0,
           "precip_prob_max": 4,
           "cloud_mean": 20,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -2718,7 +2718,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 24,
-          "uv_max": 9.7,
+          "uv_max": 9.5,
           "weather_code": 1
         }
       ]
@@ -2751,7 +2751,7 @@
           "precip_sum": 3.5,
           "precip_prob_max": 54,
           "cloud_mean": 92,
-          "uv_max": 7.7,
+          "uv_max": 8.7,
           "weather_code": 80
         },
         {
@@ -2764,7 +2764,7 @@
           "precip_sum": 3.4,
           "precip_prob_max": 70,
           "cloud_mean": 97,
-          "uv_max": 5.5,
+          "uv_max": 6,
           "weather_code": 55
         },
         {
@@ -2777,7 +2777,7 @@
           "precip_sum": 8.9,
           "precip_prob_max": 65,
           "cloud_mean": 99,
-          "uv_max": 8.9,
+          "uv_max": 9.4,
           "weather_code": 63
         },
         {
@@ -2790,7 +2790,7 @@
           "precip_sum": 0,
           "precip_prob_max": 4,
           "cloud_mean": 11,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 0
         },
         {
@@ -2803,7 +2803,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 39,
-          "uv_max": 9.7,
+          "uv_max": 9.5,
           "weather_code": 2
         }
       ]
@@ -2836,7 +2836,7 @@
           "precip_sum": 3.2,
           "precip_prob_max": 54,
           "cloud_mean": 94,
-          "uv_max": 7.7,
+          "uv_max": 8.6,
           "weather_code": 80
         },
         {
@@ -2849,7 +2849,7 @@
           "precip_sum": 4.3,
           "precip_prob_max": 70,
           "cloud_mean": 95,
-          "uv_max": 5.1,
+          "uv_max": 5.9,
           "weather_code": 96
         },
         {
@@ -2862,7 +2862,7 @@
           "precip_sum": 15,
           "precip_prob_max": 65,
           "cloud_mean": 99,
-          "uv_max": 9,
+          "uv_max": 9.4,
           "weather_code": 81
         },
         {
@@ -2875,7 +2875,7 @@
           "precip_sum": 0,
           "precip_prob_max": 4,
           "cloud_mean": 20,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -2888,7 +2888,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 24,
-          "uv_max": 9.7,
+          "uv_max": 9.5,
           "weather_code": 1
         }
       ]
@@ -2921,7 +2921,7 @@
           "precip_sum": 3.2,
           "precip_prob_max": 54,
           "cloud_mean": 94,
-          "uv_max": 7.7,
+          "uv_max": 8.6,
           "weather_code": 80
         },
         {
@@ -2934,7 +2934,7 @@
           "precip_sum": 4.3,
           "precip_prob_max": 70,
           "cloud_mean": 95,
-          "uv_max": 5.1,
+          "uv_max": 5.9,
           "weather_code": 96
         },
         {
@@ -2947,7 +2947,7 @@
           "precip_sum": 15,
           "precip_prob_max": 65,
           "cloud_mean": 99,
-          "uv_max": 9,
+          "uv_max": 9.4,
           "weather_code": 81
         },
         {
@@ -2960,7 +2960,7 @@
           "precip_sum": 0,
           "precip_prob_max": 4,
           "cloud_mean": 20,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -2973,7 +2973,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 24,
-          "uv_max": 9.7,
+          "uv_max": 9.5,
           "weather_code": 1
         }
       ]
@@ -3006,7 +3006,7 @@
           "precip_sum": 3.2,
           "precip_prob_max": 54,
           "cloud_mean": 94,
-          "uv_max": 7.7,
+          "uv_max": 8.6,
           "weather_code": 80
         },
         {
@@ -3019,7 +3019,7 @@
           "precip_sum": 4.3,
           "precip_prob_max": 70,
           "cloud_mean": 95,
-          "uv_max": 5.1,
+          "uv_max": 5.9,
           "weather_code": 96
         },
         {
@@ -3032,7 +3032,7 @@
           "precip_sum": 15,
           "precip_prob_max": 65,
           "cloud_mean": 99,
-          "uv_max": 9,
+          "uv_max": 9.4,
           "weather_code": 81
         },
         {
@@ -3045,7 +3045,7 @@
           "precip_sum": 0,
           "precip_prob_max": 4,
           "cloud_mean": 20,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -3058,7 +3058,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 24,
-          "uv_max": 9.7,
+          "uv_max": 9.5,
           "weather_code": 1
         }
       ]
@@ -3091,7 +3091,7 @@
           "precip_sum": 3.2,
           "precip_prob_max": 54,
           "cloud_mean": 94,
-          "uv_max": 7.7,
+          "uv_max": 8.6,
           "weather_code": 80
         },
         {
@@ -3104,7 +3104,7 @@
           "precip_sum": 4.3,
           "precip_prob_max": 70,
           "cloud_mean": 95,
-          "uv_max": 5.1,
+          "uv_max": 5.9,
           "weather_code": 96
         },
         {
@@ -3117,7 +3117,7 @@
           "precip_sum": 15,
           "precip_prob_max": 65,
           "cloud_mean": 99,
-          "uv_max": 9,
+          "uv_max": 9.4,
           "weather_code": 81
         },
         {
@@ -3130,7 +3130,7 @@
           "precip_sum": 0,
           "precip_prob_max": 4,
           "cloud_mean": 20,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -3143,7 +3143,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 24,
-          "uv_max": 9.7,
+          "uv_max": 9.5,
           "weather_code": 1
         }
       ]
@@ -3176,7 +3176,7 @@
           "precip_sum": 3.2,
           "precip_prob_max": 54,
           "cloud_mean": 94,
-          "uv_max": 7.7,
+          "uv_max": 8.6,
           "weather_code": 80
         },
         {
@@ -3189,7 +3189,7 @@
           "precip_sum": 4.3,
           "precip_prob_max": 70,
           "cloud_mean": 95,
-          "uv_max": 5.1,
+          "uv_max": 5.9,
           "weather_code": 96
         },
         {
@@ -3202,7 +3202,7 @@
           "precip_sum": 15,
           "precip_prob_max": 65,
           "cloud_mean": 99,
-          "uv_max": 9,
+          "uv_max": 9.4,
           "weather_code": 81
         },
         {
@@ -3215,7 +3215,7 @@
           "precip_sum": 0,
           "precip_prob_max": 4,
           "cloud_mean": 20,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -3228,7 +3228,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 24,
-          "uv_max": 9.7,
+          "uv_max": 9.5,
           "weather_code": 1
         }
       ]
@@ -3261,7 +3261,7 @@
           "precip_sum": 3.8,
           "precip_prob_max": 54,
           "cloud_mean": 94,
-          "uv_max": 8.1,
+          "uv_max": 9.4,
           "weather_code": 80
         },
         {
@@ -3274,7 +3274,7 @@
           "precip_sum": 3,
           "precip_prob_max": 70,
           "cloud_mean": 98,
-          "uv_max": 5.7,
+          "uv_max": 6.5,
           "weather_code": 55
         },
         {
@@ -3287,7 +3287,7 @@
           "precip_sum": 7.7,
           "precip_prob_max": 65,
           "cloud_mean": 99,
-          "uv_max": 8.8,
+          "uv_max": 9.3,
           "weather_code": 63
         },
         {
@@ -3313,7 +3313,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 48,
-          "uv_max": 9.6,
+          "uv_max": 9.5,
           "weather_code": 3
         }
       ]
@@ -3346,7 +3346,7 @@
           "precip_sum": 3.8,
           "precip_prob_max": 54,
           "cloud_mean": 94,
-          "uv_max": 8.1,
+          "uv_max": 9.4,
           "weather_code": 80
         },
         {
@@ -3359,7 +3359,7 @@
           "precip_sum": 3,
           "precip_prob_max": 70,
           "cloud_mean": 98,
-          "uv_max": 5.7,
+          "uv_max": 6.5,
           "weather_code": 55
         },
         {
@@ -3372,7 +3372,7 @@
           "precip_sum": 7.7,
           "precip_prob_max": 65,
           "cloud_mean": 99,
-          "uv_max": 8.8,
+          "uv_max": 9.3,
           "weather_code": 63
         },
         {
@@ -3398,7 +3398,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 48,
-          "uv_max": 9.6,
+          "uv_max": 9.5,
           "weather_code": 3
         }
       ]
@@ -3431,7 +3431,7 @@
           "precip_sum": 4.5,
           "precip_prob_max": 54,
           "cloud_mean": 98,
-          "uv_max": 8,
+          "uv_max": 9.5,
           "weather_code": 81
         },
         {
@@ -3444,7 +3444,7 @@
           "precip_sum": 3.2,
           "precip_prob_max": 70,
           "cloud_mean": 98,
-          "uv_max": 6.9,
+          "uv_max": 5.3,
           "weather_code": 95
         },
         {
@@ -3457,7 +3457,7 @@
           "precip_sum": 10.7,
           "precip_prob_max": 65,
           "cloud_mean": 97,
-          "uv_max": 8.9,
+          "uv_max": 9,
           "weather_code": 81
         },
         {
@@ -3483,7 +3483,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 29,
-          "uv_max": 9.6,
+          "uv_max": 9.5,
           "weather_code": 1
         }
       ]
@@ -3516,7 +3516,7 @@
           "precip_sum": 4.5,
           "precip_prob_max": 54,
           "cloud_mean": 98,
-          "uv_max": 8,
+          "uv_max": 9.5,
           "weather_code": 81
         },
         {
@@ -3529,7 +3529,7 @@
           "precip_sum": 3.2,
           "precip_prob_max": 70,
           "cloud_mean": 98,
-          "uv_max": 6.9,
+          "uv_max": 5.3,
           "weather_code": 95
         },
         {
@@ -3542,7 +3542,7 @@
           "precip_sum": 10.7,
           "precip_prob_max": 65,
           "cloud_mean": 97,
-          "uv_max": 8.9,
+          "uv_max": 9,
           "weather_code": 81
         },
         {
@@ -3568,7 +3568,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 29,
-          "uv_max": 9.6,
+          "uv_max": 9.5,
           "weather_code": 1
         }
       ]
@@ -3601,7 +3601,7 @@
           "precip_sum": 4.5,
           "precip_prob_max": 54,
           "cloud_mean": 98,
-          "uv_max": 8,
+          "uv_max": 9.5,
           "weather_code": 81
         },
         {
@@ -3614,7 +3614,7 @@
           "precip_sum": 3.2,
           "precip_prob_max": 70,
           "cloud_mean": 98,
-          "uv_max": 6.9,
+          "uv_max": 5.3,
           "weather_code": 95
         },
         {
@@ -3627,7 +3627,7 @@
           "precip_sum": 10.7,
           "precip_prob_max": 65,
           "cloud_mean": 97,
-          "uv_max": 8.9,
+          "uv_max": 9,
           "weather_code": 81
         },
         {
@@ -3653,7 +3653,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 29,
-          "uv_max": 9.6,
+          "uv_max": 9.5,
           "weather_code": 1
         }
       ]
@@ -3686,7 +3686,7 @@
           "precip_sum": 4.5,
           "precip_prob_max": 54,
           "cloud_mean": 98,
-          "uv_max": 8,
+          "uv_max": 9.5,
           "weather_code": 81
         },
         {
@@ -3699,7 +3699,7 @@
           "precip_sum": 3.2,
           "precip_prob_max": 70,
           "cloud_mean": 98,
-          "uv_max": 6.9,
+          "uv_max": 5.3,
           "weather_code": 95
         },
         {
@@ -3712,7 +3712,7 @@
           "precip_sum": 10.7,
           "precip_prob_max": 65,
           "cloud_mean": 97,
-          "uv_max": 8.9,
+          "uv_max": 9,
           "weather_code": 81
         },
         {
@@ -3738,7 +3738,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 29,
-          "uv_max": 9.6,
+          "uv_max": 9.5,
           "weather_code": 1
         }
       ]
@@ -3771,7 +3771,7 @@
           "precip_sum": 3.4,
           "precip_prob_max": 51,
           "cloud_mean": 97,
-          "uv_max": 7.8,
+          "uv_max": 8.8,
           "weather_code": 81
         },
         {
@@ -3784,7 +3784,7 @@
           "precip_sum": 1.5,
           "precip_prob_max": 59,
           "cloud_mean": 95,
-          "uv_max": 5.1,
+          "uv_max": 4.3,
           "weather_code": 53
         },
         {
@@ -3797,7 +3797,7 @@
           "precip_sum": 23.7,
           "precip_prob_max": 78,
           "cloud_mean": 99,
-          "uv_max": 8.9,
+          "uv_max": 8.5,
           "weather_code": 82
         },
         {
@@ -3810,7 +3810,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 32,
-          "uv_max": 9.1,
+          "uv_max": 9.5,
           "weather_code": 2
         },
         {
@@ -3823,7 +3823,7 @@
           "precip_sum": 0,
           "precip_prob_max": 2,
           "cloud_mean": 20,
-          "uv_max": 9.6,
+          "uv_max": 9.4,
           "weather_code": 1
         }
       ]
@@ -3856,7 +3856,7 @@
           "precip_sum": 3.4,
           "precip_prob_max": 51,
           "cloud_mean": 97,
-          "uv_max": 7.8,
+          "uv_max": 8.8,
           "weather_code": 81
         },
         {
@@ -3869,7 +3869,7 @@
           "precip_sum": 1.5,
           "precip_prob_max": 59,
           "cloud_mean": 95,
-          "uv_max": 5.1,
+          "uv_max": 4.3,
           "weather_code": 53
         },
         {
@@ -3882,7 +3882,7 @@
           "precip_sum": 23.7,
           "precip_prob_max": 78,
           "cloud_mean": 99,
-          "uv_max": 8.9,
+          "uv_max": 8.5,
           "weather_code": 82
         },
         {
@@ -3895,7 +3895,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 32,
-          "uv_max": 9.1,
+          "uv_max": 9.5,
           "weather_code": 2
         },
         {
@@ -3908,7 +3908,7 @@
           "precip_sum": 0,
           "precip_prob_max": 2,
           "cloud_mean": 20,
-          "uv_max": 9.6,
+          "uv_max": 9.4,
           "weather_code": 1
         }
       ]
@@ -3941,7 +3941,7 @@
           "precip_sum": 2.5,
           "precip_prob_max": 51,
           "cloud_mean": 94,
-          "uv_max": 7.8,
+          "uv_max": 8.8,
           "weather_code": 80
         },
         {
@@ -3954,7 +3954,7 @@
           "precip_sum": 1.2,
           "precip_prob_max": 59,
           "cloud_mean": 95,
-          "uv_max": 5.1,
+          "uv_max": 4.3,
           "weather_code": 53
         },
         {
@@ -3967,7 +3967,7 @@
           "precip_sum": 26.1,
           "precip_prob_max": 78,
           "cloud_mean": 100,
-          "uv_max": 8.9,
+          "uv_max": 8.5,
           "weather_code": 82
         },
         {
@@ -3980,7 +3980,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 24,
-          "uv_max": 9.1,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -3993,7 +3993,7 @@
           "precip_sum": 0,
           "precip_prob_max": 2,
           "cloud_mean": 24,
-          "uv_max": 9.6,
+          "uv_max": 9.4,
           "weather_code": 2
         }
       ]
@@ -4026,7 +4026,7 @@
           "precip_sum": 2.5,
           "precip_prob_max": 51,
           "cloud_mean": 94,
-          "uv_max": 8.3,
+          "uv_max": 9.5,
           "weather_code": 80
         },
         {
@@ -4039,7 +4039,7 @@
           "precip_sum": 1.2,
           "precip_prob_max": 59,
           "cloud_mean": 95,
-          "uv_max": 6,
+          "uv_max": 5.3,
           "weather_code": 53
         },
         {
@@ -4052,7 +4052,7 @@
           "precip_sum": 26.1,
           "precip_prob_max": 78,
           "cloud_mean": 100,
-          "uv_max": 9.3,
+          "uv_max": 8.1,
           "weather_code": 82
         },
         {
@@ -4065,7 +4065,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 24,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -4078,7 +4078,7 @@
           "precip_sum": 0,
           "precip_prob_max": 2,
           "cloud_mean": 24,
-          "uv_max": 9.6,
+          "uv_max": 9.5,
           "weather_code": 2
         }
       ]
@@ -4111,7 +4111,7 @@
           "precip_sum": 1.7,
           "precip_prob_max": 35,
           "cloud_mean": 89,
-          "uv_max": 8.3,
+          "uv_max": 9.5,
           "weather_code": 80
         },
         {
@@ -4124,7 +4124,7 @@
           "precip_sum": 1.1,
           "precip_prob_max": 54,
           "cloud_mean": 92,
-          "uv_max": 6,
+          "uv_max": 5.3,
           "weather_code": 51
         },
         {
@@ -4137,7 +4137,7 @@
           "precip_sum": 25.6,
           "precip_prob_max": 73,
           "cloud_mean": 99,
-          "uv_max": 9.3,
+          "uv_max": 8.1,
           "weather_code": 82
         },
         {
@@ -4150,7 +4150,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 13,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -4163,7 +4163,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 29,
-          "uv_max": 9.6,
+          "uv_max": 9.5,
           "weather_code": 2
         }
       ]
@@ -4196,7 +4196,7 @@
           "precip_sum": 1.7,
           "precip_prob_max": 35,
           "cloud_mean": 89,
-          "uv_max": 8.3,
+          "uv_max": 9.5,
           "weather_code": 80
         },
         {
@@ -4209,7 +4209,7 @@
           "precip_sum": 1.1,
           "precip_prob_max": 54,
           "cloud_mean": 92,
-          "uv_max": 6,
+          "uv_max": 5.3,
           "weather_code": 51
         },
         {
@@ -4222,7 +4222,7 @@
           "precip_sum": 25.6,
           "precip_prob_max": 73,
           "cloud_mean": 99,
-          "uv_max": 9.3,
+          "uv_max": 8.1,
           "weather_code": 82
         },
         {
@@ -4235,7 +4235,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 13,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -4248,7 +4248,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 29,
-          "uv_max": 9.6,
+          "uv_max": 9.5,
           "weather_code": 2
         }
       ]
@@ -4281,7 +4281,7 @@
           "precip_sum": 2.5,
           "precip_prob_max": 51,
           "cloud_mean": 94,
-          "uv_max": 7.8,
+          "uv_max": 8.8,
           "weather_code": 80
         },
         {
@@ -4294,7 +4294,7 @@
           "precip_sum": 1.2,
           "precip_prob_max": 59,
           "cloud_mean": 95,
-          "uv_max": 5.1,
+          "uv_max": 4.3,
           "weather_code": 53
         },
         {
@@ -4307,7 +4307,7 @@
           "precip_sum": 26.1,
           "precip_prob_max": 78,
           "cloud_mean": 100,
-          "uv_max": 8.9,
+          "uv_max": 8.5,
           "weather_code": 82
         },
         {
@@ -4320,7 +4320,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 24,
-          "uv_max": 9.1,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -4333,7 +4333,7 @@
           "precip_sum": 0,
           "precip_prob_max": 2,
           "cloud_mean": 24,
-          "uv_max": 9.6,
+          "uv_max": 9.4,
           "weather_code": 2
         }
       ]
@@ -4366,7 +4366,7 @@
           "precip_sum": 2.5,
           "precip_prob_max": 51,
           "cloud_mean": 94,
-          "uv_max": 7.8,
+          "uv_max": 8.8,
           "weather_code": 80
         },
         {
@@ -4379,7 +4379,7 @@
           "precip_sum": 1.2,
           "precip_prob_max": 59,
           "cloud_mean": 95,
-          "uv_max": 5.1,
+          "uv_max": 4.3,
           "weather_code": 53
         },
         {
@@ -4392,7 +4392,7 @@
           "precip_sum": 26.1,
           "precip_prob_max": 78,
           "cloud_mean": 100,
-          "uv_max": 8.9,
+          "uv_max": 8.5,
           "weather_code": 82
         },
         {
@@ -4405,7 +4405,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 24,
-          "uv_max": 9.1,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -4418,7 +4418,7 @@
           "precip_sum": 0,
           "precip_prob_max": 2,
           "cloud_mean": 24,
-          "uv_max": 9.6,
+          "uv_max": 9.4,
           "weather_code": 2
         }
       ]
@@ -4451,7 +4451,7 @@
           "precip_sum": 3.2,
           "precip_prob_max": 54,
           "cloud_mean": 94,
-          "uv_max": 7.7,
+          "uv_max": 8.6,
           "weather_code": 80
         },
         {
@@ -4464,7 +4464,7 @@
           "precip_sum": 4.3,
           "precip_prob_max": 70,
           "cloud_mean": 95,
-          "uv_max": 5.1,
+          "uv_max": 5.9,
           "weather_code": 96
         },
         {
@@ -4477,7 +4477,7 @@
           "precip_sum": 15,
           "precip_prob_max": 65,
           "cloud_mean": 99,
-          "uv_max": 9,
+          "uv_max": 9.4,
           "weather_code": 81
         },
         {
@@ -4490,7 +4490,7 @@
           "precip_sum": 0,
           "precip_prob_max": 4,
           "cloud_mean": 20,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -4503,7 +4503,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 24,
-          "uv_max": 9.7,
+          "uv_max": 9.5,
           "weather_code": 1
         }
       ]
@@ -4536,7 +4536,7 @@
           "precip_sum": 5.5,
           "precip_prob_max": 54,
           "cloud_mean": 99,
-          "uv_max": 8,
+          "uv_max": 9.5,
           "weather_code": 81
         },
         {
@@ -4549,7 +4549,7 @@
           "precip_sum": 2.9,
           "precip_prob_max": 70,
           "cloud_mean": 99,
-          "uv_max": 6.9,
+          "uv_max": 5.3,
           "weather_code": 53
         },
         {
@@ -4562,7 +4562,7 @@
           "precip_sum": 6.2,
           "precip_prob_max": 65,
           "cloud_mean": 97,
-          "uv_max": 8.9,
+          "uv_max": 9,
           "weather_code": 63
         },
         {
@@ -4588,7 +4588,7 @@
           "precip_sum": 0.6,
           "precip_prob_max": 8,
           "cloud_mean": 42,
-          "uv_max": 9.6,
+          "uv_max": 9.5,
           "weather_code": 51
         }
       ]
@@ -4621,7 +4621,7 @@
           "precip_sum": 3.8,
           "precip_prob_max": 54,
           "cloud_mean": 94,
-          "uv_max": 8.1,
+          "uv_max": 9.4,
           "weather_code": 80
         },
         {
@@ -4634,7 +4634,7 @@
           "precip_sum": 3,
           "precip_prob_max": 70,
           "cloud_mean": 98,
-          "uv_max": 5.7,
+          "uv_max": 6.5,
           "weather_code": 55
         },
         {
@@ -4647,7 +4647,7 @@
           "precip_sum": 7.7,
           "precip_prob_max": 65,
           "cloud_mean": 99,
-          "uv_max": 8.8,
+          "uv_max": 9.3,
           "weather_code": 63
         },
         {
@@ -4673,7 +4673,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 48,
-          "uv_max": 9.6,
+          "uv_max": 9.5,
           "weather_code": 3
         }
       ]
@@ -4706,7 +4706,7 @@
           "precip_sum": 3.8,
           "precip_prob_max": 54,
           "cloud_mean": 94,
-          "uv_max": 8.1,
+          "uv_max": 9.4,
           "weather_code": 80
         },
         {
@@ -4719,7 +4719,7 @@
           "precip_sum": 3,
           "precip_prob_max": 70,
           "cloud_mean": 98,
-          "uv_max": 5.7,
+          "uv_max": 6.5,
           "weather_code": 55
         },
         {
@@ -4732,7 +4732,7 @@
           "precip_sum": 7.7,
           "precip_prob_max": 65,
           "cloud_mean": 99,
-          "uv_max": 8.8,
+          "uv_max": 9.3,
           "weather_code": 63
         },
         {
@@ -4758,7 +4758,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 48,
-          "uv_max": 9.6,
+          "uv_max": 9.5,
           "weather_code": 3
         }
       ]
@@ -4791,7 +4791,7 @@
           "precip_sum": 3.4,
           "precip_prob_max": 51,
           "cloud_mean": 97,
-          "uv_max": 7.8,
+          "uv_max": 8.8,
           "weather_code": 81
         },
         {
@@ -4804,7 +4804,7 @@
           "precip_sum": 1.5,
           "precip_prob_max": 59,
           "cloud_mean": 95,
-          "uv_max": 5.1,
+          "uv_max": 4.3,
           "weather_code": 53
         },
         {
@@ -4817,7 +4817,7 @@
           "precip_sum": 23.7,
           "precip_prob_max": 78,
           "cloud_mean": 99,
-          "uv_max": 8.9,
+          "uv_max": 8.5,
           "weather_code": 82
         },
         {
@@ -4830,7 +4830,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 32,
-          "uv_max": 9.1,
+          "uv_max": 9.5,
           "weather_code": 2
         },
         {
@@ -4843,7 +4843,7 @@
           "precip_sum": 0,
           "precip_prob_max": 2,
           "cloud_mean": 20,
-          "uv_max": 9.6,
+          "uv_max": 9.4,
           "weather_code": 1
         }
       ]
@@ -4876,7 +4876,7 @@
           "precip_sum": 1.7,
           "precip_prob_max": 51,
           "cloud_mean": 89,
-          "uv_max": 8.3,
+          "uv_max": 9.5,
           "weather_code": 80
         },
         {
@@ -4889,7 +4889,7 @@
           "precip_sum": 1.1,
           "precip_prob_max": 59,
           "cloud_mean": 92,
-          "uv_max": 6,
+          "uv_max": 5.3,
           "weather_code": 51
         },
         {
@@ -4902,7 +4902,7 @@
           "precip_sum": 25.6,
           "precip_prob_max": 78,
           "cloud_mean": 99,
-          "uv_max": 9.3,
+          "uv_max": 8.1,
           "weather_code": 82
         },
         {
@@ -4915,7 +4915,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 13,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -4928,7 +4928,7 @@
           "precip_sum": 0,
           "precip_prob_max": 2,
           "cloud_mean": 29,
-          "uv_max": 9.6,
+          "uv_max": 9.5,
           "weather_code": 2
         }
       ]
@@ -4961,7 +4961,7 @@
           "precip_sum": 2.5,
           "precip_prob_max": 51,
           "cloud_mean": 94,
-          "uv_max": 8.3,
+          "uv_max": 9.5,
           "weather_code": 80
         },
         {
@@ -4974,7 +4974,7 @@
           "precip_sum": 1.2,
           "precip_prob_max": 59,
           "cloud_mean": 95,
-          "uv_max": 6,
+          "uv_max": 5.3,
           "weather_code": 53
         },
         {
@@ -4987,7 +4987,7 @@
           "precip_sum": 26.1,
           "precip_prob_max": 78,
           "cloud_mean": 100,
-          "uv_max": 9.3,
+          "uv_max": 8.1,
           "weather_code": 82
         },
         {
@@ -5000,7 +5000,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 24,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -5013,7 +5013,7 @@
           "precip_sum": 0,
           "precip_prob_max": 2,
           "cloud_mean": 24,
-          "uv_max": 9.6,
+          "uv_max": 9.5,
           "weather_code": 2
         }
       ]
@@ -5046,7 +5046,7 @@
           "precip_sum": 3.2,
           "precip_prob_max": 54,
           "cloud_mean": 94,
-          "uv_max": 7.7,
+          "uv_max": 8.6,
           "weather_code": 80
         },
         {
@@ -5059,7 +5059,7 @@
           "precip_sum": 4.3,
           "precip_prob_max": 70,
           "cloud_mean": 95,
-          "uv_max": 5.1,
+          "uv_max": 5.9,
           "weather_code": 96
         },
         {
@@ -5072,7 +5072,7 @@
           "precip_sum": 15,
           "precip_prob_max": 65,
           "cloud_mean": 99,
-          "uv_max": 9,
+          "uv_max": 9.4,
           "weather_code": 81
         },
         {
@@ -5085,7 +5085,7 @@
           "precip_sum": 0,
           "precip_prob_max": 4,
           "cloud_mean": 20,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -5098,7 +5098,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 24,
-          "uv_max": 9.7,
+          "uv_max": 9.5,
           "weather_code": 1
         }
       ]
@@ -5131,7 +5131,7 @@
           "precip_sum": 3.2,
           "precip_prob_max": 54,
           "cloud_mean": 94,
-          "uv_max": 7.7,
+          "uv_max": 8.6,
           "weather_code": 80
         },
         {
@@ -5144,7 +5144,7 @@
           "precip_sum": 4.3,
           "precip_prob_max": 70,
           "cloud_mean": 95,
-          "uv_max": 5.1,
+          "uv_max": 5.9,
           "weather_code": 96
         },
         {
@@ -5157,7 +5157,7 @@
           "precip_sum": 15,
           "precip_prob_max": 65,
           "cloud_mean": 99,
-          "uv_max": 9,
+          "uv_max": 9.4,
           "weather_code": 81
         },
         {
@@ -5170,7 +5170,7 @@
           "precip_sum": 0,
           "precip_prob_max": 4,
           "cloud_mean": 20,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -5183,7 +5183,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 24,
-          "uv_max": 9.7,
+          "uv_max": 9.5,
           "weather_code": 1
         }
       ]
@@ -5216,7 +5216,7 @@
           "precip_sum": 3.5,
           "precip_prob_max": 54,
           "cloud_mean": 92,
-          "uv_max": 8.1,
+          "uv_max": 9.4,
           "weather_code": 80
         },
         {
@@ -5229,7 +5229,7 @@
           "precip_sum": 3.4,
           "precip_prob_max": 70,
           "cloud_mean": 97,
-          "uv_max": 5.7,
+          "uv_max": 6.5,
           "weather_code": 55
         },
         {
@@ -5242,7 +5242,7 @@
           "precip_sum": 8.9,
           "precip_prob_max": 65,
           "cloud_mean": 99,
-          "uv_max": 8.8,
+          "uv_max": 9.3,
           "weather_code": 63
         },
         {
@@ -5268,7 +5268,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 39,
-          "uv_max": 9.6,
+          "uv_max": 9.5,
           "weather_code": 2
         }
       ]
@@ -5301,7 +5301,7 @@
           "precip_sum": 3.5,
           "precip_prob_max": 54,
           "cloud_mean": 92,
-          "uv_max": 7.7,
+          "uv_max": 8.7,
           "weather_code": 80
         },
         {
@@ -5314,7 +5314,7 @@
           "precip_sum": 3.4,
           "precip_prob_max": 70,
           "cloud_mean": 97,
-          "uv_max": 5.5,
+          "uv_max": 6,
           "weather_code": 55
         },
         {
@@ -5327,7 +5327,7 @@
           "precip_sum": 8.9,
           "precip_prob_max": 65,
           "cloud_mean": 99,
-          "uv_max": 8.9,
+          "uv_max": 9.4,
           "weather_code": 63
         },
         {
@@ -5340,7 +5340,7 @@
           "precip_sum": 0,
           "precip_prob_max": 4,
           "cloud_mean": 11,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 0
         },
         {
@@ -5353,7 +5353,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 39,
-          "uv_max": 9.7,
+          "uv_max": 9.5,
           "weather_code": 2
         }
       ]
@@ -5386,7 +5386,7 @@
           "precip_sum": 3.4,
           "precip_prob_max": 51,
           "cloud_mean": 97,
-          "uv_max": 7.8,
+          "uv_max": 8.8,
           "weather_code": 81
         },
         {
@@ -5399,7 +5399,7 @@
           "precip_sum": 1.5,
           "precip_prob_max": 59,
           "cloud_mean": 95,
-          "uv_max": 5.1,
+          "uv_max": 4.3,
           "weather_code": 53
         },
         {
@@ -5412,7 +5412,7 @@
           "precip_sum": 23.7,
           "precip_prob_max": 78,
           "cloud_mean": 99,
-          "uv_max": 8.9,
+          "uv_max": 8.5,
           "weather_code": 82
         },
         {
@@ -5425,7 +5425,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 32,
-          "uv_max": 9.1,
+          "uv_max": 9.5,
           "weather_code": 2
         },
         {
@@ -5438,7 +5438,7 @@
           "precip_sum": 0,
           "precip_prob_max": 2,
           "cloud_mean": 20,
-          "uv_max": 9.6,
+          "uv_max": 9.4,
           "weather_code": 1
         }
       ]
@@ -5471,7 +5471,7 @@
           "precip_sum": 1.7,
           "precip_prob_max": 35,
           "cloud_mean": 89,
-          "uv_max": 8.3,
+          "uv_max": 9.5,
           "weather_code": 80
         },
         {
@@ -5484,7 +5484,7 @@
           "precip_sum": 1.1,
           "precip_prob_max": 54,
           "cloud_mean": 92,
-          "uv_max": 6,
+          "uv_max": 5.3,
           "weather_code": 51
         },
         {
@@ -5497,7 +5497,7 @@
           "precip_sum": 25.6,
           "precip_prob_max": 73,
           "cloud_mean": 99,
-          "uv_max": 9.3,
+          "uv_max": 8.1,
           "weather_code": 82
         },
         {
@@ -5510,7 +5510,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 13,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -5523,7 +5523,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 29,
-          "uv_max": 9.6,
+          "uv_max": 9.5,
           "weather_code": 2
         }
       ]
@@ -5556,7 +5556,7 @@
           "precip_sum": 1.7,
           "precip_prob_max": 35,
           "cloud_mean": 89,
-          "uv_max": 8.3,
+          "uv_max": 9.5,
           "weather_code": 80
         },
         {
@@ -5569,7 +5569,7 @@
           "precip_sum": 1.1,
           "precip_prob_max": 54,
           "cloud_mean": 92,
-          "uv_max": 6,
+          "uv_max": 5.3,
           "weather_code": 51
         },
         {
@@ -5582,7 +5582,7 @@
           "precip_sum": 25.6,
           "precip_prob_max": 73,
           "cloud_mean": 99,
-          "uv_max": 9.3,
+          "uv_max": 8.1,
           "weather_code": 82
         },
         {
@@ -5595,7 +5595,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 13,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -5608,7 +5608,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 29,
-          "uv_max": 9.6,
+          "uv_max": 9.5,
           "weather_code": 2
         }
       ]
@@ -5641,7 +5641,7 @@
           "precip_sum": 1.7,
           "precip_prob_max": 51,
           "cloud_mean": 89,
-          "uv_max": 8.3,
+          "uv_max": 9.5,
           "weather_code": 80
         },
         {
@@ -5654,7 +5654,7 @@
           "precip_sum": 1.1,
           "precip_prob_max": 59,
           "cloud_mean": 92,
-          "uv_max": 6,
+          "uv_max": 5.3,
           "weather_code": 51
         },
         {
@@ -5667,7 +5667,7 @@
           "precip_sum": 25.6,
           "precip_prob_max": 78,
           "cloud_mean": 99,
-          "uv_max": 9.3,
+          "uv_max": 8.1,
           "weather_code": 82
         },
         {
@@ -5680,7 +5680,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 13,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -5693,7 +5693,7 @@
           "precip_sum": 0,
           "precip_prob_max": 2,
           "cloud_mean": 29,
-          "uv_max": 9.6,
+          "uv_max": 9.5,
           "weather_code": 2
         }
       ]
@@ -5726,7 +5726,7 @@
           "precip_sum": 2.5,
           "precip_prob_max": 51,
           "cloud_mean": 94,
-          "uv_max": 8.3,
+          "uv_max": 9.5,
           "weather_code": 80
         },
         {
@@ -5739,7 +5739,7 @@
           "precip_sum": 1.2,
           "precip_prob_max": 59,
           "cloud_mean": 95,
-          "uv_max": 6,
+          "uv_max": 5.3,
           "weather_code": 53
         },
         {
@@ -5752,7 +5752,7 @@
           "precip_sum": 26.1,
           "precip_prob_max": 78,
           "cloud_mean": 100,
-          "uv_max": 9.3,
+          "uv_max": 8.1,
           "weather_code": 82
         },
         {
@@ -5765,7 +5765,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 24,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -5778,7 +5778,7 @@
           "precip_sum": 0,
           "precip_prob_max": 2,
           "cloud_mean": 24,
-          "uv_max": 9.6,
+          "uv_max": 9.5,
           "weather_code": 2
         }
       ]
@@ -5811,7 +5811,7 @@
           "precip_sum": 2.5,
           "precip_prob_max": 51,
           "cloud_mean": 94,
-          "uv_max": 7.8,
+          "uv_max": 8.8,
           "weather_code": 80
         },
         {
@@ -5824,7 +5824,7 @@
           "precip_sum": 1.2,
           "precip_prob_max": 59,
           "cloud_mean": 95,
-          "uv_max": 5.1,
+          "uv_max": 4.3,
           "weather_code": 53
         },
         {
@@ -5837,7 +5837,7 @@
           "precip_sum": 26.1,
           "precip_prob_max": 78,
           "cloud_mean": 100,
-          "uv_max": 8.9,
+          "uv_max": 8.5,
           "weather_code": 82
         },
         {
@@ -5850,7 +5850,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 24,
-          "uv_max": 9.1,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -5863,7 +5863,7 @@
           "precip_sum": 0,
           "precip_prob_max": 2,
           "cloud_mean": 24,
-          "uv_max": 9.6,
+          "uv_max": 9.4,
           "weather_code": 2
         }
       ]
@@ -5896,7 +5896,7 @@
           "precip_sum": 2.5,
           "precip_prob_max": 51,
           "cloud_mean": 94,
-          "uv_max": 7.8,
+          "uv_max": 8.8,
           "weather_code": 80
         },
         {
@@ -5909,7 +5909,7 @@
           "precip_sum": 1.2,
           "precip_prob_max": 59,
           "cloud_mean": 95,
-          "uv_max": 5.1,
+          "uv_max": 4.3,
           "weather_code": 53
         },
         {
@@ -5922,7 +5922,7 @@
           "precip_sum": 26.1,
           "precip_prob_max": 78,
           "cloud_mean": 100,
-          "uv_max": 8.9,
+          "uv_max": 8.5,
           "weather_code": 82
         },
         {
@@ -5935,7 +5935,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 24,
-          "uv_max": 9.1,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -5948,7 +5948,7 @@
           "precip_sum": 0,
           "precip_prob_max": 2,
           "cloud_mean": 24,
-          "uv_max": 9.6,
+          "uv_max": 9.4,
           "weather_code": 2
         }
       ]
@@ -5981,7 +5981,7 @@
           "precip_sum": 3.4,
           "precip_prob_max": 51,
           "cloud_mean": 97,
-          "uv_max": 7.8,
+          "uv_max": 8.8,
           "weather_code": 81
         },
         {
@@ -5994,7 +5994,7 @@
           "precip_sum": 1.5,
           "precip_prob_max": 59,
           "cloud_mean": 95,
-          "uv_max": 5.1,
+          "uv_max": 4.3,
           "weather_code": 53
         },
         {
@@ -6007,7 +6007,7 @@
           "precip_sum": 23.7,
           "precip_prob_max": 78,
           "cloud_mean": 99,
-          "uv_max": 8.9,
+          "uv_max": 8.5,
           "weather_code": 82
         },
         {
@@ -6020,7 +6020,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 32,
-          "uv_max": 9.1,
+          "uv_max": 9.5,
           "weather_code": 2
         },
         {
@@ -6033,7 +6033,7 @@
           "precip_sum": 0,
           "precip_prob_max": 2,
           "cloud_mean": 20,
-          "uv_max": 9.6,
+          "uv_max": 9.4,
           "weather_code": 1
         }
       ]
@@ -6066,7 +6066,7 @@
           "precip_sum": 3.4,
           "precip_prob_max": 51,
           "cloud_mean": 97,
-          "uv_max": 7.8,
+          "uv_max": 8.8,
           "weather_code": 81
         },
         {
@@ -6079,7 +6079,7 @@
           "precip_sum": 1.5,
           "precip_prob_max": 59,
           "cloud_mean": 95,
-          "uv_max": 5.1,
+          "uv_max": 4.3,
           "weather_code": 53
         },
         {
@@ -6092,7 +6092,7 @@
           "precip_sum": 23.7,
           "precip_prob_max": 78,
           "cloud_mean": 99,
-          "uv_max": 8.9,
+          "uv_max": 8.5,
           "weather_code": 82
         },
         {
@@ -6105,7 +6105,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 32,
-          "uv_max": 9.1,
+          "uv_max": 9.5,
           "weather_code": 2
         },
         {
@@ -6118,7 +6118,7 @@
           "precip_sum": 0,
           "precip_prob_max": 2,
           "cloud_mean": 20,
-          "uv_max": 9.6,
+          "uv_max": 9.4,
           "weather_code": 1
         }
       ]
@@ -6151,7 +6151,7 @@
           "precip_sum": 2.5,
           "precip_prob_max": 51,
           "cloud_mean": 94,
-          "uv_max": 8.3,
+          "uv_max": 9.5,
           "weather_code": 80
         },
         {
@@ -6164,7 +6164,7 @@
           "precip_sum": 1.2,
           "precip_prob_max": 59,
           "cloud_mean": 95,
-          "uv_max": 6,
+          "uv_max": 5.3,
           "weather_code": 53
         },
         {
@@ -6177,7 +6177,7 @@
           "precip_sum": 26.1,
           "precip_prob_max": 78,
           "cloud_mean": 100,
-          "uv_max": 9.3,
+          "uv_max": 8.1,
           "weather_code": 82
         },
         {
@@ -6190,7 +6190,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 24,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -6203,7 +6203,7 @@
           "precip_sum": 0,
           "precip_prob_max": 2,
           "cloud_mean": 24,
-          "uv_max": 9.6,
+          "uv_max": 9.5,
           "weather_code": 2
         }
       ]
@@ -6236,7 +6236,7 @@
           "precip_sum": 2.4,
           "precip_prob_max": 35,
           "cloud_mean": 93,
-          "uv_max": 7.7,
+          "uv_max": 8.6,
           "weather_code": 80
         },
         {
@@ -6249,7 +6249,7 @@
           "precip_sum": 1.6,
           "precip_prob_max": 54,
           "cloud_mean": 92,
-          "uv_max": 5.1,
+          "uv_max": 5.9,
           "weather_code": 53
         },
         {
@@ -6262,7 +6262,7 @@
           "precip_sum": 22.3,
           "precip_prob_max": 73,
           "cloud_mean": 99,
-          "uv_max": 9,
+          "uv_max": 9.4,
           "weather_code": 82
         },
         {
@@ -6275,7 +6275,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 9,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -6288,7 +6288,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 29,
-          "uv_max": 9.7,
+          "uv_max": 9.5,
           "weather_code": 2
         }
       ]
@@ -6321,7 +6321,7 @@
           "precip_sum": 3.2,
           "precip_prob_max": 35,
           "cloud_mean": 94,
-          "uv_max": 7.7,
+          "uv_max": 8.6,
           "weather_code": 80
         },
         {
@@ -6334,7 +6334,7 @@
           "precip_sum": 4.3,
           "precip_prob_max": 54,
           "cloud_mean": 95,
-          "uv_max": 5.1,
+          "uv_max": 5.9,
           "weather_code": 96
         },
         {
@@ -6347,7 +6347,7 @@
           "precip_sum": 15,
           "precip_prob_max": 73,
           "cloud_mean": 99,
-          "uv_max": 9,
+          "uv_max": 9.4,
           "weather_code": 81
         },
         {
@@ -6360,7 +6360,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 20,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -6373,7 +6373,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 24,
-          "uv_max": 9.7,
+          "uv_max": 9.5,
           "weather_code": 1
         }
       ]
@@ -6406,7 +6406,7 @@
           "precip_sum": 3.5,
           "precip_prob_max": 54,
           "cloud_mean": 92,
-          "uv_max": 7.7,
+          "uv_max": 8.7,
           "weather_code": 80
         },
         {
@@ -6419,7 +6419,7 @@
           "precip_sum": 3.4,
           "precip_prob_max": 70,
           "cloud_mean": 97,
-          "uv_max": 5.5,
+          "uv_max": 6,
           "weather_code": 55
         },
         {
@@ -6432,7 +6432,7 @@
           "precip_sum": 8.9,
           "precip_prob_max": 65,
           "cloud_mean": 99,
-          "uv_max": 8.9,
+          "uv_max": 9.4,
           "weather_code": 63
         },
         {
@@ -6445,7 +6445,7 @@
           "precip_sum": 0,
           "precip_prob_max": 4,
           "cloud_mean": 11,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 0
         },
         {
@@ -6458,7 +6458,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 39,
-          "uv_max": 9.7,
+          "uv_max": 9.5,
           "weather_code": 2
         }
       ]
@@ -6491,7 +6491,7 @@
           "precip_sum": 3.5,
           "precip_prob_max": 54,
           "cloud_mean": 92,
-          "uv_max": 7.7,
+          "uv_max": 8.7,
           "weather_code": 80
         },
         {
@@ -6504,7 +6504,7 @@
           "precip_sum": 3.4,
           "precip_prob_max": 70,
           "cloud_mean": 97,
-          "uv_max": 5.5,
+          "uv_max": 6,
           "weather_code": 55
         },
         {
@@ -6517,7 +6517,7 @@
           "precip_sum": 8.9,
           "precip_prob_max": 65,
           "cloud_mean": 99,
-          "uv_max": 8.9,
+          "uv_max": 9.4,
           "weather_code": 63
         },
         {
@@ -6530,7 +6530,7 @@
           "precip_sum": 0,
           "precip_prob_max": 4,
           "cloud_mean": 11,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 0
         },
         {
@@ -6543,7 +6543,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 39,
-          "uv_max": 9.7,
+          "uv_max": 9.5,
           "weather_code": 2
         }
       ]
@@ -6576,7 +6576,7 @@
           "precip_sum": 3.5,
           "precip_prob_max": 54,
           "cloud_mean": 92,
-          "uv_max": 8.1,
+          "uv_max": 9.4,
           "weather_code": 80
         },
         {
@@ -6589,7 +6589,7 @@
           "precip_sum": 3.4,
           "precip_prob_max": 70,
           "cloud_mean": 97,
-          "uv_max": 5.7,
+          "uv_max": 6.5,
           "weather_code": 55
         },
         {
@@ -6602,7 +6602,7 @@
           "precip_sum": 8.9,
           "precip_prob_max": 65,
           "cloud_mean": 99,
-          "uv_max": 8.8,
+          "uv_max": 9.3,
           "weather_code": 63
         },
         {
@@ -6628,7 +6628,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 39,
-          "uv_max": 9.6,
+          "uv_max": 9.5,
           "weather_code": 2
         }
       ]
@@ -6661,7 +6661,7 @@
           "precip_sum": 3.5,
           "precip_prob_max": 54,
           "cloud_mean": 92,
-          "uv_max": 8.1,
+          "uv_max": 9.4,
           "weather_code": 80
         },
         {
@@ -6674,7 +6674,7 @@
           "precip_sum": 3.4,
           "precip_prob_max": 70,
           "cloud_mean": 97,
-          "uv_max": 5.7,
+          "uv_max": 6.5,
           "weather_code": 55
         },
         {
@@ -6687,7 +6687,7 @@
           "precip_sum": 8.9,
           "precip_prob_max": 65,
           "cloud_mean": 99,
-          "uv_max": 8.8,
+          "uv_max": 9.3,
           "weather_code": 63
         },
         {
@@ -6713,7 +6713,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 39,
-          "uv_max": 9.6,
+          "uv_max": 9.5,
           "weather_code": 2
         }
       ]
@@ -6746,7 +6746,7 @@
           "precip_sum": 3.8,
           "precip_prob_max": 54,
           "cloud_mean": 94,
-          "uv_max": 8.1,
+          "uv_max": 9.4,
           "weather_code": 80
         },
         {
@@ -6759,7 +6759,7 @@
           "precip_sum": 3,
           "precip_prob_max": 70,
           "cloud_mean": 98,
-          "uv_max": 5.7,
+          "uv_max": 6.5,
           "weather_code": 55
         },
         {
@@ -6772,7 +6772,7 @@
           "precip_sum": 7.7,
           "precip_prob_max": 65,
           "cloud_mean": 99,
-          "uv_max": 8.8,
+          "uv_max": 9.3,
           "weather_code": 63
         },
         {
@@ -6798,7 +6798,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 48,
-          "uv_max": 9.6,
+          "uv_max": 9.5,
           "weather_code": 3
         }
       ]
@@ -6831,7 +6831,7 @@
           "precip_sum": 3.6,
           "precip_prob_max": 54,
           "cloud_mean": 98,
-          "uv_max": 7.8,
+          "uv_max": 8.8,
           "weather_code": 81
         },
         {
@@ -6844,7 +6844,7 @@
           "precip_sum": 1.7,
           "precip_prob_max": 70,
           "cloud_mean": 97,
-          "uv_max": 5.1,
+          "uv_max": 4.3,
           "weather_code": 53
         },
         {
@@ -6857,7 +6857,7 @@
           "precip_sum": 17.6,
           "precip_prob_max": 65,
           "cloud_mean": 97,
-          "uv_max": 8.9,
+          "uv_max": 8.5,
           "weather_code": 81
         },
         {
@@ -6870,7 +6870,7 @@
           "precip_sum": 0,
           "precip_prob_max": 4,
           "cloud_mean": 13,
-          "uv_max": 9.1,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -6883,7 +6883,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 27,
-          "uv_max": 9.6,
+          "uv_max": 9.4,
           "weather_code": 45
         }
       ]
@@ -6916,7 +6916,7 @@
           "precip_sum": 3.6,
           "precip_prob_max": 54,
           "cloud_mean": 98,
-          "uv_max": 7.8,
+          "uv_max": 8.8,
           "weather_code": 81
         },
         {
@@ -6929,7 +6929,7 @@
           "precip_sum": 1.7,
           "precip_prob_max": 70,
           "cloud_mean": 97,
-          "uv_max": 5.1,
+          "uv_max": 4.3,
           "weather_code": 53
         },
         {
@@ -6942,7 +6942,7 @@
           "precip_sum": 17.6,
           "precip_prob_max": 65,
           "cloud_mean": 97,
-          "uv_max": 8.9,
+          "uv_max": 8.5,
           "weather_code": 81
         },
         {
@@ -6955,7 +6955,7 @@
           "precip_sum": 0,
           "precip_prob_max": 4,
           "cloud_mean": 13,
-          "uv_max": 9.1,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -6968,7 +6968,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 27,
-          "uv_max": 9.6,
+          "uv_max": 9.4,
           "weather_code": 45
         }
       ]
@@ -7001,7 +7001,7 @@
           "precip_sum": 3.2,
           "precip_prob_max": 54,
           "cloud_mean": 94,
-          "uv_max": 7.7,
+          "uv_max": 8.6,
           "weather_code": 80
         },
         {
@@ -7014,7 +7014,7 @@
           "precip_sum": 4.3,
           "precip_prob_max": 70,
           "cloud_mean": 95,
-          "uv_max": 5.1,
+          "uv_max": 5.9,
           "weather_code": 96
         },
         {
@@ -7027,7 +7027,7 @@
           "precip_sum": 15,
           "precip_prob_max": 65,
           "cloud_mean": 99,
-          "uv_max": 9,
+          "uv_max": 9.4,
           "weather_code": 81
         },
         {
@@ -7040,7 +7040,7 @@
           "precip_sum": 0,
           "precip_prob_max": 4,
           "cloud_mean": 20,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -7053,7 +7053,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 24,
-          "uv_max": 9.7,
+          "uv_max": 9.5,
           "weather_code": 1
         }
       ]
@@ -7086,7 +7086,7 @@
           "precip_sum": 3.2,
           "precip_prob_max": 54,
           "cloud_mean": 94,
-          "uv_max": 7.7,
+          "uv_max": 8.6,
           "weather_code": 80
         },
         {
@@ -7099,7 +7099,7 @@
           "precip_sum": 4.3,
           "precip_prob_max": 70,
           "cloud_mean": 95,
-          "uv_max": 5.1,
+          "uv_max": 5.9,
           "weather_code": 96
         },
         {
@@ -7112,7 +7112,7 @@
           "precip_sum": 15,
           "precip_prob_max": 65,
           "cloud_mean": 99,
-          "uv_max": 9,
+          "uv_max": 9.4,
           "weather_code": 81
         },
         {
@@ -7125,7 +7125,7 @@
           "precip_sum": 0,
           "precip_prob_max": 4,
           "cloud_mean": 20,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -7138,7 +7138,7 @@
           "precip_sum": 0,
           "precip_prob_max": 8,
           "cloud_mean": 24,
-          "uv_max": 9.7,
+          "uv_max": 9.5,
           "weather_code": 1
         }
       ]
@@ -7171,7 +7171,7 @@
           "precip_sum": 1.7,
           "precip_prob_max": 35,
           "cloud_mean": 89,
-          "uv_max": 8.3,
+          "uv_max": 9.5,
           "weather_code": 80
         },
         {
@@ -7184,7 +7184,7 @@
           "precip_sum": 1.1,
           "precip_prob_max": 54,
           "cloud_mean": 92,
-          "uv_max": 6,
+          "uv_max": 5.3,
           "weather_code": 51
         },
         {
@@ -7197,7 +7197,7 @@
           "precip_sum": 25.6,
           "precip_prob_max": 73,
           "cloud_mean": 99,
-          "uv_max": 9.3,
+          "uv_max": 8.1,
           "weather_code": 82
         },
         {
@@ -7210,7 +7210,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 13,
-          "uv_max": 9,
+          "uv_max": 9.5,
           "weather_code": 1
         },
         {
@@ -7223,7 +7223,7 @@
           "precip_sum": 0,
           "precip_prob_max": 0,
           "cloud_mean": 29,
-          "uv_max": 9.6,
+          "uv_max": 9.5,
           "weather_code": 2
         }
       ]
