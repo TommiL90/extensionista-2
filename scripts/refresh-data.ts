@@ -1,5 +1,5 @@
 /**
- * Pipeline de dados QualPraia (sem IA). Uso: npm run data:refresh [-- --only=weather|ima]
+ * Pipeline de dados QualPraia (sem IA). Uso: bun run data:refresh [-- --only=weather|ima]
  * 1) IMA/SC: relatório PDF mais recente (condição + data) + payload JSON do mapa oficial (coordenadas)
  *    + análises por ponto (E. coli das últimas 5 coletas).
  * 2) Open-Meteo: previsão horária nas coordenadas de cada ponto, agregada por dia (9h–17h).
@@ -8,6 +8,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { extractText, getDocumentProxy } from "unpdf";
+import { z } from "zod";
 import { parseEcoliResult, parseImaReportText } from "../src/server/ima-parser";
 import { slugify, zoneForBeach } from "../src/server/zones";
 import { tideExtremes } from "../src/server/marine";
@@ -21,28 +22,41 @@ const log = (...a: unknown[]) => console.log("[pipeline]", ...a);
 const now = new Date().toISOString();
 const only = process.argv.find((a) => a.startsWith("--only="))?.split("=")[1];
 
-async function post<T>(path: string, body: Record<string, string> = {}): Promise<T> {
-  const r = await fetch(IMA + path, { method: "POST", body: new URLSearchParams(body) });
+const TIMEOUT_MS = 30_000;
+const MAX_PDF_BYTES = 20 * 1024 * 1024;
+/** fetch com timeout: um endpoint travado não pode segurar o workflow. */
+const fetchT = (url: string, init: RequestInit = {}) => fetch(url, { ...init, signal: AbortSignal.timeout(TIMEOUT_MS) });
+
+// Endpoints do IMA não são documentados: validar o formato antes de usar (fail-closed se mudar).
+const str = z.string().max(500);
+const ListaSchema = z.array(z.object({ NUMERO: z.coerce.string(), DATA_RELATORIO: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) }).passthrough()).min(1);
+const MapaSchema = z.array(z.object({ CODIGO: z.coerce.string().regex(/^[\w-]{1,64}$/), MUNICIPIO: str, PONTO_NOME: str, BALNEARIO: str, LOCALIZACAO: str, LATITUDE: z.coerce.string(), LONGITUDE: z.coerce.string() }).passthrough());
+const AnaliseSchema = z.array(z.object({ DATA: z.string().regex(/^\d{2}\/\d{2}\/\d{4}$/), CONDICAO: str, CHUVA: str.nullish().transform((v) => v ?? ""), RESULTADO: z.coerce.string().max(100) }).passthrough());
+const OpenMeteoSchema = z.object({ latitude: z.number(), longitude: z.number(), hourly: z.object({ time: z.array(z.string()) }).catchall(z.array(z.number().nullable())) });
+const OpenMeteoBatch = z.union([z.array(OpenMeteoSchema), OpenMeteoSchema]);
+
+async function post<T>(path: string, schema: z.ZodType<T>, body: Record<string, string> = {}): Promise<T> {
+  const r = await fetchT(IMA + path, { method: "POST", body: new URLSearchParams(body) });
   if (!r.ok) throw new Error(path + " HTTP " + r.status);
-  return r.json() as Promise<T>;
+  return schema.parse(await r.json());
 }
 
-interface MapaItem { CODIGO: string; MUNICIPIO: string; PONTO_NOME: string; BALNEARIO: string; LOCALIZACAO: string; LATITUDE: string; LONGITUDE: string; ULTIMA_COLETA: string; CONDICAO: string }
-interface Analise { DATA: string; CONDICAO: string; CHUVA: string; RESULTADO: string }
-
 async function refreshIma(): Promise<void> {
-  const lista = (await (await fetch(IMA + "relatorio/lista")).json()) as { NUMERO: string; DATA_RELATORIO: string }[];
+  const listaRes = await fetchT(IMA + "relatorio/lista");
+  if (!listaRes.ok) throw new Error("relatorio/lista HTTP " + listaRes.status);
+  const lista = ListaSchema.parse(await listaRes.json());
   const latest = lista.map((l) => l.DATA_RELATORIO).sort().at(-1);
   if (!latest) throw new Error("Lista de relatórios vazia");
   const pdfUrl = IMA + "relatorio/downloadPDF/" + latest;
-  const pdfRes = await fetch(pdfUrl);
+  const pdfRes = await fetchT(pdfUrl);
   if (!pdfRes.ok) throw new Error("PDF HTTP " + pdfRes.status);
   const buf = new Uint8Array(await pdfRes.arrayBuffer());
+  if (buf.byteLength > MAX_PDF_BYTES || !/^%PDF-/.test(new TextDecoder().decode(buf.slice(0, 5)))) throw new Error("PDF inválido ou grande demais");
   const { text } = await extractText(await getDocumentProxy(buf), { mergePages: true });
   const report = parseImaReportText(text);
   log("relatório", report.report_number, report.report_date, report.points.length, "pontos");
 
-  const mapa = (await post<MapaItem[]>("relatorio/mapa")).filter((m) => /^Florian/i.test(m.MUNICIPIO));
+  const mapa = (await post("relatorio/mapa", MapaSchema)).filter((m) => /^Florian/i.test(m.MUNICIPIO));
   const byNumber = new Map(mapa.map((m) => [Number(m.PONTO_NOME.replace(/\D/g, "")), m]));
   const wanted = [...report.points.map((p) => p.point_number), ...report.suspended];
   const missing = wanted.filter((n) => !byNumber.has(n));
@@ -63,7 +77,7 @@ async function refreshIma(): Promise<void> {
     const parsed = report.points.find((p) => p.point_number === n);
     let history: SanitaryEntry["history"] = [];
     try {
-      const a = await post<Analise[]>("relatorio/analisesPonto", { codigo: m.CODIGO });
+      const a = await post("relatorio/analisesPonto", AnaliseSchema, { codigo: m.CODIGO });
       history = a.slice(0, 5).map((x) => ({
         date: x.DATA.split("/").reverse().join("-"), ...parseEcoliResult(x.RESULTADO),
         condition: x.CONDICAO, rain: x.CHUVA || null,
@@ -95,9 +109,9 @@ async function refreshWeather(): Promise<void> {
       latitude: batch.map((p) => p.latitude).join(","), longitude: batch.map((p) => p.longitude).join(","),
       hourly: HOURLY.join(","), timezone: "America/Sao_Paulo", forecast_days: "6", cell_selection: "sea", wind_speed_unit: "kmh",
     });
-    const r = await fetch(url);
+    const r = await fetchT(url);
     if (!r.ok) throw new Error("Open-Meteo HTTP " + r.status + " " + (await r.text()).slice(0, 200));
-    const json = (await r.json()) as OpenMeteoResponse | OpenMeteoResponse[];
+    const json: OpenMeteoResponse | OpenMeteoResponse[] = OpenMeteoBatch.parse(await r.json());
     const arr: OpenMeteoResponse[] = Array.isArray(json) ? json : [json];
     if (arr.length !== batch.length) throw new Error("Open-Meteo devolveu " + arr.length + " de " + batch.length);
     arr.forEach((res, k) => out.push({ point_id: batch[k].point_id, grid_latitude: res.latitude, grid_longitude: res.longitude, days: aggregate(res.hourly) }));
@@ -121,9 +135,9 @@ async function refreshMarine(): Promise<void> {
       latitude: batch.map((p) => p.latitude).join(","), longitude: batch.map((p) => p.longitude).join(","),
       hourly: MARINE_HOURLY.join(","), timezone: "America/Sao_Paulo", forecast_days: "6", cell_selection: "sea",
     });
-    const r = await fetch(url);
+    const r = await fetchT(url);
     if (!r.ok) throw new Error("Open-Meteo Marine HTTP " + r.status + " " + (await r.text()).slice(0, 200));
-    const json = (await r.json()) as OpenMeteoResponse | OpenMeteoResponse[];
+    const json: OpenMeteoResponse | OpenMeteoResponse[] = OpenMeteoBatch.parse(await r.json());
     const arr: OpenMeteoResponse[] = Array.isArray(json) ? json : [json];
     if (arr.length !== batch.length) throw new Error("Marine devolveu " + arr.length + " de " + batch.length);
     arr.forEach((res, k) => out.push({ point_id: batch[k].point_id, grid_latitude: res.latitude, grid_longitude: res.longitude, days: aggregateMarine(res.hourly) }));
