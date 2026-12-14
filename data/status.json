@@ -1,0 +1,14 @@
+{
+  "ima": {
+    "ok": true,
+    "last_attempt_at": "2026-12-13T23:28:48.472Z",
+    "last_success_at": "2026-12-13T23:28:48.472Z",
+    "error": null
+  },
+  "weather": {
+    "ok": true,
+    "last_attempt_at": "2026-12-13T23:40:41.436Z",
+    "last_success_at": "2026-12-13T23:40:41.436Z",
+    "error": null
+  }
+}

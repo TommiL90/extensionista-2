@@ -1,0 +1,74 @@
+{
+  "note": "ESTIMATIVA. Horários típicos de congestionamento na alta temporada (dez–mar), compilados de padrões conhecidos e reportagens locais; não é trânsito em tempo real.",
+  "source": "Curadoria manual QualPraia, 13/12/2026 (ver docs/TRAFEGO.md)",
+  "corridors": [
+    {
+      "id": "sc-401",
+      "name": "SC-401 (Norte da Ilha)",
+      "zones": [
+        "norte"
+      ],
+      "peaks": [
+        {
+          "when": "ida",
+          "hours": "08:30–11:30"
+        },
+        {
+          "when": "volta",
+          "hours": "16:30–20:00"
+        }
+      ]
+    },
+    {
+      "id": "sc-405",
+      "name": "SC-405 / Rio Tavares (Sul da Ilha)",
+      "zones": [
+        "sul"
+      ],
+      "peaks": [
+        {
+          "when": "ida",
+          "hours": "08:00–11:00"
+        },
+        {
+          "when": "volta",
+          "hours": "16:00–19:30"
+        }
+      ]
+    },
+    {
+      "id": "lagoa",
+      "name": "Lagoa da Conceição / Joaquina (Leste)",
+      "zones": [
+        "leste"
+      ],
+      "peaks": [
+        {
+          "when": "ida",
+          "hours": "09:00–12:00"
+        },
+        {
+          "when": "volta",
+          "hours": "16:30–20:30"
+        }
+      ]
+    },
+    {
+      "id": "pontes",
+      "name": "Pontes / Via Expressa (Continente)",
+      "zones": [
+        "centro"
+      ],
+      "peaks": [
+        {
+          "when": "ida",
+          "hours": "07:00–09:30"
+        },
+        {
+          "when": "volta",
+          "hours": "17:00–19:30"
+        }
+      ]
+    }
+  ]
+}
