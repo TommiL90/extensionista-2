@@ -18,6 +18,9 @@
 - 13/12/2026 — **Quatro idiomas (pt, es, en, ru):** a comunidade externa inclui turistas argentinos, chilenos, anglófonos e russos, além de moradores e pequenos hospedagens.
 - 13/12/2026 — **Automação do Instagram também determinística, no cron do repositório:** o post diário roda no GitHub Actions às 07:30 (após o refresh das 07:00), com legenda/texto alternativo por template e imagem gerada pelo site, publicado via Instagram Graph API. Não depende de agente de IA nem de sessão de navegador; é idempotente por dia (`data/instagram-posts.json`) e fail-closed. Depende só de configuração única: conta Criador/Empresa vinculada a Página do Facebook, token de longa duração nos secrets do GitHub e site publicado (a Meta busca a imagem pela URL). Passo a passo em `docs/INSTAGRAM-AUTOMACAO.md`; dry-run validado em 13/12/2026 com o Top 5 real do dia.
 - 13/12/2026 — **Relatório depois do MVP:** construir primeiro e completar o informe na quinta-feira (17/12/2026) a partir da experiência real, em vez de escrever metodologia e resultados antes de existirem.
+- 13/12/2026 — **Concorrência analisada antes de divulgar:** já existem páginas de balneabilidade em Florianópolis (FloripaTrip, Vai Ter Praia, Salva Praia, entre outras), mas agregam por praia ou apenas espelham o boletim oficial. A diferenciação do QualPraia é o ponto de coleta: 85 pontos com coordenadas, clima consultado em cada ponto, score aberto e reproduzível e Top 5 acionável. Da análise vieram melhorias de conteúdo/SEO (resposta primeiro com contagem de próprios/impróprios e data do relatório, ItemList do Top 5, links entre pontos da mesma praia, conteúdo real no blog) registradas em `docs/SEO-CONCORRENCIA.md`. Não foram copiados perfis de viajante nem características de praia sem fonte verificada.
+- 13/12/2026 — **Mar, maré e esportes por ponto:** o pipeline determinístico passou a baixar também dados marinhos da Open-Meteo Marine (ondas, swell, temperatura do mar e nível do mar com maré, modelo de ~8 km declarado como referência, não tábua oficial da Marinha). Cada ponto mostra horários de maré alta/baixa e etiquetas de esporte por regras abertas e testadas (surf: onda 0,5–2,0 m e período ≥ 7 s; kitesurf/windsurf: vento 22–46 km/h; SUP/kayak: onda ≤ 0,5 m e vento ≤ 20 km/h). A pergunta que o produto responde deixou de ser só "próprio ou impróprio" e passou a ser "para qual praia vou hoje, e para fazer o quê".
+- 13/12/2026 — **Sustentabilidade do projeto:** espaços publicitários rotulados "Anuncie aqui" com planos mensal/anual via WhatsApp (número só em variável de ambiente, fora do repositório) e projeção de visitas/preços em `docs/PUBLICIDADE.md`, sem promessa de tráfego garantido. Anúncio nunca acima do ranking.
 
 ## Dificuldades (mínimo 3)
 
@@ -40,7 +43,8 @@
 - Pontos processados: **85** (83 do programa + 2 suspensos por obras, pontos 94 e 96), todos com coordenadas do payload do mapa do IMA.
 - Relatório IMA vigente no snapshot: nº 2, de **11/12/2026** — **61 próprios, 22 impróprios, 2 suspensos**. Coletas entre 07/12 e 09/12/2026.
 - Clima: 85 pontos × 6 dias (hoje + 5), última atualização do snapshot em 13/12/2026 23:40 UTC, pipeline IMA e clima com sucesso (`data/status.json`).
-- Qualidade: **28/28 testes** passando (score, parser IMA incluindo qualificadores de E. coli, coleta), lint, typecheck e build aprovados na noite de 13/12/2026.
+- Correção de E. coli censurado publicada e refresh executado na noite de 13/12/2026: 15 pontos com "<10" e 1 com ">24196" preservados como texto original. Top 5 corrigido do dia: Daniela, Jurerê Internacional, Forte, Sambaqui e Jurerê, todos nota 88.
+- Qualidade: **33/33 testes** passando (score, parser IMA incluindo qualificadores de E. coli, coleta, regras de mar/esportes), lint, typecheck e build aprovados na noite de 13/12/2026.
 - Acessos / usuários (data e hora): **ainda nenhum** — site não publicado em 13/12/2026 (`qualpraia.vercel.app` respondeu 404 na revisão). Preencher após o deploy, com prints do Vercel Web Analytics.
 - Feedbacks recebidos: **ainda nenhum** — formulário não conectado em 13/12/2026 (`NEXT_PUBLIC_FEEDBACK_FORM_URL` vazia). Preencher após conectar o Google Form e divulgar.
 - LinkedIn (curtidas / comentários): **ainda não publicado**. Preencher após a publicação do projeto funcionando.
@@ -57,7 +61,7 @@
 
 ## Pendências até a entrega (quinta 17/12/2026)
 
-1. Deploy público + variáveis de ambiente (URL do site e do formulário de feedback) + ativar Analytics/Speed Insights.
-2. Commit/push da correção de E. coli censurado + regra neutra (score 1.1.0) e refresh de dados para popular `e_coli_raw` antes de divulgar o Top 5 — sem o refresh, pontos "<10" ficam temporariamente no neutro 50.
-3. Divulgação e aplicação na comunidade: LinkedIn, Instagram e feedback real.
+1. Deploy público + variáveis de ambiente (URL do site, formulário de feedback e WhatsApp de anúncios) + ativar Analytics/Speed Insights + Search Console/Bing com o sitemap.
+2. Criar a conta de Instagram (`@qualpraia.floripa`, kit em `docs/INSTAGRAM-CONTA.md`) e commitar `.github/workflows/instagram-post.yml` (existe só local: a app de Muse não tem permissão de workflows no GitHub).
+3. Divulgação e aplicação na comunidade: LinkedIn, Instagram e feedback real, com prints por dia.
 4. Vídeo de apresentação de até 5 minutos, PDF de evidências no template, campos do AVA (inclui RU e nº de pessoas impactadas) e subida com margem.
