@@ -34,7 +34,7 @@ export default async function PostPage({ params }: P) {
       <h1 className="text-4xl font-extrabold leading-tight">{t.title}</h1>
       <p className="text-sm text-muted-foreground"><time dateTime={p.date}>{p.date}</time></p>
       <p className="rounded-xl bg-secondary p-4 font-medium text-secondary-foreground">{t.summary}</p>
-      <AdSlot label={m.ad} placeholder={m.adPlaceholder} />
+      <AdSlot label={m.ad} placeholder={m.adPlaceholder} cta={m.adCta} message={m.adMessage} />
       {t.body.map((b) => <p key={b}>{b}</p>)}
       {beach && (<p className="flex flex-wrap items-center gap-2"><Link className="font-semibold underline" href={"/pontos/" + beach.point.point_id} locale={locale}>{beach.point.beach_name} · {m.point} {beach.point.point_id}</Link><StatusBadge condition={beach.sanitary.condition} label={m.status[beach.sanitary.condition]} /></p>)}
     </article>

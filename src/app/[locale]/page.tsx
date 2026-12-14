@@ -49,7 +49,7 @@ export default async function Home({ params }: LocaleParams) {
         <h2 id="todas" className="text-2xl font-extrabold">{m.allPoints}</h2>
         <BeachExplorer points={points} labels={labels} locale={locale} />
       </section>
-      <AdSlot label={m.ad} placeholder={m.adPlaceholder} />
+      <AdSlot label={m.ad} placeholder={m.adPlaceholder} cta={m.adCta} message={m.adMessage} />
       <section aria-labelledby="editorial" className="space-y-3">
         <h2 id="editorial" className="text-2xl font-extrabold">{m.blogTitle} · {m.nav.reco}</h2>
         <ul className="grid gap-3 md:grid-cols-2">
