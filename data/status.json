@@ -10,5 +10,11 @@
     "last_attempt_at": "2026-12-14T01:19:55.165Z",
     "last_success_at": "2026-12-14T01:19:55.165Z",
     "error": null
+  },
+  "marine": {
+    "ok": true,
+    "last_attempt_at": "2026-12-14T01:25:10.980Z",
+    "last_success_at": "2026-12-14T01:25:10.980Z",
+    "error": null
   }
 }

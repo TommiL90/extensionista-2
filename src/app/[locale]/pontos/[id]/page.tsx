@@ -4,8 +4,9 @@ import { FreshnessBar } from "@/components/freshness-bar";
 import { JsonLd } from "@/components/json-ld";
 import { GustBadge, StatusBadge } from "@/components/status-badge";
 import { Link } from "@/i18n/navigation";
-import { SITE_URL, formatDate, getRanking, points, traffic, weather, weekday } from "@/server/data";
+import { SITE_URL, formatDate, getRanking, marine, points, traffic, weather, weekday } from "@/server/data";
 import { comfortScore, WEIGHTS } from "@/server/score";
+import { classifySports } from "@/server/marine";
 import { pageMetadata, resolveLocale } from "@/lib/page";
 import { htmlLang, locales } from "@/messages";
 
@@ -32,6 +33,8 @@ export default async function PointPage({ params }: P) {
   if (!r) notFound();
   const pos = rank.top.findIndex((t) => t.point.point_id === r.point.point_id);
   const wx = weather.points.find((w) => w.point_id === r.point.point_id);
+  const sea = marine.points.find((w) => w.point_id === r.point.point_id)?.days.find((d) => d.date === rank.date);
+  const sports = sea && r.day ? classifySports(sea, r.day.wind_mean) : [];
   const corridors = traffic.corridors.filter((c) => c.zones.includes(r.point.zone));
   const url = SITE_URL + "/" + locale + "/pontos/" + id;
   return (
@@ -75,6 +78,23 @@ export default async function PointPage({ params }: P) {
           </table>
         ) : (<p>{m.whyNotRanked}</p>)}
       </section>
+
+      {sea && (
+        <section aria-labelledby="sea" className="space-y-2">
+          <h2 id="sea" className="text-2xl font-extrabold">{m.seaSports}</h2>
+          <dl className="grid grid-cols-2 gap-2 sm:max-w-lg">
+            <dt className="text-muted-foreground">{m.waves}</dt><dd className="font-semibold">{sea.wave_max} m · {sea.wave_period_max} s</dd>
+            <dt className="text-muted-foreground">{m.swell}</dt><dd className="font-semibold">{sea.swell_max} m · {sea.swell_dir}°</dd>
+            {sea.sea_temp != null && (<><dt className="text-muted-foreground">{m.seaTemp}</dt><dd className="font-semibold">{sea.sea_temp}°C</dd></>)}
+            <dt className="text-muted-foreground">{m.tideHigh}</dt><dd className="font-semibold">{sea.tide_high.map((t) => t.time + " (" + t.height + " m)").join(" · ") || m.notAvailable}</dd>
+            <dt className="text-muted-foreground">{m.tideLow}</dt><dd className="font-semibold">{sea.tide_low.map((t) => t.time + " (" + t.height + " m)").join(" · ") || m.notAvailable}</dd>
+          </dl>
+          {sports.length ? (
+            <ul className="flex flex-wrap gap-2">{sports.map((k) => <li key={k} className="rounded-full bg-secondary px-3 py-1.5 font-semibold text-secondary-foreground">{m.sports[k]}</li>)}</ul>
+          ) : (<p className="text-sm text-muted-foreground">{m.sportsNone}</p>)}
+          <p className="text-sm text-muted-foreground">{m.tideNote}</p>
+        </section>
+      )}
 
       <section aria-labelledby="fc" className="space-y-2">
         <h2 id="fc" className="text-2xl font-extrabold">{m.forecast}</h2>

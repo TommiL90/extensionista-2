@@ -10,7 +10,8 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { extractText, getDocumentProxy } from "unpdf";
 import { parseEcoliResult, parseImaReportText } from "../src/server/ima-parser";
 import { slugify, zoneForBeach } from "../src/server/zones";
-import type { DayWeather, ImaSnapshot, PipelineStatus, Point, PointWeather, SanitaryEntry, WeatherSnapshot } from "../src/lib/types";
+import { tideExtremes } from "../src/server/marine";
+import type { DayMarine, DayWeather, ImaSnapshot, MarineSnapshot, PipelineStatus, Point, PointMarine, PointWeather, SanitaryEntry, WeatherSnapshot } from "../src/lib/types";
 
 const IMA = "https://balneabilidade.ima.sc.gov.br/";
 const DATA = new URL("../data/", import.meta.url);
@@ -106,6 +107,52 @@ async function refreshWeather(): Promise<void> {
   log("clima ok", out.length, "pontos; células distintas:", new Set(out.map((o) => o.grid_latitude + "," + o.grid_longitude)).size);
 }
 
+
+const MARINE_HOURLY = ["wave_height", "wave_period", "swell_wave_height", "swell_wave_direction", "sea_surface_temperature", "sea_level_height_msl"];
+
+/** Mar (Open-Meteo Marine): ondas, swell, temperatura do mar e maré modelada por ponto. */
+async function refreshMarine(): Promise<void> {
+  const points = read<Point[]>("points.json", []);
+  if (!points.length) throw new Error("data/points.json vazio");
+  const out: PointMarine[] = [];
+  for (let i = 0; i < points.length; i += 43) {
+    const batch = points.slice(i, i + 43);
+    const url = "https://marine-api.open-meteo.com/v1/marine?" + new URLSearchParams({
+      latitude: batch.map((p) => p.latitude).join(","), longitude: batch.map((p) => p.longitude).join(","),
+      hourly: MARINE_HOURLY.join(","), timezone: "America/Sao_Paulo", forecast_days: "6", cell_selection: "sea",
+    });
+    const r = await fetch(url);
+    if (!r.ok) throw new Error("Open-Meteo Marine HTTP " + r.status + " " + (await r.text()).slice(0, 200));
+    const json = (await r.json()) as OpenMeteoResponse | OpenMeteoResponse[];
+    const arr: OpenMeteoResponse[] = Array.isArray(json) ? json : [json];
+    if (arr.length !== batch.length) throw new Error("Marine devolveu " + arr.length + " de " + batch.length);
+    arr.forEach((res, k) => out.push({ point_id: batch[k].point_id, grid_latitude: res.latitude, grid_longitude: res.longitude, days: aggregateMarine(res.hourly) }));
+  }
+  const snap: MarineSnapshot = { fetched_at: now, model_note: "Open-Meteo Marine; ondas/swell/temperatura do mar e nível do mar com maré (modelo ~8 km, referência, não é tábua oficial da Marinha).", points: out };
+  write("marine.json", snap);
+  log("mar ok", out.length, "pontos");
+}
+
+function aggregateMarine(h: Record<string, (number | null)[]> & { time: string[] }): DayMarine[] {
+  const days = new Map<string, number[]>();
+  h.time.forEach((t, i) => { const d = t.slice(0, 10); days.set(d, [...(days.get(d) ?? []), i]); });
+  const v = (k: string, idx: number[]) => idx.map((i) => h[k][i]).filter((x): x is number => x != null);
+  return [...days.entries()].map(([date, idx]) => {
+    const dayIdx = idx.filter((i) => { const hr = Number(h.time[i].slice(11, 13)); return hr >= 6 && hr <= 19; });
+    const sst = v("sea_surface_temperature", dayIdx);
+    const tides = tideExtremes(idx.map((i) => h.time[i]), idx.map((i) => h.sea_level_height_msl[i]));
+    return {
+      date,
+      wave_max: r1(Math.max(0, ...v("wave_height", dayIdx))),
+      wave_period_max: r1(Math.max(0, ...v("wave_period", dayIdx))),
+      swell_max: r1(Math.max(0, ...v("swell_wave_height", dayIdx))),
+      swell_dir: Math.round(mean(v("swell_wave_direction", dayIdx))),
+      sea_temp: sst.length ? r1(mean(sst)) : null,
+      tide_high: tides.high, tide_low: tides.low,
+    };
+  });
+}
+
 const mean = (a: number[]) => (a.length ? a.reduce((s, v) => s + v, 0) / a.length : 0);
 const r1 = (n: number) => Math.round(n * 10) / 10;
 function aggregate(h: Record<string, (number | null)[]> & { time: string[] }): DayWeather[] {
@@ -128,10 +175,11 @@ const status = read<PipelineStatus>("status.json", {
   ima: { ok: false, last_attempt_at: now, last_success_at: null, error: null },
   weather: { ok: false, last_attempt_at: now, last_success_at: null, error: null },
 });
-for (const [key, fn] of [["ima", refreshIma], ["weather", refreshWeather]] as const) {
+status.marine ??= { ok: false, last_attempt_at: now, last_success_at: null, error: null };
+for (const [key, fn] of [["ima", refreshIma], ["weather", refreshWeather], ["marine", refreshMarine]] as const) {
   if (only && only !== key) continue;
-  status[key].last_attempt_at = now;
-  try { await fn(); Object.assign(status[key], { ok: true, last_success_at: now, error: null }); }
-  catch (e) { log("FALHA", key, String(e)); Object.assign(status[key], { ok: false, error: String(e) }); process.exitCode = 0; }
+  status[key]!.last_attempt_at = now;
+  try { await fn(); Object.assign(status[key]!, { ok: true, last_success_at: now, error: null }); }
+  catch (e) { log("FALHA", key, String(e)); Object.assign(status[key]!, { ok: false, error: String(e) }); process.exitCode = 0; }
 }
 write("status.json", status);

@@ -54,7 +54,21 @@ export interface PointWeather { point_id: number; grid_latitude: number; grid_lo
 
 export interface WeatherSnapshot { fetched_at: string; model_note: string; cell_selection: string; points: PointWeather[] }
 
+export interface DayMarine {
+  date: string;
+  wave_max: number;
+  wave_period_max: number;
+  swell_max: number;
+  swell_dir: number;
+  sea_temp: number | null;
+  tide_high: { time: string; height: number }[];
+  tide_low: { time: string; height: number }[];
+}
+export interface PointMarine { point_id: number; grid_latitude: number; grid_longitude: number; days: DayMarine[] }
+export interface MarineSnapshot { fetched_at: string; model_note: string; points: PointMarine[] }
+
 export interface PipelineStatus {
   ima: { ok: boolean; last_attempt_at: string; last_success_at: string | null; error: string | null };
   weather: { ok: boolean; last_attempt_at: string; last_success_at: string | null; error: string | null };
+  marine?: { ok: boolean; last_attempt_at: string; last_success_at: string | null; error: string | null };
 }

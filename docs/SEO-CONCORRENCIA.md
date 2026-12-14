@@ -46,3 +46,17 @@ score com pesos publicados e testes; Top 5 com no máximo 1 ponto por praia;
 - Imagem OG 1200×630 dedicada (hoje usa a vertical do Instagram).
 - Conteúdo por perfil (famílias, surf, mar calmo) só com dado real do ranking —
   nunca inventar característica de praia sem fonte.
+
+## Mar, maré e esportes (13/12/2026)
+
+Salva Praia cobre balneabilidade + vento com bot de WhatsApp, mas com cara de
+conteúdo gerado e dado de SC atrasado. Diferencial adotado: seção "Mar, maré e
+esportes hoje" no detalhe de cada ponto, com Open-Meteo Marine no mesmo pipeline
+determinístico — ondas (altura/período), swell, temperatura do mar e maré modelada
+(horários de preamar/baixamar derivados do nível do mar; modelo ~8 km, declarado
+como referência, não tábua oficial). Regras abertas em `src/server/marine.ts`:
+surf 0,5–2,0 m com período ≥ 7 s; kite/windsurf vento 22–46 km/h; SUP/caiaque
+onda ≤ 0,5 m e vento ≤ 20 km/h. Contexto local: Joaquina/Mole são os beach breaks
+de surf, Lagoa da Conceição é o centro de kite/windsurf de água lisa, vento
+nordeste predomina na temporada e a maré de Florianópolis é semidiurna com
+amplitude geralmente < 1 m.
