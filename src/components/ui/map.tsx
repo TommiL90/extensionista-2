@@ -30,9 +30,8 @@ function loadMapLibre() {
   maplibrePromise ??= import("maplibre-gl")
     .then((lib) => {
       if (!lib.getWorkerUrl()) {
-        lib.setWorkerUrl(
-          `https://unpkg.com/maplibre-gl@${lib.getVersion()}/dist/maplibre-gl-worker.mjs`,
-        );
+        // self-hosted (src/app/maplibre/worker.mjs/route.ts); ?v= invalida o cache ao atualizar o MapLibre
+        lib.setWorkerUrl(`/maplibre/worker.mjs?v=${lib.getVersion()}`);
       }
       return lib;
     })
