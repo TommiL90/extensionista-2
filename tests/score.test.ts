@@ -11,8 +11,16 @@ const wx = (id: number, o: Partial<DayWeather> = {}): PointWeather => ({ point_i
 describe("score", () => {
   it("pesos somam 100%", () => expect(Object.values(WEIGHTS).reduce((a, b) => a + b, 0)).toBeCloseTo(1));
   it("dia perfeito = 100", () => expect(comfortScore(day(), 10, [10]).total).toBe(100));
-  it("vento forte derruba o score", () => expect(comfortScore(day({ wind_mean: 35, gust_max: 60 }), 10, []).total).toBe(65));
-  it("sem E. coli numérico, subscore de água igual para todos", () => expect(waterSubscore(null, [])).toBe(100));
+  it("vento forte derruba o score", () => expect(comfortScore(day({ wind_mean: 35, gust_max: 60 }), 10, [10]).total).toBe(65));
+  it("sem E. coli numérico, componente de água neutro (50), nunca nota máxima", () => expect(waterSubscore(null, [])).toBe(50));
+  it("sem E. coli da última coleta, histórico conhecido ainda conta", () => {
+    // última ausente = 50 (70%); histórico 3/4 ≤800 = 75 (30%)
+    expect(waterSubscore(null, [292, 223, 2723, 211])).toBeCloseTo(57.5);
+  });
+  it("valor censurado <10 entra pelo limite e mantém o histórico", () => {
+    // última = 10 ⇒ 100 (70%); histórico 4/5 ≤800 = 80 (30%)
+    expect(waterSubscore(10, [10, 292, 223, 2723, 211])).toBeCloseTo(94);
+  });
   it("E. coli maior = água pior", () => expect(waterSubscore(500, [])).toBeLessThan(waterSubscore(50, [])));
 });
 

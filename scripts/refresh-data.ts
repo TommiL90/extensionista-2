@@ -8,7 +8,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { extractText, getDocumentProxy } from "unpdf";
-import { parseImaReportText } from "../src/server/ima-parser";
+import { parseEcoliResult, parseImaReportText } from "../src/server/ima-parser";
 import { slugify, zoneForBeach } from "../src/server/zones";
 import type { DayWeather, ImaSnapshot, PipelineStatus, Point, PointWeather, SanitaryEntry, WeatherSnapshot } from "../src/lib/types";
 
@@ -64,14 +64,14 @@ async function refreshIma(): Promise<void> {
     try {
       const a = await post<Analise[]>("relatorio/analisesPonto", { codigo: m.CODIGO });
       history = a.slice(0, 5).map((x) => ({
-        date: x.DATA.split("/").reverse().join("-"), e_coli: /^\d+(\.\d+)?$/.test(x.RESULTADO) ? Number(x.RESULTADO) : null,
+        date: x.DATA.split("/").reverse().join("-"), ...parseEcoliResult(x.RESULTADO),
         condition: x.CONDICAO, rain: x.CHUVA || null,
       }));
     } catch (e) { log("sem análises para ponto", n, String(e)); }
     const last = history.find((h) => h.date === parsed?.collection_date);
     entries.push({
       point_id: n, condition: parsed ? parsed.condition : "SUSPENSO",
-      collection_date: parsed?.collection_date ?? null, e_coli: last?.e_coli ?? null, history,
+      collection_date: parsed?.collection_date ?? null, e_coli: last?.e_coli ?? null, e_coli_raw: last?.e_coli_raw ?? null, history,
     });
   }
   const hash = createHash("sha256").update(JSON.stringify(entries)).digest("hex").slice(0, 16);

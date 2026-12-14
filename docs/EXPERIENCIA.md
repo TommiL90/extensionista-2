@@ -24,7 +24,7 @@
 1. **Prazo curto e já atrasado:** a entrega é quinta-feira 17/12/2026, sem prorrogação, e o tema só foi fechado no domingo 13/12. O cronograma original de 27 dias virou plano de emergência de 4 dias, cortando escopo e nunca evidências.
 2. **O IMA não oferece API nem coordenadas no relatório:** o PDF semanal traz condição e referência textual, sem latitude/longitude. Foi preciso encontrar o payload do mapa público para obter as coordenadas dos 85 pontos e registrar a procedência de cada uma.
 3. **A previsão do tempo não tem resolução por ponto:** mesmo consultando nas coordenadas exatas de cada coleta, o modelo meteorológico resolve em grade de ~9–11 km. Pontos da mesma praia podem ter vento idêntico, o que exigiu declarar o limite e desenhar desempates honestos (menor E. coli, coleta mais recente, diversidade de zona/praia).
-4. **Nem todo ponto próprio tem E. coli numérico:** 13 dos 61 pontos próprios do relatório de 11/12/2026 não trazem valor numérico. Na primeira versão eles recebiam subscore de água 100, vantagem indevida sobre pontos medidos; identificado na revisão de 13/12, pendente definir regra neutra e documentada.
+4. **Nem todo ponto próprio tem E. coli numérico simples:** 13 dos 61 pontos próprios do relatório de 11/12/2026 ficaram sem valor no snapshot. Na primeira versão eles recebiam subscore de água 100, vantagem indevida sobre pontos medidos. Investigando na noite de 13/12: o IMA publica resultados censurados com qualificador ("<10", "<20", ">24196") e o parser descartava qualquer texto não numérico, transformando o ponto mais limpo ("<10") e o mais contaminado (">24196") no mesmo "sem dado". Correção (score 1.1.0): o parser preserva o texto original (`e_coli_raw`, exibido no detalhe) e usa o limite como valor ("<10" conta como no máximo 10, com o histórico ainda pontuando); componente realmente ausente/desconhecido vale 50 (neutro), nunca 100. Efeito no snapshot de 13/12 antes do refresh: Itaguaçu (ponto 06, sem valor numérico e com 2.723 no histórico) sai do 1º lugar do Top 5; após o refresh com qualificadores, pontos "<10" voltam a pontuar pelo limite + histórico.
 5. **Produto pronto não é aplicação na comunidade:** na revisão da noite de 13/12 o MVP passava em testes, lint, typecheck e build, mas `qualpraia.vercel.app` respondia 404 e o formulário de feedback não estava conectado. Sem URL pública não há feedback, analytics nem evidência de aplicação — o caminho crítico passou a ser deploy + formulário + divulgação, não mais funcionalidades.
 
 ## Aprendizados (mínimo 3)
@@ -40,7 +40,7 @@
 - Pontos processados: **85** (83 do programa + 2 suspensos por obras, pontos 94 e 96), todos com coordenadas do payload do mapa do IMA.
 - Relatório IMA vigente no snapshot: nº 2, de **11/12/2026** — **61 próprios, 22 impróprios, 2 suspensos**. Coletas entre 07/12 e 09/12/2026.
 - Clima: 85 pontos × 6 dias (hoje + 5), última atualização do snapshot em 13/12/2026 23:40 UTC, pipeline IMA e clima com sucesso (`data/status.json`).
-- Qualidade: **21/21 testes** passando (score, parser IMA, coleta), lint, typecheck e build aprovados na revisão de 13/12/2026.
+- Qualidade: **28/28 testes** passando (score, parser IMA incluindo qualificadores de E. coli, coleta), lint, typecheck e build aprovados na noite de 13/12/2026.
 - Acessos / usuários (data e hora): **ainda nenhum** — site não publicado em 13/12/2026 (`qualpraia.vercel.app` respondeu 404 na revisão). Preencher após o deploy, com prints do Vercel Web Analytics.
 - Feedbacks recebidos: **ainda nenhum** — formulário não conectado em 13/12/2026 (`NEXT_PUBLIC_FEEDBACK_FORM_URL` vazia). Preencher após conectar o Google Form e divulgar.
 - LinkedIn (curtidas / comentários): **ainda não publicado**. Preencher após a publicação do projeto funcionando.
@@ -58,6 +58,6 @@
 ## Pendências até a entrega (quinta 17/12/2026)
 
 1. Deploy público + variáveis de ambiente (URL do site e do formulário de feedback) + ativar Analytics/Speed Insights.
-2. Regra neutra para ponto próprio sem E. coli numérico, documentada e testada.
+2. Commit/push da correção de E. coli censurado + regra neutra (score 1.1.0) e refresh de dados para popular `e_coli_raw` antes de divulgar o Top 5 — sem o refresh, pontos "<10" ficam temporariamente no neutro 50.
 3. Divulgação e aplicação na comunidade: LinkedIn, Instagram e feedback real.
 4. Vídeo de apresentação de até 5 minutos, PDF de evidências no template, campos do AVA (inclui RU e nº de pessoas impactadas) e subida com margem.

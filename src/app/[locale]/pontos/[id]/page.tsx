@@ -47,7 +47,7 @@ export default async function PointPage({ params }: P) {
         <div className="flex flex-wrap gap-2"><StatusBadge condition={r.sanitary.condition} label={m.status[r.sanitary.condition]} className="text-base" />{r.gustWarning && <GustBadge label={m.gust} />}</div>
         <dl className="grid grid-cols-2 gap-2 sm:max-w-md">
           <dt className="text-muted-foreground">{m.collection}</dt><dd className="font-semibold">{r.sanitary.collection_date ? <time dateTime={r.sanitary.collection_date}>{formatDate(r.sanitary.collection_date, lang)}</time> : m.notAvailable}</dd>
-          <dt className="text-muted-foreground">{m.ecoli}</dt><dd className="font-semibold">{r.sanitary.e_coli ?? m.notAvailable}</dd>
+          <dt className="text-muted-foreground">{m.ecoli}</dt><dd className="font-semibold">{r.sanitary.e_coli_raw ?? r.sanitary.e_coli ?? m.notAvailable}</dd>
           {r.score && (<><dt className="text-muted-foreground">{m.score}</dt><dd className="font-display text-xl">{r.score.total}/100{pos >= 0 ? " · #" + (pos + 1) : ""}</dd></>)}
         </dl>
         <FreshnessBar locale={locale} m={m} />
@@ -93,7 +93,7 @@ export default async function PointPage({ params }: P) {
       {r.sanitary.history.length > 0 && (
         <section aria-labelledby="hist" className="space-y-2">
           <h2 id="hist" className="text-2xl font-extrabold">{m.history}</h2>
-          <table className="text-sm"><tbody>{r.sanitary.history.map((h) => (<tr key={h.date} className="border-t"><td className="p-2"><time dateTime={h.date}>{formatDate(h.date, lang)}</time></td><td className="p-2">{h.condition}</td><td className="p-2">E. coli: {h.e_coli ?? m.notAvailable}</td></tr>))}</tbody></table>
+          <table className="text-sm"><tbody>{r.sanitary.history.map((h) => (<tr key={h.date} className="border-t"><td className="p-2"><time dateTime={h.date}>{formatDate(h.date, lang)}</time></td><td className="p-2">{h.condition}</td><td className="p-2">E. coli: {h.e_coli_raw ?? h.e_coli ?? m.notAvailable}</td></tr>))}</tbody></table>
         </section>
       )}
     </article>

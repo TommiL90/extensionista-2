@@ -16,13 +16,14 @@ export interface Point {
   coord_notes: string;
 }
 
-export interface Sample { date: string; e_coli: number | null; condition: string; rain: string | null }
+export interface Sample { date: string; e_coli: number | null; e_coli_raw?: string | null; condition: string; rain: string | null }
 
 export interface SanitaryEntry {
   point_id: number;
   condition: Condition;
   collection_date: string | null;
   e_coli: number | null;
+  e_coli_raw?: string | null;
   history: Sample[];
 }
 

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { parseImaReportText } from "@/server/ima-parser";
+import { parseEcoliResult, parseImaReportText } from "@/server/ima-parser";
 import { computeFreshness } from "@/server/freshness";
 
 const text = readFileSync(new URL("./fixtures/ima-relatorio-2-2026-12-11.txt", import.meta.url), "utf8");
@@ -14,6 +14,17 @@ describe("parser IMA", () => {
   });
   it("pontos 94 e 96 suspensos", () => expect(r.suspended).toEqual([94, 96]));
   it("fail-closed com texto inválido", () => expect(() => parseImaReportText("RELATÓRIO Nº 3 DATA: 01/01/2027")).toThrow());
+});
+
+describe("resultado de E. coli", () => {
+  it("valor numérico simples", () => expect(parseEcoliResult("292")).toEqual({ e_coli: 292, e_coli_raw: "292" }));
+  it("censurado abaixo do limite preserva o qualificador", () => {
+    expect(parseEcoliResult("<10")).toEqual({ e_coli: 10, e_coli_raw: "<10" });
+    expect(parseEcoliResult("< 20")).toEqual({ e_coli: 20, e_coli_raw: "<20" });
+  });
+  it("censurado acima do limite preserva o qualificador", () => expect(parseEcoliResult(">24196")).toEqual({ e_coli: 24196, e_coli_raw: ">24196" }));
+  it("formato desconhecido não é adivinhado", () => expect(parseEcoliResult("ND")).toEqual({ e_coli: null, e_coli_raw: "ND" }));
+  it("vazio é ausência de dado", () => expect(parseEcoliResult("")).toEqual({ e_coli: null, e_coli_raw: null }));
 });
 
 describe("frescor", () => {

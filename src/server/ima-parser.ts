@@ -20,6 +20,22 @@ export interface ParsedReport {
   suspended: number[];
 }
 
+/**
+ * Resultado de E. coli das análises por ponto (`relatorio/analisesPonto`).
+ * O IMA publica valores censurados com qualificador ("<10", "<20", ">24196"):
+ * o limite é o valor numérico utilizável no score (ex.: "<10" é, no máximo, 10)
+ * e o texto original é preservado em `e_coli_raw` para exibição honesta.
+ * Formato desconhecido não é adivinhado: `e_coli` fica null (regra neutra no
+ * score) e o texto original é mantido.
+ */
+export function parseEcoliResult(raw: string | null | undefined): { e_coli: number | null; e_coli_raw: string | null } {
+  const text = (raw ?? "").trim();
+  if (!text) return { e_coli: null, e_coli_raw: null };
+  const m = text.match(/^([<>]?)\s*(\d+)$/);
+  if (!m) return { e_coli: null, e_coli_raw: text };
+  return { e_coli: Number(m[2]), e_coli_raw: m[1] + m[2] };
+}
+
 const toIso = (br: string) => {
   const [d, m, y] = br.split("/");
   return y + "-" + m + "-" + d;
