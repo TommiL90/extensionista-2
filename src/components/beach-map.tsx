@@ -27,8 +27,8 @@ export function BeachMap({ points, labels, locale, highlight }: { points: Explor
                 {p.collection && <p>{labels.collection}: {p.collectionLabel ?? p.collection.split("-").reverse().join("/")}</p>}
                 <p className="flex flex-wrap gap-2 pt-1">
                   <a className="underline" href={"/" + locale + "/pontos/" + p.id}>{labels.details}</a>
-                  <a className="underline" href={wazeUrl(p.lat, p.lng)} target="_blank" rel="noopener">{labels.waze}</a>
-                  <a className="underline" href={gmapsUrl(p.lat, p.lng)} target="_blank" rel="noopener">{labels.gmaps}</a>
+                  <a className="underline" href={wazeUrl(p.lat, p.lng)} target="_blank" rel="noopener noreferrer">{labels.waze}</a>
+                  <a className="underline" href={gmapsUrl(p.lat, p.lng)} target="_blank" rel="noopener noreferrer">{labels.gmaps}</a>
                 </p>
               </div>
             </MarkerPopup>

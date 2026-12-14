@@ -14,8 +14,8 @@ export function Directions({ lat, lng, labels }: { lat: number; lng: number; lab
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap gap-2">
-        <a className={btn + " bg-primary text-primary-foreground"} href={wazeUrl(lat, lng)} target="_blank" rel="noopener"><Navigation className="size-5" aria-hidden="true" />{labels.waze}</a>
-        <a className={btn + " border bg-card"} href={gmapsUrl(lat, lng, origin)} target="_blank" rel="noopener"><Navigation className="size-5" aria-hidden="true" />{labels.gmaps}</a>
+        <a className={btn + " bg-primary text-primary-foreground"} href={wazeUrl(lat, lng)} target="_blank" rel="noopener noreferrer"><Navigation className="size-5" aria-hidden="true" />{labels.waze}</a>
+        <a className={btn + " border bg-card"} href={gmapsUrl(lat, lng, origin)} target="_blank" rel="noopener noreferrer"><Navigation className="size-5" aria-hidden="true" />{labels.gmaps}</a>
         <button type="button" className={btn + " border bg-secondary text-secondary-foreground"} onClick={() => navigator.geolocation?.getCurrentPosition((pos) => {
           const o = { lat: Number(pos.coords.latitude.toFixed(4)), lng: Number(pos.coords.longitude.toFixed(4)) };
           sessionStorage.setItem("qp-origin", JSON.stringify(o));

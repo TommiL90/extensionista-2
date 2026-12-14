@@ -10,6 +10,7 @@ import { computeFreshness, todayInFloripa } from "./freshness";
 import { collectionRange, isSingleDate, type CollectionRange } from "./collection";
 import type { ImaSnapshot, MarineSnapshot, PipelineStatus, Point, WeatherSnapshot } from "@/lib/types";
 import { fmt, type Messages } from "@/messages";
+import { safeSiteUrl } from "@/lib/safe-url";
 
 export const points = pointsJson as Point[];
 export const ima = imaJson as unknown as ImaSnapshot;
@@ -17,7 +18,7 @@ export const weather = weatherJson as unknown as WeatherSnapshot;
 export const marine = marineJson as unknown as MarineSnapshot;
 export const status = statusJson as PipelineStatus;
 export const traffic = trafficJson as { note: string; source: string; corridors: { id: string; name: string; zones: string[]; peaks: { when: string; hours: string }[] }[] };
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://qualpraia.vercel.app";
+export const SITE_URL = safeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL, "https://qualpraia.vercel.app");
 
 /** Dia do ranking: hoje em Florianópolis, ou o primeiro dia disponível no snapshot de clima. */
 export function rankingDate(now = new Date()): string {

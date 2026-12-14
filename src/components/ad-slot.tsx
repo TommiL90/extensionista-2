@@ -1,3 +1,4 @@
+import { safePhoneDigits } from "@/lib/safe-url";
 import { cn } from "@/lib/utils";
 
 /**
@@ -7,7 +8,7 @@ import { cn } from "@/lib/utils";
  * Sem a variável, mostra o espaço sem link. Sem scripts de terceiros.
  */
 export function AdSlot({ label, placeholder, cta, message, size = "banner", className }: { label: string; placeholder: string; cta: string; message: string; size?: "banner" | "rectangle"; className?: string }) {
-  const phone = (process.env.NEXT_PUBLIC_ADS_WHATSAPP ?? "").replace(/\D/g, "");
+  const phone = safePhoneDigits(process.env.NEXT_PUBLIC_ADS_WHATSAPP);
   const content = (
     <>
       <p className="text-xs font-bold uppercase tracking-wide">{label}</p>
@@ -19,7 +20,7 @@ export function AdSlot({ label, placeholder, cta, message, size = "banner", clas
   if (!phone) return <aside aria-label={label} className={classes}>{content}</aside>;
   return (
     <aside aria-label={label} className={classes}>
-      <a href={"https://wa.me/" + phone + "?text=" + encodeURIComponent(message)} target="_blank" rel="noopener" className="block">
+      <a href={"https://wa.me/" + phone + "?text=" + encodeURIComponent(message)} target="_blank" rel="noopener noreferrer" className="block">
         {content}
       </a>
     </aside>
