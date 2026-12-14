@@ -1,27 +1,53 @@
+import {
+  ArrowLeft,
+  ArrowRight,
+  ChevronDown,
+  Cloud,
+  CloudRain,
+  Droplets,
+  Sun,
+  Thermometer,
+  TriangleAlert,
+  Waves,
+  Wind,
+} from "lucide-react";
 import { notFound } from "next/navigation";
 import { Directions } from "@/components/directions";
 import { FreshnessBar } from "@/components/freshness-bar";
 import { JsonLd } from "@/components/json-ld";
-import { GustBadge, StatusBadge } from "@/components/status-badge";
+import { PointMiniMapSlot } from "@/components/point-mini-map-slot";
+import { PointStickyBar } from "@/components/point-sticky-bar";
+import { ComfortBar, GustBadge, ShorelineBead, StatusBadge } from "@/components/status-badge";
 import { Link } from "@/i18n/navigation";
-import { SITE_URL, formatDate, getRanking, marine, points, traffic, weather, weekday } from "@/server/data";
-import { comfortScore, WEIGHTS } from "@/server/score";
-import { classifySports } from "@/server/marine";
 import { pageMetadata, resolveLocale } from "@/lib/page";
-import { htmlLang, locales } from "@/messages";
+import { cn } from "@/lib/utils";
+import { fmt, htmlLang, locales } from "@/messages";
+import { SITE_URL, formatDate, getRanking, marine, points, traffic, weather, weekday } from "@/server/data";
+import { classifySports } from "@/server/marine";
+import { comfortScore, WEIGHTS } from "@/server/score";
+import { findCleanAlternative, normalizeImaCondition } from "@/server/view-models";
 
 type P = { params: Promise<{ locale: string; id: string }> };
 export const dynamicParams = false;
-export function generateStaticParams() { return locales.flatMap((locale) => points.map((p) => ({ locale, id: String(p.point_id) }))); }
+export function generateStaticParams() {
+  return locales.flatMap((locale) => points.map((p) => ({ locale, id: String(p.point_id) })));
+}
 
-function find(id: string) { return getRanking().all.find((r) => String(r.point.point_id) === id); }
+function find(id: string) {
+  return getRanking().all.find((r) => String(r.point.point_id) === id);
+}
 
 export async function generateMetadata({ params }: P) {
   const { id } = await params;
   const { locale, m } = await resolveLocale(params);
   const r = find(id);
   if (!r) return {};
-  return pageMetadata(locale, "/pontos/" + id, r.point.beach_name + " (" + m.point + " " + id + ") — " + m.status[r.sanitary.condition] + " | QualPraia", r.point.reference + ". " + m.disclaimer);
+  return pageMetadata(
+    locale,
+    "/pontos/" + id,
+    r.point.beach_name + " (" + m.point + " " + id + ") — " + m.status[r.sanitary.condition] + " | QualPraia",
+    r.point.reference + ". " + m.disclaimer,
+  );
 }
 
 export default async function PointPage({ params }: P) {
@@ -31,102 +57,581 @@ export default async function PointPage({ params }: P) {
   const rank = getRanking();
   const r = rank.all.find((x) => String(x.point.point_id) === id);
   if (!r) notFound();
+
   const pos = rank.top.findIndex((t) => t.point.point_id === r.point.point_id);
   const wx = weather.points.find((w) => w.point_id === r.point.point_id);
-  const sea = marine.points.find((w) => w.point_id === r.point.point_id)?.days.find((d) => d.date === rank.date);
+  const marinePt = marine.points.find((w) => w.point_id === r.point.point_id);
+  const sea = marinePt?.days.find((d) => d.date === rank.date);
   const sports = sea && r.day ? classifySports(sea, r.day.wind_mean) : [];
   const corridors = traffic.corridors.filter((c) => c.zones.includes(r.point.zone));
+  const siblings = rank.all.filter((x) => x.point.beach_id === r.point.beach_id);
+  const cleanAlt = findCleanAlternative(rank, r);
   const url = SITE_URL + "/" + locale + "/pontos/" + id;
+
+  const isPropria = r.sanitary.condition === "PROPRIA";
+  const isImpropria = r.sanitary.condition === "IMPROPRIA";
+
+  const historyNormalized = r.sanitary.history.map((h) => ({
+    ...h,
+    cond: normalizeImaCondition(h.condition),
+  }));
+  const cleanHistoryCount = historyNormalized.filter((h) => h.cond === "PROPRIA").length;
+
   return (
-    <article className="space-y-8">
-      <JsonLd data={[
-        { "@context": "https://schema.org", "@type": "Beach", name: r.point.beach_name + " — " + m.point + " " + id, url, description: m.status[r.sanitary.condition] + " (" + m.collection + ": " + r.sanitary.collection_date + ", IMA/SC). " + r.point.reference, geo: { "@type": "GeoCoordinates", latitude: r.point.latitude, longitude: r.point.longitude }, containedInPlace: { "@type": "City", name: "Florianópolis, SC, BR" } },
-        { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "QualPraia", item: SITE_URL + "/" + locale }, { "@type": "ListItem", position: 2, name: m.allPoints, item: SITE_URL + "/" + locale + "/praias" }, { "@type": "ListItem", position: 3, name: r.point.beach_name, item: url }] },
-      ]} />
-      <nav aria-label="Breadcrumb" className="text-sm"><Link className="underline" href="/" locale={locale}>QualPraia</Link> / <Link className="underline" href="/praias" locale={locale}>{m.allPoints}</Link> / {r.point.beach_name}</nav>
-      <header className="space-y-3">
-        <h1 className="text-3xl font-extrabold">{r.point.beach_name} <span className="text-muted-foreground">· {m.point} {id}</span></h1>
-        <p><strong>{m.reference}:</strong> {r.point.reference} · {m.zones[r.point.zone]}</p>
-        <div className="flex flex-wrap gap-2"><StatusBadge condition={r.sanitary.condition} label={m.status[r.sanitary.condition]} className="text-base" />{r.gustWarning && <GustBadge label={m.gust} />}</div>
-        <dl className="grid grid-cols-2 gap-2 sm:max-w-md">
-          <dt className="text-muted-foreground">{m.collection}</dt><dd className="font-semibold">{r.sanitary.collection_date ? <time dateTime={r.sanitary.collection_date}>{formatDate(r.sanitary.collection_date, lang)}</time> : m.notAvailable}</dd>
-          <dt className="text-muted-foreground">{m.ecoli}</dt><dd className="font-semibold">{r.sanitary.e_coli_raw ?? r.sanitary.e_coli ?? m.notAvailable}</dd>
-          {r.score && (<><dt className="text-muted-foreground">{m.score}</dt><dd className="font-display text-xl">{r.score.total}/100{pos >= 0 ? " · #" + (pos + 1) : ""}</dd></>)}
-        </dl>
-        <FreshnessBar locale={locale} m={m} />
+    <article className="space-y-5 overflow-x-clip pb-20 lg:pb-6">
+      <JsonLd
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "Beach",
+            name: r.point.beach_name + " — " + m.point + " " + id,
+            url,
+            description:
+              m.status[r.sanitary.condition] +
+              " (" +
+              m.collection +
+              ": " +
+              r.sanitary.collection_date +
+              ", IMA/SC). " +
+              r.point.reference,
+            geo: { "@type": "GeoCoordinates", latitude: r.point.latitude, longitude: r.point.longitude },
+            containedInPlace: { "@type": "City", name: "Florianópolis, SC, BR" },
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "QualPraia", item: SITE_URL + "/" + locale },
+              { "@type": "ListItem", position: 2, name: m.allPoints, item: SITE_URL + "/" + locale + "/praias" },
+              { "@type": "ListItem", position: 3, name: r.point.beach_name, item: url },
+            ],
+          },
+        ]}
+      />
+
+      {/* Compact Top Back & Breadcrumb */}
+      <div className="flex items-center justify-between gap-2">
+        <Link
+          href="/praias"
+          locale={locale}
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-full border bg-card px-3.5 text-sm font-semibold text-foreground hover:bg-accent tap-press"
+        >
+          <ArrowLeft className="size-4" aria-hidden="true" />
+          {m.backToBeaches}
+        </Link>
+        <nav aria-label="Breadcrumb" className="hidden text-xs text-muted-foreground sm:block">
+          <Link className="underline" href="/" locale={locale}>
+            QualPraia
+          </Link>{" "}
+          /{" "}
+          <Link className="underline" href="/praias" locale={locale}>
+            {m.allPoints}
+          </Link>{" "}
+          / {r.point.beach_name}
+        </nav>
+      </div>
+
+      {/* Location Header */}
+      <header className="space-y-1">
+        <p className="text-sm font-semibold text-muted-foreground">
+          {m.zones[r.point.zone]} · {m.point} {id}
+        </p>
+        <h1 className="text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">{r.point.beach_name}</h1>
+        <p className="text-sm text-muted-foreground">
+          <strong className="font-semibold text-foreground">{m.reference}:</strong> {r.point.reference}
+        </p>
       </header>
 
-      {rank.all.filter((x) => x.point.beach_id === r.point.beach_id && x.point.point_id !== r.point.point_id).length > 0 && (
-        <section aria-labelledby="related" className="space-y-2">
-          <h2 id="related" className="text-2xl font-extrabold">{m.relatedPoints}</h2>
-          <ul className="flex flex-wrap gap-2">
-            {rank.all.filter((x) => x.point.beach_id === r.point.beach_id && x.point.point_id !== r.point.point_id).map((x) => (
-              <li key={x.point.point_id}><Link className="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 font-semibold underline" href={"/pontos/" + x.point.point_id} locale={locale}>{m.point} {x.point.point_id} · {m.status[x.sanitary.condition]}</Link></li>
-            ))}
-          </ul>
-        </section>
-      )}
+      {/* Desktop 2-Column Split; mobile orders Map right after Verdict & Siblings */}
+      <div className="grid min-w-0 gap-5 lg:grid-cols-12 lg:items-start">
+        {/* Top Main: Verdict + Rescue + Siblings */}
+        <div className="min-w-0 space-y-4 lg:col-span-7">
+          {/* A. Verdict Hero Card */}
+          <section
+            aria-label={m.status[r.sanitary.condition]}
+            className={cn(
+              "overflow-hidden rounded-2xl card-elevated",
+              isPropria ? "bg-card" : isImpropria ? "border border-impropria-border bg-impropria" : "border border-dashed border-stale-border bg-stale",
+            )}
+          >
+            <div
+              className={cn(
+                "flex flex-wrap items-center justify-between gap-2 px-4 py-3",
+                isPropria ? "bg-propria" : "border-b border-current/10",
+              )}
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                <StatusBadge condition={r.sanitary.condition} label={m.status[r.sanitary.condition]} />
+                {r.gustWarning && <GustBadge label={m.gust} size="sm" />}
+              </div>
+              {isPropria && pos >= 0 && (
+                <span className="font-display rounded-full bg-sun px-3 py-1 text-xs text-sun-foreground">
+                  #{pos + 1}
+                </span>
+              )}
+            </div>
 
-      <section aria-labelledby="why" className="space-y-2">
-        <h2 id="why" className="text-2xl font-extrabold">{m.why}</h2>
-        {r.score ? (
-          <table className="w-full max-w-lg text-sm">
-            <thead><tr className="text-left"><th className="py-1">Critério</th><th>%</th><th>0–100</th></tr></thead>
-            <tbody>
-              {(Object.keys(WEIGHTS) as (keyof typeof WEIGHTS)[]).map((k) => (<tr key={k} className="border-t"><td className="py-1.5">{m.weights[k]}</td><td>{Math.round(WEIGHTS[k] * 100)}</td><td className="font-semibold">{r.score![k]}</td></tr>))}
-            </tbody>
-          </table>
-        ) : (<p>{m.whyNotRanked}</p>)}
-      </section>
+            <div className="space-y-3 p-4">
+              {isPropria && r.score ? (
+                <div className="flex items-end justify-between gap-4">
+                  <div className="min-w-0 flex-1 space-y-2">
+                    <p className="text-xs font-bold text-muted-foreground">{m.score}</p>
+                    <ComfortBar score={r.score} variant="on-light" size="md" />
+                  </div>
+                  <div className="shrink-0 text-right">
+                    <span className="font-display text-4xl leading-none tabular-nums text-foreground">{r.score.total}</span>
+                    <span className="text-sm font-semibold text-muted-foreground">/100</span>
+                  </div>
+                </div>
+              ) : (
+                <p className="text-sm font-bold text-foreground">
+                  {isImpropria ? m.notScored : m.suspendedNote}
+                </p>
+              )}
 
-      {sea && (
-        <section aria-labelledby="sea" className="space-y-2">
-          <h2 id="sea" className="text-2xl font-extrabold">{m.seaSports}</h2>
-          <dl className="grid grid-cols-2 gap-2 sm:max-w-lg">
-            <dt className="text-muted-foreground">{m.waves}</dt><dd className="font-semibold">{sea.wave_max} m · {sea.wave_period_max} s</dd>
-            <dt className="text-muted-foreground">{m.swell}</dt><dd className="font-semibold">{sea.swell_max} m · {sea.swell_dir}°</dd>
-            {sea.sea_temp != null && (<><dt className="text-muted-foreground">{m.seaTemp}</dt><dd className="font-semibold">{sea.sea_temp}°C</dd></>)}
-            <dt className="text-muted-foreground">{m.tideHigh}</dt><dd className="font-semibold">{sea.tide_high.map((t) => t.time + " (" + t.height + " m)").join(" · ") || m.notAvailable}</dd>
-            <dt className="text-muted-foreground">{m.tideLow}</dt><dd className="font-semibold">{sea.tide_low.map((t) => t.time + " (" + t.height + " m)").join(" · ") || m.notAvailable}</dd>
-          </dl>
-          {sports.length ? (
-            <ul className="flex flex-wrap gap-2">{sports.map((k) => <li key={k} className="rounded-full bg-secondary px-3 py-1.5 font-semibold text-secondary-foreground">{m.sports[k]}</li>)}</ul>
-          ) : (<p className="text-sm text-muted-foreground">{m.sportsNone}</p>)}
-          <p className="text-sm text-muted-foreground">{m.tideNote}</p>
-        </section>
-      )}
+              <dl className="grid grid-cols-2 gap-3 border-t border-border/60 pt-3 text-sm">
+                <div className="min-w-0">
+                  <dt className="text-xs text-muted-foreground">{m.collection}</dt>
+                  <dd className="font-bold tabular-nums">
+                    {r.sanitary.collection_date ? (
+                      <time dateTime={r.sanitary.collection_date}>{formatDate(r.sanitary.collection_date, lang)}</time>
+                    ) : (
+                      m.notAvailable
+                    )}
+                  </dd>
+                </div>
+                <div className="min-w-0">
+                  <dt className="text-xs text-muted-foreground">{m.ecoli}</dt>
+                  <dd className="font-bold tabular-nums">{r.sanitary.e_coli_raw ?? r.sanitary.e_coli ?? m.notAvailable}</dd>
+                </div>
+              </dl>
 
-      <section aria-labelledby="fc" className="space-y-2">
-        <h2 id="fc" className="text-2xl font-extrabold">{m.forecast}</h2>
-        <div className="overflow-x-auto">
-          <table className="min-w-[560px] text-sm">
-            <thead><tr className="text-left"><th className="p-2"></th><th className="p-2">{m.wind}</th><th className="p-2">{m.gusts}</th><th className="p-2">{m.rain}</th><th className="p-2">{m.temp}</th><th className="p-2">{m.clouds}</th><th className="p-2">{m.uv}</th>{r.sanitary.condition === "PROPRIA" && <th className="p-2">{m.score}</th>}</tr></thead>
-            <tbody>
-              {wx?.days.map((d) => (<tr key={d.date} className="border-t"><th className="p-2 text-left"><time dateTime={d.date}>{weekday(d.date, lang)}</time></th><td className="p-2">{Math.round(d.wind_mean)} km/h</td><td className="p-2">{Math.round(d.gust_max)} km/h</td><td className="p-2">{d.precip_sum} mm · {d.precip_prob_max}%</td><td className="p-2">{Math.round(d.apparent_mean)}°C</td><td className="p-2">{d.cloud_mean}%</td><td className="p-2">{d.uv_max}</td>{r.sanitary.condition === "PROPRIA" && <td className="p-2 font-semibold">{comfortScore(d, r.sanitary.e_coli, r.sanitary.history.map((h) => h.e_coli)).total}</td>}</tr>))}
-            </tbody>
-          </table>
+              <div className="border-t border-border/60 pt-2.5">
+                <FreshnessBar locale={locale} m={m} />
+              </div>
+            </div>
+          </section>
+
+          {/* B. Clean-Alternative Rescue Banner */}
+          {cleanAlt && (
+            <Link
+              href={"/pontos/" + cleanAlt.pointId}
+              locale={locale}
+              className="flex min-w-0 items-center justify-between gap-3 rounded-2xl border border-propria-border bg-propria/80 p-3.5 text-propria-foreground transition-colors hover:bg-propria tap-press"
+            >
+              <div className="min-w-0 flex-1 space-y-0.5">
+                <p className="text-xs font-bold">
+                  {cleanAlt.kind === "same_beach"
+                    ? fmt(m.rescueSameBeach, { n: cleanAlt.cleanCountOnBeach })
+                    : fmt(m.rescueNearestZone, { zone: m.zones[cleanAlt.zone] })}
+                </p>
+                <p className="truncate text-sm font-extrabold">
+                  {cleanAlt.beach} · {m.point} {cleanAlt.pointId}
+                  {cleanAlt.score != null ? ` (${cleanAlt.score}/100)` : ""}
+                </p>
+                <p className="truncate text-xs opacity-90">{cleanAlt.reference}</p>
+              </div>
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-propria-solid px-3 py-1.5 text-xs font-bold text-white">
+                {m.rescueCta}
+                <ArrowRight className="size-3.5" aria-hidden="true" />
+              </span>
+            </Link>
+          )}
+
+          {/* C. Sibling-Point Shoreline Switcher */}
+          {siblings.length > 1 && (
+            <section aria-labelledby="related" className="space-y-2 rounded-2xl bg-card p-4 card-elevated">
+              <h2 id="related" className="text-sm font-bold text-muted-foreground">
+                {m.relatedPoints}
+              </h2>
+              <ul className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 no-scrollbar">
+                {siblings.map((x) => {
+                  const isCurrent = x.point.point_id === r.point.point_id;
+                  return (
+                    <li key={x.point.point_id} className="shrink-0">
+                      <Link
+                        href={"/pontos/" + x.point.point_id}
+                        locale={locale}
+                        aria-current={isCurrent ? "page" : undefined}
+                        className={cn(
+                          "inline-flex min-h-11 items-center gap-2 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors tap-press",
+                          isCurrent
+                            ? "border-primary bg-secondary text-secondary-foreground"
+                            : "border-border bg-background hover:bg-accent",
+                        )}
+                      >
+                        <ShorelineBead condition={x.sanitary.condition} size="sm" />
+                        <span>
+                          {m.point} {x.point.point_id} · {m.statusShort[x.sanitary.condition]}
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
         </div>
-        <p className="text-sm text-muted-foreground">{m.grid} ({wx?.grid_latitude}, {wx?.grid_longitude})</p>
-      </section>
 
-      <section aria-labelledby="go" className="space-y-3">
-        <h2 id="go" className="text-2xl font-extrabold">{m.directions}</h2>
-        <Directions lat={r.point.latitude} lng={r.point.longitude} labels={{ waze: m.openWaze, gmaps: m.openGmaps, useLocation: m.useLocation, note: m.locationNote, ok: m.locationOk }} />
-        {corridors.length > 0 && (
-          <div className="rounded-xl border border-warning-border bg-warning p-3 text-warning-foreground">
-            <h3 className="font-bold">{m.trafficTitle}</h3>
-            <ul className="text-sm">{corridors.map((c) => (<li key={c.id}>{c.name}: {c.peaks.map((p) => p.hours).join(" / ")}</li>))}</ul>
-            <p className="text-sm">{m.trafficNote}</p>
-          </div>
-        )}
-      </section>
+        {/* Right Sticky Rail (Street-Level Map Square + Directions + Traffic) */}
+        <aside className="min-w-0 space-y-4 lg:sticky lg:top-20 lg:col-span-5 lg:row-span-2">
+          <PointMiniMapSlot
+            point={{
+              id: r.point.point_id,
+              beach: r.point.beach_name,
+              lat: r.point.latitude,
+              lng: r.point.longitude,
+              condition: r.sanitary.condition,
+              reference: r.point.reference,
+            }}
+            siblings={siblings.map((s) => ({
+              id: s.point.point_id,
+              beach: s.point.beach_name,
+              lat: s.point.latitude,
+              lng: s.point.longitude,
+              condition: s.sanitary.condition,
+              reference: s.point.reference,
+            }))}
+            locale={locale}
+            labels={{
+              openFullMap: m.openFullMap,
+              point: m.point,
+              statusShort: m.statusShort,
+            }}
+          />
 
-      {r.sanitary.history.length > 0 && (
-        <section aria-labelledby="hist" className="space-y-2">
-          <h2 id="hist" className="text-2xl font-extrabold">{m.history}</h2>
-          <table className="text-sm"><tbody>{r.sanitary.history.map((h) => (<tr key={h.date} className="border-t"><td className="p-2"><time dateTime={h.date}>{formatDate(h.date, lang)}</time></td><td className="p-2">{h.condition}</td><td className="p-2">E. coli: {h.e_coli_raw ?? h.e_coli ?? m.notAvailable}</td></tr>))}</tbody></table>
-        </section>
-      )}
+          <section aria-labelledby="go" className="space-y-3 rounded-2xl bg-card p-4 card-elevated">
+            <h2 id="go" className="text-lg font-extrabold">
+              {m.directions}
+            </h2>
+            <Directions
+              lat={r.point.latitude}
+              lng={r.point.longitude}
+              labels={{
+                waze: m.openWaze,
+                gmaps: m.openGmaps,
+                useLocation: m.useLocation,
+                note: m.locationNote,
+                ok: m.locationOk,
+              }}
+            />
+          </section>
+
+          {corridors.length > 0 && (
+            <div className="space-y-1.5 rounded-2xl border border-warning-border bg-warning p-4 text-warning-foreground">
+              <h3 className="flex items-center gap-1.5 font-bold">
+                <TriangleAlert className="size-4 shrink-0" aria-hidden="true" />
+                {m.trafficTitle}
+              </h3>
+              <ul className="space-y-1 text-sm">
+                {corridors.map((c) => (
+                  <li key={c.id}>
+                    <strong>{c.name}:</strong> {c.peaks.map((p) => p.hours).join(" / ")}
+                  </li>
+                ))}
+              </ul>
+              <p className="text-xs opacity-90">{m.trafficNote}</p>
+            </div>
+          )}
+        </aside>
+
+        {/* Remaining Main Content: Conditions + Score Breakdown + History + 5-Day Forecast */}
+        <div className="min-w-0 space-y-6 lg:col-span-7">
+          {/* D. Today's Conditions (clean hairline-divided cards, zero nested mini-boxes) */}
+          {(r.day || sea) && (
+            <section aria-labelledby="conditions-today" className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 id="conditions-today" className="text-lg font-extrabold sm:text-xl">
+                  {m.todayWeather}
+                </h2>
+                {sports.length > 0 && (
+                  <ul className="flex flex-wrap gap-1.5">
+                    {sports.map((k) => (
+                      <li key={k} className="rounded-full bg-secondary px-3 py-1 text-xs font-bold text-secondary-foreground">
+                        {m.sports[k]}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                {r.day && (
+                  <div className="rounded-2xl bg-card p-4 card-elevated">
+                    <div className="flex items-center justify-between pb-3">
+                      <span className="inline-flex items-center gap-1.5 text-sm font-bold text-muted-foreground">
+                        <Thermometer className="size-4 text-primary" aria-hidden="true" />
+                        {m.temp}
+                      </span>
+                      <span className="font-display text-2xl tabular-nums text-foreground">
+                        {Math.round(r.day.temp_max)}°C
+                      </span>
+                    </div>
+                    <dl className="divide-y divide-border/60 border-t border-border/60 text-sm tabular-nums">
+                      <div className="flex items-center justify-between py-2">
+                        <dt className="inline-flex items-center gap-1.5 text-muted-foreground">
+                          <Wind className="size-3.5" aria-hidden="true" />
+                          {m.wind}
+                        </dt>
+                        <dd className="font-bold">
+                          {Math.round(r.day.wind_mean)} km/h{" "}
+                          <span className="font-normal text-muted-foreground">({m.gusts} {Math.round(r.day.gust_max)})</span>
+                        </dd>
+                      </div>
+                      <div className="flex items-center justify-between py-2">
+                        <dt className="inline-flex items-center gap-1.5 text-muted-foreground">
+                          <CloudRain className="size-3.5" aria-hidden="true" />
+                          {m.rain}
+                        </dt>
+                        <dd className="font-bold">
+                          {r.day.precip_prob_max}% · {r.day.precip_sum} mm
+                        </dd>
+                      </div>
+                      <div className="flex items-center justify-between py-2">
+                        <dt className="inline-flex items-center gap-1.5 text-muted-foreground">
+                          <Cloud className="size-3.5" aria-hidden="true" />
+                          {m.clouds}
+                        </dt>
+                        <dd className="font-bold">{r.day.cloud_mean}%</dd>
+                      </div>
+                      <div className="flex items-center justify-between pt-2">
+                        <dt className="inline-flex items-center gap-1.5 text-muted-foreground">
+                          <Sun className="size-3.5" aria-hidden="true" />
+                          {m.uv}
+                        </dt>
+                        <dd className="font-bold">{r.day.uv_max}</dd>
+                      </div>
+                    </dl>
+                  </div>
+                )}
+
+                {sea && (
+                  <div className="rounded-2xl bg-card p-4 card-elevated">
+                    <div className="flex items-center justify-between pb-3">
+                      <span className="inline-flex items-center gap-1.5 text-sm font-bold text-muted-foreground">
+                        <Waves className="size-4 text-primary" aria-hidden="true" />
+                        {m.seaSports}
+                      </span>
+                      {sea.sea_temp != null && (
+                        <span className="font-display text-xl tabular-nums text-foreground">{sea.sea_temp}°C</span>
+                      )}
+                    </div>
+                    <dl className="divide-y divide-border/60 border-t border-border/60 text-sm tabular-nums">
+                      <div className="flex items-center justify-between py-2">
+                        <dt className="text-muted-foreground">{m.waves}</dt>
+                        <dd className="font-bold">
+                          {sea.wave_max} m · {sea.wave_period_max} s
+                        </dd>
+                      </div>
+                      <div className="flex items-center justify-between py-2">
+                        <dt className="text-muted-foreground">{m.swell}</dt>
+                        <dd className="font-bold">
+                          {sea.swell_max} m · {sea.swell_dir}°
+                        </dd>
+                      </div>
+                      <div className="flex items-start justify-between gap-2 py-2">
+                        <dt className="shrink-0 text-muted-foreground">{m.tideHigh}</dt>
+                        <dd className="text-right text-xs font-semibold">
+                          {sea.tide_high.map((t) => `${t.time} (${t.height}m)`).join(" · ") || m.notAvailable}
+                        </dd>
+                      </div>
+                      <div className="flex items-start justify-between gap-2 pt-2">
+                        <dt className="shrink-0 text-muted-foreground">{m.tideLow}</dt>
+                        <dd className="text-right text-xs font-semibold">
+                          {sea.tide_low.map((t) => `${t.time} (${t.height}m)`).join(" · ") || m.notAvailable}
+                        </dd>
+                      </div>
+                    </dl>
+                    {sports.length === 0 && <p className="mt-2 text-xs text-muted-foreground">{m.sportsNone}</p>}
+                    <p className="mt-2 text-[11px] text-muted-foreground">{m.tideNote}</p>
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
+
+          {/* E. Visual Score Breakdown */}
+          <section aria-labelledby="why" className="space-y-3 rounded-2xl bg-card p-4 card-elevated">
+            <div className="flex items-center justify-between gap-2">
+              <h2 id="why" className="text-lg font-extrabold">
+                {m.why}
+              </h2>
+              <Link href="/metodologia" locale={locale} className="text-xs font-semibold text-primary underline">
+                {m.understandFormula}
+              </Link>
+            </div>
+
+            {r.score ? (
+              <ul className="space-y-2.5">
+                {(Object.keys(WEIGHTS) as (keyof typeof WEIGHTS)[]).map((k) => {
+                  const pct = Math.round(WEIGHTS[k] * 100);
+                  const val = r.score![k];
+                  return (
+                    <li key={k} className="space-y-1">
+                      <div className="flex items-baseline justify-between gap-2 text-sm">
+                        <span className="min-w-0 flex-1 font-medium text-foreground">
+                          {m.weights[k]}{" "}
+                          <span className="text-xs font-semibold text-muted-foreground">({pct}%)</span>
+                        </span>
+                        <span className="shrink-0 font-bold tabular-nums text-foreground">{val}/100</span>
+                      </div>
+                      <div className="h-1 w-full overflow-hidden rounded-full bg-muted">
+                        <div style={{ width: `${val}%` }} className="h-full rounded-full bg-primary" />
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <p className="text-sm text-muted-foreground">{m.whyNotRanked}</p>
+            )}
+          </section>
+
+          {/* F. 5-Sample Sanitary History */}
+          {historyNormalized.length > 0 && (
+            <section aria-labelledby="hist" className="space-y-3 rounded-2xl bg-card p-4 card-elevated">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 id="hist" className="text-lg font-extrabold">
+                  {m.history}
+                </h2>
+                <span className="text-xs font-bold text-muted-foreground tabular-nums">
+                  {fmt(m.historySummary, { p: cleanHistoryCount, n: historyNormalized.length })}
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2" aria-hidden="true">
+                {historyNormalized.map((h) => (
+                  <div key={h.date} className="flex items-center gap-2">
+                    <ShorelineBead condition={h.cond} size="md" />
+                    <span className="h-px w-4 bg-border last:hidden" />
+                  </div>
+                ))}
+              </div>
+
+              <ul className="divide-y divide-border/60">
+                {historyNormalized.map((h) => (
+                  <li key={h.date} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm">
+                    <div className="flex items-center gap-2.5">
+                      <time dateTime={h.date} className="font-semibold tabular-nums">
+                        {formatDate(h.date, lang)}
+                      </time>
+                      <StatusBadge condition={h.cond} label={m.statusShort[h.cond]} size="sm" />
+                    </div>
+                    <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground tabular-nums">
+                      {h.rain && h.rain.toLowerCase() !== "não" && h.rain !== "-" && (
+                        <Droplets className="size-3.5 text-primary" aria-hidden="true" />
+                      )}
+                      <span>E. coli: {h.e_coli_raw ?? h.e_coli ?? m.notAvailable}</span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-xs text-muted-foreground">{m.historyNote}</p>
+            </section>
+          )}
+
+          {/* G. Mobile-First Expandable 5-Day Forecast */}
+          {wx && (
+            <section aria-labelledby="fc" className="space-y-2.5">
+              <div>
+                <h2 id="fc" className="text-lg font-extrabold sm:text-xl">
+                  {m.forecast}
+                </h2>
+                <p className="text-xs font-medium text-muted-foreground">{m.forecastGuardrail}</p>
+              </div>
+
+              <div className="space-y-2">
+                {wx.days.map((d, idx) => {
+                  const dayScore = isPropria
+                    ? comfortScore(
+                        d,
+                        r.sanitary.e_coli,
+                        r.sanitary.history.map((h) => h.e_coli),
+                      ).total
+                    : null;
+                  const daySea = marinePt?.days.find((ms) => ms.date === d.date);
+
+                  return (
+                    <details
+                      key={d.date}
+                      open={idx === 0}
+                      className="group overflow-hidden rounded-2xl bg-card card-elevated"
+                    >
+                      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 px-3.5 py-2.5 text-sm hover:bg-accent/40">
+                        <span className="min-w-20 font-bold capitalize text-foreground">
+                          <time dateTime={d.date}>{weekday(d.date, lang)}</time>
+                        </span>
+                        <span className="flex items-center gap-2.5 text-xs font-semibold text-muted-foreground tabular-nums">
+                          <span>{Math.round(d.apparent_mean)}°C</span>
+                          <span>{d.precip_prob_max}%</span>
+                          <span>{Math.round(d.wind_mean)} km/h</span>
+                        </span>
+                        <span className="flex items-center gap-1.5">
+                          {dayScore != null && (
+                            <span className="font-display rounded-full bg-secondary px-2 py-0.5 text-xs text-secondary-foreground tabular-nums">
+                              {dayScore}
+                            </span>
+                          )}
+                          <ChevronDown className="size-4 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
+                        </span>
+                      </summary>
+
+                      <dl className="grid grid-cols-2 gap-2 border-t border-border/60 bg-background/50 px-3.5 py-3 text-xs tabular-nums sm:grid-cols-4">
+                        <div>
+                          <dt className="text-muted-foreground">{m.gusts}</dt>
+                          <dd className="font-bold">{Math.round(d.gust_max)} km/h</dd>
+                        </div>
+                        <div>
+                          <dt className="text-muted-foreground">{m.rain}</dt>
+                          <dd className="font-bold">
+                            {d.precip_sum} mm · {d.precip_prob_max}%
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="text-muted-foreground">{m.clouds}</dt>
+                          <dd className="font-bold">{d.cloud_mean}%</dd>
+                        </div>
+                        <div>
+                          <dt className="text-muted-foreground">{m.uv}</dt>
+                          <dd className="font-bold">{d.uv_max}</dd>
+                        </div>
+                        {daySea && (
+                          <div className="col-span-2 sm:col-span-4">
+                            <dt className="text-muted-foreground">{m.waves}</dt>
+                            <dd className="font-bold">
+                              {daySea.wave_max} m · {daySea.wave_period_max} s
+                            </dd>
+                          </div>
+                        )}
+                      </dl>
+                    </details>
+                  );
+                })}
+              </div>
+
+              <p className="text-xs text-muted-foreground">
+                {m.grid} ({wx.grid_latitude}, {wx.grid_longitude})
+              </p>
+            </section>
+          )}
+        </div>
+      </div>
+
+      {/* Mobile Sticky Bottom Thumb Bar */}
+      <PointStickyBar
+        lat={r.point.latitude}
+        lng={r.point.longitude}
+        isSuitable={isPropria}
+        rescuePointId={cleanAlt?.pointId ?? null}
+        locale={locale}
+        labels={{
+          waze: m.openWaze,
+          gmaps: m.openGmaps,
+          useLocation: m.useLocation,
+          rescueCta: m.rescueCta,
+          routesAnyway: m.routesAnyway,
+        }}
+      />
     </article>
   );
 }

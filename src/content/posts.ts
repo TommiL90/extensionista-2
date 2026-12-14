@@ -1,11 +1,58 @@
 import type { Locale } from "@/messages";
 
+export interface PostImage {
+  src: string;
+  width: number;
+  height: number;
+  credit: string;
+  license: string;
+  sourceUrl: string;
+  alt: Record<Locale, string>;
+  caption: Record<Locale, string>;
+}
+
+export interface InlinePostImage extends PostImage {
+  afterIndex: number;
+}
+
 /** Coleção de conteúdo editorial simples (sem banco). Itens marcados sample=true são exemplos. */
-export interface Post { slug: string; kind: "blog" | "reco"; date: string; sample: boolean; beachPointId?: number; t: Record<Locale, { title: string; summary: string; body: string[] }> }
+export interface Post {
+  slug: string;
+  kind: "blog" | "reco";
+  date: string;
+  sample: boolean;
+  beachPointId?: number;
+  image: PostImage;
+  inlineImages?: InlinePostImage[];
+  t: Record<Locale, { title: string; summary: string; body: string[] }>;
+}
 
 export const posts: Post[] = [
   {
-    slug: "como-ler-o-relatorio-do-ima", kind: "blog", date: "2026-12-13", sample: false,
+    slug: "como-ler-o-relatorio-do-ima",
+    kind: "blog",
+    date: "2026-12-13",
+    sample: false,
+    image: {
+      src: "/images/blog/praia-campeche-floripa.jpg",
+      width: 1280,
+      height: 853,
+      credit: "Daniel Vianna / MTur Destinos",
+      license: "Domínio público",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:DanielVianna_Praia_do_Campeche_Florianopolis_SC_(41528477152).jpg",
+      alt: {
+        pt: "Beira-mar da Praia do Campeche em Florianópolis com ondas suaves e aves na areia.",
+        es: "Orilla de la Praia do Campeche en Florianópolis con olas suaves y aves sobre la arena.",
+        en: "Shoreline of Praia do Campeche in Florianópolis with gentle surf and shorebirds on the sand.",
+        ru: "Берег пляжа Прая-ду-Кампеши во Флорианополисе с волнами и птицами на песке.",
+      },
+      caption: {
+        pt: "Praia do Campeche, Florianópolis: cada ponto de coleta do IMA avalia um trecho específico da orla.",
+        es: "Praia do Campeche, Florianópolis: cada punto de muestreo del IMA evalúa un tramo específico.",
+        en: "Praia do Campeche, Florianópolis: each IMA sampling point covers a specific stretch of shore.",
+        ru: "Пляж Кампеши, Флорианополис: каждая точка отбора IMA оценивает конкретный участок берега.",
+      },
+    },
     t: {
       pt: { title: "Como ler o relatório de balneabilidade do IMA", summary: "Própria, imprópria e o que a data da coleta quer dizer.", body: ["O IMA/SC coleta amostras de água semanalmente no verão e classifica cada ponto como próprio ou impróprio segundo a resolução Conama 274/2000.", "A condição vale para a data da coleta: depois de chuva forte, evite pontos perto de rios e canais mesmo que estejam próprios."] },
       es: { title: "Cómo leer el informe de balneabilidad del IMA", summary: "Apta, no apta y qué significa la fecha de la muestra.", body: ["El IMA/SC toma muestras de agua cada semana en verano y clasifica cada punto como apto o no apto según la resolución Conama 274/2000.", "La condición vale para la fecha de la muestra: después de lluvias fuertes, evita puntos cerca de ríos y canales aunque estén aptos."] },
@@ -14,7 +61,31 @@ export const posts: Post[] = [
     },
   },
   {
-    slug: "praias-para-dias-de-vento-sul", kind: "reco", date: "2026-12-13", sample: false, beachPointId: 35,
+    slug: "praias-para-dias-de-vento-sul",
+    kind: "reco",
+    date: "2026-12-13",
+    sample: false,
+    beachPointId: 35,
+    image: {
+      src: "/images/blog/praia-jurere-forte-floripa.jpg",
+      width: 1280,
+      height: 720,
+      credit: "Douglas da Silva Braga",
+      license: "CC BY-SA 4.0",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Jurere_praia_do_forte.jpg",
+      alt: {
+        pt: "Vista do mar calmo da baía norte entre Jurerê e Praia do Forte, em Florianópolis.",
+        es: "Vista del mar calmo de la bahía norte entre Jurerê y Praia do Forte, en Florianópolis.",
+        en: "Calm north bay waters between Jurerê and Praia do Forte in Florianópolis.",
+        ru: "Спокойные воды северной бухты между Журере и Прая-ду-Форти во Флорианополисе.",
+      },
+      caption: {
+        pt: "Canal norte entre Jurerê e Praia do Forte, abrigado do vento sul.",
+        es: "Canal norte entre Jurerê y Praia do Forte, resguardado del viento sur.",
+        en: "North channel between Jurerê and Praia do Forte, sheltered from southerly winds.",
+        ru: "Северный пролив между Журере и Прая-ду-Форти, защищённый от южного ветра.",
+      },
+    },
     t: {
       pt: { title: "Dia de vento sul? Pense no Norte da Ilha", summary: "Praias abrigadas costumam ficar mais calmas quando o vento vira.", body: ["Com vento sul forte, praias do Norte como Jurerê e Canasvieiras costumam ter mar mais calmo.", "Confira sempre a condição da água no QualPraia antes de sair."] },
       es: { title: "¿Día de viento sur? Piensa en el Norte de la Isla", summary: "Las playas abrigadas suelen estar más tranquilas cuando cambia el viento.", body: ["Con viento sur fuerte, playas del Norte como Jurerê y Canasvieiras suelen tener el mar más calmo.", "Revisa siempre la condición del agua en QualPraia antes de salir."] },
@@ -23,7 +94,74 @@ export const posts: Post[] = [
     },
   },
   {
-    slug: "top-10-coisas-para-fazer-em-floripa-alem-da-praia", kind: "blog", date: "2026-12-13", sample: false,
+    slug: "top-10-coisas-para-fazer-em-floripa-alem-da-praia",
+    kind: "blog",
+    date: "2026-12-13",
+    sample: false,
+    image: {
+      src: "/images/blog/lagoa-da-conceicao-floripa.jpg",
+      width: 1280,
+      height: 869,
+      credit: "Ezarate",
+      license: "CC BY-SA 4.0",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:ViewLagoadaConceicao-feb2015.JPG",
+      alt: {
+        pt: "Vista da Lagoa da Conceição com morros verdes e casas à beira da água em Florianópolis.",
+        es: "Vista de la Lagoa da Conceição con morros verdes y casas junto al agua en Florianópolis.",
+        en: "View across Lagoa da Conceição with green hills and waterfront houses in Florianópolis.",
+        ru: "Вид на лагуну Лагоа-да-Консейсан с зелёными холмами во Флорианополисе.",
+      },
+      caption: {
+        pt: "Lagoa da Conceição: alternativa clássica quando o mar aberto está agitado.",
+        es: "Lagoa da Conceição: alternativa clásica cuando el mar abierto está agitado.",
+        en: "Lagoa da Conceição: a classic alternative when the open ocean is rough.",
+        ru: "Лагоа-да-Консейсан: классический вариант, когда в океане неспокойно.",
+      },
+    },
+    inlineImages: [
+      {
+        afterIndex: 1,
+        src: "/images/blog/mercado-publico-floripa.jpg",
+        width: 1280,
+        height: 960,
+        credit: "Luluhgomes",
+        license: "CC BY-SA 4.0",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Mercado_P%C3%BAblico_um_lugar_imperd%C3%ADvel_com_toda_sua_import%C3%A2ncia_hist%C3%B3rica.jpg",
+        alt: {
+          pt: "Fachada histórica amarela do Mercado Público de Florianópolis no centro da cidade.",
+          es: "Fachada histórica amarilla del Mercado Público de Florianópolis en el centro.",
+          en: "Historic yellow facade of the Florianópolis Public Market in the city centre.",
+          ru: "Исторический жёлтый фасад Центрального рынка Флорианополиса.",
+        },
+        caption: {
+          pt: "Mercado Público Municipal (1899), no Centro Histórico de Florianópolis.",
+          es: "Mercado Público Municipal (1899), en el Centro Histórico de Florianópolis.",
+          en: "Municipal Public Market (1899) in downtown Florianópolis.",
+          ru: "Муниципальный рынок (1899) в историческом центре Флорианополиса.",
+        },
+      },
+      {
+        afterIndex: 8,
+        src: "/images/blog/dunas-joaquina-floripa.jpg",
+        width: 1280,
+        height: 850,
+        credit: "Mike Vondran",
+        license: "CC BY 2.0",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Praia_da_Joaquina_Dunes.jpg",
+        alt: {
+          pt: "Dunas da Joaquina com lagoas pluviais e o oceano Atlântico ao fundo em Florianópolis.",
+          es: "Dunas de la Joaquina con lagunas y el océano Atlántico al fondo en Florianópolis.",
+          en: "Joaquina dunes with rain lagoons and the Atlantic Ocean in the background.",
+          ru: "Дюны Жоакина и Атлантический океан на заднем плане во Флорианополисе.",
+        },
+        caption: {
+          pt: "Dunas da Joaquina e vista para o litoral leste da Ilha.",
+          es: "Dunas de la Joaquina y vista al litoral este de la Isla.",
+          en: "Joaquina Dunes overlooking the east coast of the island.",
+          ru: "Дюны Жоакина и вид на восточное побережье острова.",
+        },
+      },
+    ],
     t: {
       pt: { title: "Top 10 coisas para fazer em Floripa além da praia", summary: "Choveu, ventou ou a praia está imprópria? Dez planos para aproveitar Florianópolis sem depender do banho de mar.", body: [
         "Nem todo dia em Florianópolis é dia de praia: vento sul, chuva ou um ponto impróprio no relatório do IMA podem mudar o plano. A boa notícia é que a Ilha da Magia tem muito além da areia. Aqui vão dez ideias, do centro histórico às trilhas.",

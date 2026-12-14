@@ -1,25 +1,54 @@
 "use client";
-import { Languages } from "lucide-react";
+import { ChevronDown, Globe } from "lucide-react";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { localeNames, locales, type Locale } from "@/messages";
 
-export function LocaleSwitcher({ locale, label }: { locale: Locale; label: string }) {
+export function LocaleSwitcher({ locale, label, compact = true }: { locale: Locale; label: string; compact?: boolean }) {
   const router = useRouter();
   const pathname = usePathname();
+
+  const onChange = (next: Locale) => {
+    document.cookie = "NEXT_LOCALE=" + next + "; path=/; max-age=31536000; samesite=lax";
+    router.replace(pathname, { locale: next });
+  };
+
+  if (compact) {
+    return (
+      <label className="relative inline-flex min-h-11 items-center gap-1 rounded-full border border-border bg-card px-2.5 text-xs font-bold text-foreground tap-press">
+        <Globe className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
+        <span className="uppercase">{locale}</span>
+        <ChevronDown className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+        <select
+          aria-label={label}
+          className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+          value={locale}
+          onChange={(e) => onChange(e.target.value as Locale)}
+        >
+          {locales.map((l) => (
+            <option key={l} value={l} lang={l}>
+              {localeNames[l]}
+            </option>
+          ))}
+        </select>
+      </label>
+    );
+  }
+
   return (
-    <label className="flex items-center gap-2 text-sm">
-      <Languages className="size-5" aria-hidden="true" />
+    <label className="relative inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-sm font-semibold text-foreground tap-press">
+      <Globe className="size-4 shrink-0 text-primary" aria-hidden="true" />
       <span className="sr-only">{label}</span>
       <select
-        className="min-h-11 rounded-lg border border-input bg-card px-2"
+        aria-label={label}
+        className="min-h-11 cursor-pointer appearance-none bg-transparent pr-1 font-semibold focus:outline-none"
         value={locale}
-        onChange={(e) => {
-          const next = e.target.value as Locale;
-          document.cookie = "NEXT_LOCALE=" + next + "; path=/; max-age=31536000; samesite=lax";
-          router.replace(pathname, { locale: next });
-        }}
+        onChange={(e) => onChange(e.target.value as Locale)}
       >
-        {locales.map((l) => (<option key={l} value={l} lang={l}>{localeNames[l]}</option>))}
+        {locales.map((l) => (
+          <option key={l} value={l} lang={l}>
+            {localeNames[l]}
+          </option>
+        ))}
       </select>
     </label>
   );

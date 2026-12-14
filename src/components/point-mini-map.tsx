@@ -1,0 +1,119 @@
+"use client";
+import { MapPin } from "lucide-react";
+import { Map, MapControls, MapMarker, MarkerContent } from "@/components/ui/map";
+import { Link } from "@/i18n/navigation";
+import type { Condition } from "@/lib/types";
+import { cn } from "@/lib/utils";
+import type { Locale } from "@/messages";
+
+export interface PointMiniMapMarker {
+  id: number;
+  beach: string;
+  lat: number;
+  lng: number;
+  condition: Condition;
+  reference: string;
+}
+
+function StreetPin({
+  condition,
+  active,
+}: {
+  condition: Condition;
+  active: boolean;
+}) {
+  if (condition === "IMPROPRIA") {
+    return (
+      <span
+        className={cn(
+          "flex rotate-45 items-center justify-center border-[2.5px] border-white bg-impropria-solid shadow-md transition-transform",
+          active ? "size-7 ring-4 ring-sun" : "size-4 opacity-85",
+        )}
+        aria-hidden="true"
+      >
+        <span className={cn("-rotate-45 font-bold text-white", active ? "text-xs" : "text-[9px]")}>✕</span>
+      </span>
+    );
+  }
+  if (condition === "SUSPENSO") {
+    return (
+      <span
+        className={cn(
+          "block rounded-full border-[2.5px] border-dashed border-stale-foreground bg-white shadow-md",
+          active ? "size-7 ring-4 ring-sun" : "size-4 opacity-85",
+        )}
+        aria-hidden="true"
+      />
+    );
+  }
+  return (
+    <span
+      className={cn(
+        "flex items-center justify-center rounded-full border-[2.5px] border-white bg-propria-solid font-bold text-white shadow-md",
+        active ? "size-8 ring-4 ring-sun text-xs" : "size-5 text-[10px] opacity-85",
+      )}
+      aria-hidden="true"
+    >
+      ✓
+    </span>
+  );
+}
+
+export function PointMiniMap({
+  point,
+  siblings,
+  locale,
+  labels,
+}: {
+  point: PointMiniMapMarker;
+  siblings: PointMiniMapMarker[];
+  locale: Locale;
+  labels: {
+    openFullMap: string;
+    point: string;
+    statusShort: Record<Condition, string>;
+  };
+}) {
+  const allMarkers = [point, ...siblings.filter((s) => s.id !== point.id)];
+
+  return (
+    <div className="relative aspect-square max-h-72 w-full overflow-hidden rounded-2xl border bg-muted">
+      <Map theme="light" center={[point.lng, point.lat]} zoom={14} cooperativeGestures>
+        <MapControls showZoom showLocate={false} />
+        {allMarkers.map((m) => {
+          const isCurrent = m.id === point.id;
+          const aria = `${m.beach} · ${labels.point} ${m.id} · ${labels.statusShort[m.condition]}`;
+          return (
+            <MapMarker key={m.id} longitude={m.lng} latitude={m.lat}>
+              <MarkerContent>
+                {isCurrent ? (
+                  <span aria-label={aria}>
+                    <StreetPin condition={m.condition} active />
+                  </span>
+                ) : (
+                  <Link
+                    href={"/pontos/" + m.id}
+                    locale={locale}
+                    aria-label={aria}
+                    className="block focus-visible:outline-none"
+                  >
+                    <StreetPin condition={m.condition} active={false} />
+                  </Link>
+                )}
+              </MarkerContent>
+            </MapMarker>
+          );
+        })}
+      </Map>
+
+      <Link
+        href={`/praias?view=map&point=${point.id}`}
+        locale={locale}
+        className="absolute left-2.5 top-2.5 z-10 inline-flex min-h-9 items-center gap-1.5 rounded-full border bg-card/95 px-3 text-xs font-bold text-foreground shadow-sm backdrop-blur-sm hover:bg-accent"
+      >
+        <MapPin className="size-3.5 text-primary" aria-hidden="true" />
+        {labels.openFullMap}
+      </Link>
+    </div>
+  );
+}
