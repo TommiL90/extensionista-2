@@ -1,10 +1,10 @@
 # QualPraia — Dirección visual editorial (ideas adaptadas de Taste Skill)
 
 > Para commitear como `docs/DESIGN-EDITORIAL.md` (o como regla de proyecto). Alcance: **solo superficies editoriales y comerciales**: hero de la home, blog, recomendaciones, páginas de comercio y espacios publicitarios. **No aplica** al núcleo informativo (Top 5, lista de puntos, detalle, mapa, metodología), que sigue las reglas de accesibilidad de BRAND.md e Impeccable.
-> Fuente: Taste Skill 2.5.1 (`design-taste-frontend`, Leonxlnx/taste-skill, MIT), leído el 13/12/2026. Aquí se adaptan sus ideas; el skill no se instala.
+> Fuente: Taste Skill 2.5.1 (`design-taste-frontend`, Leonxlnx/taste-skill, MIT), leído el 13/12/2026. Aquí se adaptan sus ideas. **Actualización 13/12/2026:** el skill ahora está instalado en `.agents/skills/design-taste-frontend` solo para páginas editoriales; este documento tiene precedencia sobre sus paletas y tipografía (ver `AGENTS.md`).
 
 ## Decisión
-No instalar Taste Skill. Su descripción lo activa "whenever you build, design, redesign, restyle, polish or review" una página, así que se cargaría también en el núcleo de datos. Además reparte su propia paleta y tipografía (`start.mjs`), parte de `assets/starter.html`, impone "una sección por pantalla" y prohíbe pies de foto. Eso choca con la marca aprobada, con shadcn/Impeccable y con la accesibilidad. Las ideas útiles quedan en este archivo, que el agente lee cuando trabaja en páginas editoriales.
+**Actualización 13/12/2026:** Taste Skill está instalado, solo para páginas editoriales y con este documento por encima de sus reglas. Decisión original: no instalar Taste Skill. Su descripción lo activa "whenever you build, design, redesign, restyle, polish or review" una página, así que se cargaría también en el núcleo de datos. Además reparte su propia paleta y tipografía (`start.mjs`), parte de `assets/starter.html`, impone "una sección por pantalla" y prohíbe pies de foto. Eso choca con la marca aprobada, con shadcn/Impeccable y con la accesibilidad. Las ideas útiles quedan en este archivo, que el agente lee cuando trabaja en páginas editoriales.
 
 ## Ideas que sí adaptamos
 1. **Fotos reales de Floripa**, con licencia conocida (propias o Wikimedia Commons con autor y licencia). Nada de ilustraciones genéricas ni fotos de stock que no sean de la isla. Peso: AVIF/WebP, `width`/`height` o `aspect-ratio` declarados, `sizes` correcto, `priority` solo en la imagen del hero.

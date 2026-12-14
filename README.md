@@ -85,7 +85,7 @@ Automático: `.github/workflows/refresh-data.yml` roda duas vezes por dia, às 0
 Não há persistência própria (sem banco, sem login). Para prints de fluxo de dados use o Vercel Web Analytics ou o painel do Google Forms; ver `docs/EXPERIENCIA.md`.
 
 ## Skills de agente
-Instaladas em `.agents/skills` (shadcn, mapcn, impeccable, seo, ai-seo) — ver `docs/SKILLS.md`. Direção visual: `docs/BRAND.md` e `docs/DESIGN-EDITORIAL.md` (só hero, blog, dicas e anúncios).
+Instaladas em `.agents/skills` (shadcn, mapcn, impeccable, design-taste-frontend / Taste Skill, seo, ai-seo) — guia de uso em `AGENTS.md`; ver também `docs/SKILLS.md`. Direção visual: `docs/BRAND.md` e `docs/DESIGN-EDITORIAL.md` (só hero, blog, dicas e anúncios).
 
 ## Créditos
 Balneabilidade: IMA/SC. Clima: [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0). Mapa: © OpenStreetMap, © CARTO.
