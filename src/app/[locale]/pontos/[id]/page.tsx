@@ -53,6 +53,17 @@ export default async function PointPage({ params }: P) {
         <FreshnessBar locale={locale} m={m} />
       </header>
 
+      {rank.all.filter((x) => x.point.beach_id === r.point.beach_id && x.point.point_id !== r.point.point_id).length > 0 && (
+        <section aria-labelledby="related" className="space-y-2">
+          <h2 id="related" className="text-2xl font-extrabold">{m.relatedPoints}</h2>
+          <ul className="flex flex-wrap gap-2">
+            {rank.all.filter((x) => x.point.beach_id === r.point.beach_id && x.point.point_id !== r.point.point_id).map((x) => (
+              <li key={x.point.point_id}><Link className="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 font-semibold underline" href={"/pontos/" + x.point.point_id} locale={locale}>{m.point} {x.point.point_id} · {m.status[x.sanitary.condition]}</Link></li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <section aria-labelledby="why" className="space-y-2">
         <h2 id="why" className="text-2xl font-extrabold">{m.why}</h2>
         {r.score ? (

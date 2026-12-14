@@ -28,6 +28,7 @@ export default async function Home({ params }: LocaleParams) {
       <JsonLd data={[
         { "@context": "https://schema.org", "@type": "WebSite", name: "QualPraia", url: SITE_URL + "/" + locale, inLanguage: lang, description: m.metaDescription, publisher: { "@type": "Organization", name: "QualPraia", url: SITE_URL, logo: SITE_URL + "/brand/logo-icon.svg", sameAs: ["https://github.com/TommiL90/extensionista-2"] } },
         { "@context": "https://schema.org", "@type": "WebPage", name: m.top5Title, dateModified: weather.fetched_at, inLanguage: lang, about: { "@type": "Place", name: "Florianópolis, SC, Brasil" } },
+        { "@context": "https://schema.org", "@type": "ItemList", name: m.top5Title, itemListOrder: "https://schema.org/ItemListOrderDescending", numberOfItems: rank.top.length, itemListElement: rank.top.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.point.beach_name + " (" + m.point + " " + t.point.point_id + ")", url: SITE_URL + "/" + locale + "/pontos/" + t.point.point_id })) },
         { "@context": "https://schema.org", "@type": "Dataset", name: "QualPraia — balneabilidade IMA/SC + previsão Open-Meteo (Florianópolis)", description: m.methodText, creator: [{ "@type": "Organization", name: "IMA/SC" }, { "@type": "Organization", name: "QualPraia" }], temporalCoverage: coverage, license: "https://creativecommons.org/licenses/by/4.0/", distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: SITE_URL + "/data/pontos.json" }, { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: SITE_URL + "/data/top5.json" }] },
       ]} />
       <section aria-labelledby="hero" className="space-y-3">
@@ -39,6 +40,7 @@ export default async function Home({ params }: LocaleParams) {
       <section aria-labelledby="top5" className="space-y-3">
         <h2 id="top5" className="text-2xl font-extrabold">{m.top5Title}</h2>
         <p className="max-w-prose">{answer}</p>
+        <p className="text-sm text-muted-foreground">{fmt(m.pointsCount, { n: rank.all.length, p: rank.all.filter((r) => r.sanitary.condition === "PROPRIA").length, i: rank.all.filter((r) => r.sanitary.condition === "IMPROPRIA").length })} · IMA/SC nº {ima.report_number} ({formatDate(ima.report_date, lang)})</p>
         {rank.incomplete && <p className="text-sm font-semibold">{m.incomplete}</p>}
         <ol className="grid gap-3 md:grid-cols-2 lg:grid-cols-1">
           {rank.top.map((r, i) => (<TopCard key={r.point.point_id} r={r} rank={i + 1} locale={locale} m={m} />))}

@@ -7,7 +7,7 @@ import { fmt } from "@/messages";
 
 export async function generateMetadata({ params }: LocaleParams) {
   const { locale, m } = await resolveLocale(params);
-  return pageMetadata(locale, "/praias", m.allPoints + " — QualPraia", m.metaDescription);
+  return pageMetadata(locale, "/praias", m.praiasTitle + " — QualPraia", m.praiasIntro);
 }
 
 export default async function Praias({ params }: LocaleParams) {
@@ -17,7 +17,8 @@ export default async function Praias({ params }: LocaleParams) {
   const p = points.filter((x) => x.condition === "PROPRIA").length, i = points.filter((x) => x.condition === "IMPROPRIA").length;
   return (
     <div className="space-y-4">
-      <h1 className="text-3xl font-extrabold">{m.allPoints}</h1>
+      <h1 className="text-3xl font-extrabold">{m.praiasTitle}</h1>
+      <p className="max-w-prose">{m.praiasIntro}</p>
       <p>{fmt(m.pointsCount, { n: points.length, p, i })}</p>
       <FreshnessBar locale={locale} m={m} />
       <BeachExplorer points={points} labels={labels} locale={locale} />
