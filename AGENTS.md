@@ -26,3 +26,5 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Textos de UI ficam em `src/messages/index.ts` (pt, es, en, ru) — nada hardcoded.
 - Skills: `.agents/skills` (shadcn, mapcn, impeccable, seo, ai-seo). Taste Skill **não** é instalado; ideias em `docs/DESIGN-EDITORIAL.md`.
 - Antes de commitar: `bun run lint && bun run typecheck && bun run test && bun run build`.
+- **Git:** trabalhe direto em `main`. Sempre `git pull` antes de commitar e antes de dar push. Autor dos commits: `TommiL90 <108248835+TommiL90@users.noreply.github.com>` (nunca a conta TomasAgence).
+- **Skills do projeto:** a fonte é `.agents/skills`, versionada no repo com `skills-lock.json` (origem e commit de cada skill). `.claude/skills` e `.cursor/skills` são symlinks para ela, e `CLAUDE.md` aponta para este arquivo, para que Codex, OpenCode, Claude Code e Cursor sigam as mesmas regras em qualquer máquina.
