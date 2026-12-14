@@ -16,6 +16,7 @@
 - 13/12/2026 — **Site 100% estático a partir de JSON versionado:** sem banco de dados e sem login. O pipeline atualiza os dados 2×/dia (07:00 e 12:00, Brasília) via GitHub Actions, roda os testes e faz commit; a Vercel republica.
 - 13/12/2026 — **Instagram semi-automático no MVP:** geração automática de imagem 1080×1350, legenda e texto alternativo por template; publicação manual assistida. API oficial fica como melhoria futura.
 - 13/12/2026 — **Quatro idiomas (pt, es, en, ru):** a comunidade externa inclui turistas argentinos, chilenos, anglófonos e russos, além de moradores e pequenos hospedagens.
+- 13/12/2026 — **Automação do Instagram também determinística, no cron do repositório:** o post diário roda no GitHub Actions às 07:30 (após o refresh das 07:00), com legenda/texto alternativo por template e imagem gerada pelo site, publicado via Instagram Graph API. Não depende de agente de IA nem de sessão de navegador; é idempotente por dia (`data/instagram-posts.json`) e fail-closed. Depende só de configuração única: conta Criador/Empresa vinculada a Página do Facebook, token de longa duração nos secrets do GitHub e site publicado (a Meta busca a imagem pela URL). Passo a passo em `docs/INSTAGRAM-AUTOMACAO.md`; dry-run validado em 13/12/2026 com o Top 5 real do dia.
 - 13/12/2026 — **Relatório depois do MVP:** construir primeiro e completar o informe na quinta-feira (17/12/2026) a partir da experiência real, em vez de escrever metodologia e resultados antes de existirem.
 
 ## Dificuldades (mínimo 3)

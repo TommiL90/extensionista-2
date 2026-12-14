@@ -9,7 +9,8 @@
     "lint": "eslint",
     "test": "vitest run",
     "data:refresh": "bun --conditions=react-server scripts/refresh-data.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "instagram:publish": "bun --conditions=react-server scripts/publish-instagram.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
