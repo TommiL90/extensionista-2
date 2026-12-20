@@ -1,20 +1,20 @@
 {
   "ima": {
     "ok": true,
-    "last_attempt_at": "2026-12-20T15:33:52.934Z",
-    "last_success_at": "2026-12-20T15:33:52.934Z",
+    "last_attempt_at": "2026-12-20T18:58:12.475Z",
+    "last_success_at": "2026-12-20T18:58:12.475Z",
     "error": null
   },
   "weather": {
-    "ok": true,
-    "last_attempt_at": "2026-12-20T15:33:52.934Z",
+    "ok": false,
+    "last_attempt_at": "2026-12-20T18:58:12.475Z",
     "last_success_at": "2026-12-20T15:33:52.934Z",
-    "error": null
+    "error": "Error: Open-Meteo HTTP 429 {\"reason\":\"Daily API request limit exceeded. Please try again tomorrow.\",\"error\":true}"
   },
   "marine": {
     "ok": true,
-    "last_attempt_at": "2026-12-20T15:33:52.934Z",
-    "last_success_at": "2026-12-20T15:33:52.934Z",
+    "last_attempt_at": "2026-12-20T18:58:12.475Z",
+    "last_success_at": "2026-12-20T18:58:12.475Z",
     "error": null
   }
 }
