@@ -1,17 +1,24 @@
 {
-  "report_number": "3",
-  "report_date": "2026-12-18",
-  "source_url": "https://balneabilidade.ima.sc.gov.br/relatorio/downloadPDF/2026-12-18",
-  "fetched_at": "2026-12-21T22:17:23.030Z",
-  "hash": "5cfbfad1e2b4fbb4",
+  "report_number": "4",
+  "report_date": "2026-12-22",
+  "source_url": "https://balneabilidade.ima.sc.gov.br/relatorio/downloadPDF/2026-12-22",
+  "fetched_at": "2026-12-22T20:37:27.961Z",
+  "hash": "bef8b565ca54fee8",
   "entries": [
     {
       "point_id": 1,
       "condition": "IMPROPRIA",
-      "collection_date": "2026-12-14",
-      "e_coli": 17329,
-      "e_coli_raw": "17329",
+      "collection_date": "2026-12-21",
+      "e_coli": 11199,
+      "e_coli_raw": "11199",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 11199,
+          "e_coli_raw": "11199",
+          "condition": "IMPRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-14",
           "e_coli": 17329,
@@ -39,23 +46,23 @@
           "e_coli_raw": "3448",
           "condition": "IMPRÓPRIO",
           "rain": "Moderada"
-        },
-        {
-          "date": "2026-11-16",
-          "e_coli": 738,
-          "e_coli_raw": "738",
-          "condition": "IMPRÓPRIO",
-          "rain": "Moderada"
         }
       ]
     },
     {
       "point_id": 2,
       "condition": "IMPROPRIA",
-      "collection_date": "2026-12-14",
-      "e_coli": 4884,
-      "e_coli_raw": "4884",
+      "collection_date": "2026-12-21",
+      "e_coli": 7270,
+      "e_coli_raw": "7270",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 7270,
+          "e_coli_raw": "7270",
+          "condition": "IMPRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-14",
           "e_coli": 4884,
@@ -83,23 +90,23 @@
           "e_coli_raw": "908",
           "condition": "IMPRÓPRIO",
           "rain": "Moderada"
-        },
-        {
-          "date": "2026-11-16",
-          "e_coli": 480,
-          "e_coli_raw": "480",
-          "condition": "PRÓPRIO",
-          "rain": "Moderada"
         }
       ]
     },
     {
       "point_id": 3,
       "condition": "IMPROPRIA",
-      "collection_date": "2026-12-14",
-      "e_coli": 5475,
-      "e_coli_raw": "5475",
+      "collection_date": "2026-12-21",
+      "e_coli": 8664,
+      "e_coli_raw": "8664",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 8664,
+          "e_coli_raw": "8664",
+          "condition": "IMPRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-14",
           "e_coli": 5475,
@@ -127,23 +134,23 @@
           "e_coli_raw": "2909",
           "condition": "IMPRÓPRIO",
           "rain": "Moderada"
-        },
-        {
-          "date": "2026-11-16",
-          "e_coli": 4884,
-          "e_coli_raw": "4884",
-          "condition": "IMPRÓPRIO",
-          "rain": "Moderada"
         }
       ]
     },
     {
       "point_id": 4,
-      "condition": "IMPROPRIA",
-      "collection_date": "2026-12-14",
-      "e_coli": 341,
-      "e_coli_raw": "341",
+      "condition": "PROPRIA",
+      "collection_date": "2026-12-21",
+      "e_coli": 108,
+      "e_coli_raw": "108",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 108,
+          "e_coli_raw": "108",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-14",
           "e_coli": 341,
@@ -171,23 +178,23 @@
           "e_coli_raw": "259",
           "condition": "IMPRÓPRIO",
           "rain": "Moderada"
-        },
-        {
-          "date": "2026-11-16",
-          "e_coli": 1391,
-          "e_coli_raw": "1391",
-          "condition": "IMPRÓPRIO",
-          "rain": "Moderada"
         }
       ]
     },
     {
       "point_id": 5,
-      "condition": "IMPROPRIA",
-      "collection_date": "2026-12-14",
-      "e_coli": 158,
-      "e_coli_raw": "158",
+      "condition": "PROPRIA",
+      "collection_date": "2026-12-21",
+      "e_coli": 10,
+      "e_coli_raw": "10",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 10,
+          "e_coli_raw": "10",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-14",
           "e_coli": 158,
@@ -215,23 +222,23 @@
           "e_coli_raw": "354",
           "condition": "IMPRÓPRIO",
           "rain": "Moderada"
-        },
-        {
-          "date": "2026-11-16",
-          "e_coli": 9208,
-          "e_coli_raw": "9208",
-          "condition": "IMPRÓPRIO",
-          "rain": "Moderada"
         }
       ]
     },
     {
       "point_id": 6,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-14",
-      "e_coli": 201,
-      "e_coli_raw": "201",
+      "collection_date": "2026-12-21",
+      "e_coli": 275,
+      "e_coli_raw": "275",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 275,
+          "e_coli_raw": "275",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-14",
           "e_coli": 201,
@@ -259,23 +266,23 @@
           "e_coli_raw": "223",
           "condition": "PRÓPRIO",
           "rain": "Moderada"
-        },
-        {
-          "date": "2026-11-16",
-          "e_coli": 2723,
-          "e_coli_raw": "2723",
-          "condition": "IMPRÓPRIO",
-          "rain": "Moderada"
         }
       ]
     },
     {
       "point_id": 7,
       "condition": "IMPROPRIA",
-      "collection_date": "2026-12-14",
-      "e_coli": 235,
-      "e_coli_raw": "235",
+      "collection_date": "2026-12-21",
+      "e_coli": 4352,
+      "e_coli_raw": "4352",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 4352,
+          "e_coli_raw": "4352",
+          "condition": "IMPRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-14",
           "e_coli": 235,
@@ -303,23 +310,23 @@
           "e_coli_raw": "723",
           "condition": "IMPRÓPRIO",
           "rain": "Moderada"
-        },
-        {
-          "date": "2026-11-16",
-          "e_coli": 5172,
-          "e_coli_raw": "5172",
-          "condition": "IMPRÓPRIO",
-          "rain": "Moderada"
         }
       ]
     },
     {
       "point_id": 8,
       "condition": "IMPROPRIA",
-      "collection_date": "2026-12-14",
-      "e_coli": 2400,
-      "e_coli_raw": "2400",
+      "collection_date": "2026-12-21",
+      "e_coli": 4884,
+      "e_coli_raw": "4884",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 4884,
+          "e_coli_raw": "4884",
+          "condition": "IMPRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-14",
           "e_coli": 2400,
@@ -347,23 +354,23 @@
           "e_coli_raw": ">24196",
           "condition": "IMPRÓPRIO",
           "rain": "Moderada"
-        },
-        {
-          "date": "2026-11-16",
-          "e_coli": 2755,
-          "e_coli_raw": "2755",
-          "condition": "IMPRÓPRIO",
-          "rain": "Moderada"
         }
       ]
     },
     {
       "point_id": 9,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-14",
-      "e_coli": 52,
-      "e_coli_raw": "52",
+      "collection_date": "2026-12-21",
+      "e_coli": 63,
+      "e_coli_raw": "63",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 63,
+          "e_coli_raw": "63",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-14",
           "e_coli": 52,
@@ -391,23 +398,23 @@
           "e_coli_raw": "63",
           "condition": "PRÓPRIO",
           "rain": "Moderada"
-        },
-        {
-          "date": "2026-11-16",
-          "e_coli": 20,
-          "e_coli_raw": "20",
-          "condition": "PRÓPRIO",
-          "rain": "Moderada"
         }
       ]
     },
     {
       "point_id": 10,
       "condition": "IMPROPRIA",
-      "collection_date": "2026-12-14",
-      "e_coli": 4106,
-      "e_coli_raw": "4106",
+      "collection_date": "2026-12-21",
+      "e_coli": 960,
+      "e_coli_raw": "960",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 960,
+          "e_coli_raw": "960",
+          "condition": "IMPRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-14",
           "e_coli": 4106,
@@ -435,23 +442,23 @@
           "e_coli_raw": "295",
           "condition": "IMPRÓPRIO",
           "rain": "Moderada"
-        },
-        {
-          "date": "2026-11-16",
-          "e_coli": 1989,
-          "e_coli_raw": "1989",
-          "condition": "IMPRÓPRIO",
-          "rain": "Moderada"
         }
       ]
     },
     {
       "point_id": 11,
       "condition": "IMPROPRIA",
-      "collection_date": "2026-12-14",
-      "e_coli": 6488,
-      "e_coli_raw": "6488",
+      "collection_date": "2026-12-21",
+      "e_coli": 161,
+      "e_coli_raw": "161",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 161,
+          "e_coli_raw": "161",
+          "condition": "IMPRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-14",
           "e_coli": 6488,
@@ -479,23 +486,23 @@
           "e_coli_raw": "1137",
           "condition": "IMPRÓPRIO",
           "rain": "Moderada"
-        },
-        {
-          "date": "2026-11-16",
-          "e_coli": 754,
-          "e_coli_raw": "754",
-          "condition": "IMPRÓPRIO",
-          "rain": "Moderada"
         }
       ]
     },
     {
       "point_id": 12,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-14",
-      "e_coli": 41,
-      "e_coli_raw": "41",
+      "collection_date": "2026-12-21",
+      "e_coli": 20,
+      "e_coli_raw": "20",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 20,
+          "e_coli_raw": "20",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-14",
           "e_coli": 41,
@@ -523,23 +530,23 @@
           "e_coli_raw": "108",
           "condition": "PRÓPRIO",
           "rain": "Moderada"
-        },
-        {
-          "date": "2026-11-16",
-          "e_coli": 368,
-          "e_coli_raw": "368",
-          "condition": "PRÓPRIO",
-          "rain": "Moderada"
         }
       ]
     },
     {
       "point_id": 13,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-14",
-      "e_coli": 52,
-      "e_coli_raw": "52",
+      "collection_date": "2026-12-21",
+      "e_coli": 41,
+      "e_coli_raw": "41",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 41,
+          "e_coli_raw": "41",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-14",
           "e_coli": 52,
@@ -567,23 +574,23 @@
           "e_coli_raw": "134",
           "condition": "PRÓPRIO",
           "rain": "Moderada"
-        },
-        {
-          "date": "2026-11-16",
-          "e_coli": 134,
-          "e_coli_raw": "134",
-          "condition": "PRÓPRIO",
-          "rain": "Moderada"
         }
       ]
     },
     {
       "point_id": 14,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-14",
-      "e_coli": 96,
-      "e_coli_raw": "96",
+      "collection_date": "2026-12-21",
+      "e_coli": 63,
+      "e_coli_raw": "63",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 63,
+          "e_coli_raw": "63",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-14",
           "e_coli": 96,
@@ -611,23 +618,23 @@
           "e_coli_raw": "2909",
           "condition": "IMPRÓPRIO",
           "rain": "Moderada"
-        },
-        {
-          "date": "2026-11-16",
-          "e_coli": 187,
-          "e_coli_raw": "187",
-          "condition": "PRÓPRIO",
-          "rain": "Moderada"
         }
       ]
     },
     {
       "point_id": 15,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-14",
-      "e_coli": 10,
-      "e_coli_raw": "<10",
+      "collection_date": "2026-12-21",
+      "e_coli": 109,
+      "e_coli_raw": "109",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 109,
+          "e_coli_raw": "109",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-14",
           "e_coli": 10,
@@ -655,23 +662,23 @@
           "e_coli_raw": "74",
           "condition": "PRÓPRIO",
           "rain": "Moderada"
-        },
-        {
-          "date": "2026-11-16",
-          "e_coli": 31,
-          "e_coli_raw": "31",
-          "condition": "PRÓPRIO",
-          "rain": "Moderada"
         }
       ]
     },
     {
       "point_id": 16,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-16",
-      "e_coli": 10,
-      "e_coli_raw": "10",
+      "collection_date": "2026-12-21",
+      "e_coli": 20,
+      "e_coli_raw": "20",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 20,
+          "e_coli_raw": "20",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 10,
@@ -699,23 +706,23 @@
           "e_coli_raw": "<10",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 10,
-          "e_coli_raw": "<10",
-          "condition": "PRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     },
     {
       "point_id": 17,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-16",
-      "e_coli": 75,
-      "e_coli_raw": "75",
+      "collection_date": "2026-12-21",
+      "e_coli": 31,
+      "e_coli_raw": "31",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 31,
+          "e_coli_raw": "31",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 75,
@@ -743,23 +750,23 @@
           "e_coli_raw": "20",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 10,
-          "e_coli_raw": "10",
-          "condition": "PRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     },
     {
       "point_id": 18,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-16",
-      "e_coli": 10,
-      "e_coli_raw": "10",
+      "collection_date": "2026-12-21",
+      "e_coli": 121,
+      "e_coli_raw": "121",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 121,
+          "e_coli_raw": "121",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 10,
@@ -787,23 +794,23 @@
           "e_coli_raw": "52",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 175,
-          "e_coli_raw": "175",
-          "condition": "PRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     },
     {
       "point_id": 19,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-16",
-      "e_coli": 10,
-      "e_coli_raw": "<10",
+      "collection_date": "2026-12-21",
+      "e_coli": 41,
+      "e_coli_raw": "41",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 41,
+          "e_coli_raw": "41",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 10,
@@ -831,23 +838,23 @@
           "e_coli_raw": "41",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 20,
-          "e_coli_raw": "20",
-          "condition": "PRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     },
     {
       "point_id": 20,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-16",
-      "e_coli": 10,
-      "e_coli_raw": "<10",
+      "collection_date": "2026-12-21",
+      "e_coli": 31,
+      "e_coli_raw": "31",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 31,
+          "e_coli_raw": "31",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 10,
@@ -875,23 +882,23 @@
           "e_coli_raw": "135",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 31,
-          "e_coli_raw": "31",
-          "condition": "PRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     },
     {
       "point_id": 21,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-16",
-      "e_coli": 10,
-      "e_coli_raw": "10",
+      "collection_date": "2026-12-21",
+      "e_coli": 173,
+      "e_coli_raw": "173",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 173,
+          "e_coli_raw": "173",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 10,
@@ -919,23 +926,23 @@
           "e_coli_raw": "86",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 20,
-          "e_coli_raw": "20",
-          "condition": "PRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     },
     {
       "point_id": 22,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-16",
-      "e_coli": 10,
-      "e_coli_raw": "<10",
+      "collection_date": "2026-12-21",
+      "e_coli": 173,
+      "e_coli_raw": "173",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 173,
+          "e_coli_raw": "173",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 10,
@@ -963,23 +970,23 @@
           "e_coli_raw": "110",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 10,
-          "e_coli_raw": "<10",
-          "condition": "PRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     },
     {
       "point_id": 23,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-16",
-      "e_coli": 156,
-      "e_coli_raw": "156",
+      "collection_date": "2026-12-21",
+      "e_coli": 10,
+      "e_coli_raw": "10",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 10,
+          "e_coli_raw": "10",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 156,
@@ -1007,23 +1014,23 @@
           "e_coli_raw": "<10",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 86,
-          "e_coli_raw": "86",
-          "condition": "PRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     },
     {
       "point_id": 24,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-16",
+      "collection_date": "2026-12-21",
       "e_coli": 10,
       "e_coli_raw": "<10",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 10,
+          "e_coli_raw": "<10",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 10,
@@ -1051,23 +1058,23 @@
           "e_coli_raw": "109",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 10,
-          "e_coli_raw": "<10",
-          "condition": "PRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     },
     {
       "point_id": 25,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-16",
+      "collection_date": "2026-12-21",
       "e_coli": 10,
       "e_coli_raw": "<10",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 10,
+          "e_coli_raw": "<10",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 10,
@@ -1095,23 +1102,23 @@
           "e_coli_raw": "<10",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 10,
-          "e_coli_raw": "<10",
-          "condition": "PRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     },
     {
       "point_id": 26,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-16",
-      "e_coli": 10,
-      "e_coli_raw": "<10",
+      "collection_date": "2026-12-21",
+      "e_coli": 350,
+      "e_coli_raw": "350",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 350,
+          "e_coli_raw": "350",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 10,
@@ -1139,23 +1146,23 @@
           "e_coli_raw": "<10",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 132,
-          "e_coli_raw": "132",
-          "condition": "PRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     },
     {
       "point_id": 27,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-16",
-      "e_coli": 10,
-      "e_coli_raw": "<10",
+      "collection_date": "2026-12-21",
+      "e_coli": 31,
+      "e_coli_raw": "31",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 31,
+          "e_coli_raw": "31",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 10,
@@ -1183,23 +1190,23 @@
           "e_coli_raw": "19863",
           "condition": "IMPRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 175,
-          "e_coli_raw": "175",
-          "condition": "PRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     },
     {
       "point_id": 28,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-16",
-      "e_coli": 86,
-      "e_coli_raw": "86",
+      "collection_date": "2026-12-21",
+      "e_coli": 10,
+      "e_coli_raw": "10",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 10,
+          "e_coli_raw": "10",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 86,
@@ -1227,23 +1234,23 @@
           "e_coli_raw": "146",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 10,
-          "e_coli_raw": "10",
-          "condition": "PRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     },
     {
       "point_id": 29,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-16",
+      "collection_date": "2026-12-21",
       "e_coli": 10,
       "e_coli_raw": "<10",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 10,
+          "e_coli_raw": "<10",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 10,
@@ -1271,23 +1278,23 @@
           "e_coli_raw": "173",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 121,
-          "e_coli_raw": "121",
-          "condition": "PRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     },
     {
       "point_id": 31,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-16",
-      "e_coli": 10,
-      "e_coli_raw": "<10",
+      "collection_date": "2026-12-21",
+      "e_coli": 20,
+      "e_coli_raw": "20",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 20,
+          "e_coli_raw": "20",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 10,
@@ -1315,23 +1322,23 @@
           "e_coli_raw": "10",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 10,
-          "e_coli_raw": "<10",
-          "condition": "PRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     },
     {
       "point_id": 32,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-15",
-      "e_coli": 10,
-      "e_coli_raw": "<10",
+      "collection_date": "2026-12-21",
+      "e_coli": 122,
+      "e_coli_raw": "122",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 122,
+          "e_coli_raw": "122",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-15",
           "e_coli": 10,
@@ -1359,23 +1366,23 @@
           "e_coli_raw": "52",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-17",
-          "e_coli": 10,
-          "e_coli_raw": "10",
-          "condition": "PRÓPRIO",
-          "rain": "Fraca"
         }
       ]
     },
     {
       "point_id": 33,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-15",
-      "e_coli": 20,
-      "e_coli_raw": "20",
+      "collection_date": "2026-12-21",
+      "e_coli": 10,
+      "e_coli_raw": "<10",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 10,
+          "e_coli_raw": "<10",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-15",
           "e_coli": 20,
@@ -1403,23 +1410,23 @@
           "e_coli_raw": "<10",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-17",
-          "e_coli": 10,
-          "e_coli_raw": "<10",
-          "condition": "PRÓPRIO",
-          "rain": "Fraca"
         }
       ]
     },
     {
       "point_id": 35,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-15",
+      "collection_date": "2026-12-21",
       "e_coli": 10,
       "e_coli_raw": "<10",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 10,
+          "e_coli_raw": "<10",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-15",
           "e_coli": 10,
@@ -1447,23 +1454,23 @@
           "e_coli_raw": "<10",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-17",
-          "e_coli": 10,
-          "e_coli_raw": "<10",
-          "condition": "PRÓPRIO",
-          "rain": "Fraca"
         }
       ]
     },
     {
       "point_id": 37,
       "condition": "IMPROPRIA",
-      "collection_date": "2026-12-15",
-      "e_coli": 41,
-      "e_coli_raw": "41",
+      "collection_date": "2026-12-21",
+      "e_coli": 1296,
+      "e_coli_raw": "1296",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 1296,
+          "e_coli_raw": "1296",
+          "condition": "IMPRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-15",
           "e_coli": 41,
@@ -1491,23 +1498,23 @@
           "e_coli_raw": "784",
           "condition": "IMPRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-17",
-          "e_coli": 1430,
-          "e_coli_raw": "1430",
-          "condition": "IMPRÓPRIO",
-          "rain": "Fraca"
         }
       ]
     },
     {
       "point_id": 38,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-15",
-      "e_coli": 94,
-      "e_coli_raw": "94",
+      "collection_date": "2026-12-21",
+      "e_coli": 305,
+      "e_coli_raw": "305",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 305,
+          "e_coli_raw": "305",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-15",
           "e_coli": 94,
@@ -1535,23 +1542,23 @@
           "e_coli_raw": "74",
           "condition": "IMPRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-17",
-          "e_coli": 987,
-          "e_coli_raw": "987",
-          "condition": "IMPRÓPRIO",
-          "rain": "Fraca"
         }
       ]
     },
     {
       "point_id": 39,
       "condition": "IMPROPRIA",
-      "collection_date": "2026-12-15",
-      "e_coli": 422,
-      "e_coli_raw": "422",
+      "collection_date": "2026-12-21",
+      "e_coli": 528,
+      "e_coli_raw": "528",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 528,
+          "e_coli_raw": "528",
+          "condition": "IMPRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-15",
           "e_coli": 422,
@@ -1579,23 +1586,23 @@
           "e_coli_raw": "504",
           "condition": "IMPRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-17",
-          "e_coli": 6131,
-          "e_coli_raw": "6131",
-          "condition": "IMPRÓPRIO",
-          "rain": "Fraca"
         }
       ]
     },
     {
       "point_id": 41,
-      "condition": "IMPROPRIA",
-      "collection_date": "2026-12-15",
-      "e_coli": 120,
-      "e_coli_raw": "120",
+      "condition": "PROPRIA",
+      "collection_date": "2026-12-21",
+      "e_coli": 146,
+      "e_coli_raw": "146",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 146,
+          "e_coli_raw": "146",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-15",
           "e_coli": 120,
@@ -1623,23 +1630,23 @@
           "e_coli_raw": "5172",
           "condition": "IMPRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-17",
-          "e_coli": 3654,
-          "e_coli_raw": "3654",
-          "condition": "IMPRÓPRIO",
-          "rain": "Fraca"
         }
       ]
     },
     {
       "point_id": 43,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-15",
-      "e_coli": 74,
-      "e_coli_raw": "74",
+      "collection_date": "2026-12-21",
+      "e_coli": 241,
+      "e_coli_raw": "241",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 241,
+          "e_coli_raw": "241",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-15",
           "e_coli": 74,
@@ -1667,23 +1674,23 @@
           "e_coli_raw": "216",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-17",
-          "e_coli": 52,
-          "e_coli_raw": "52",
-          "condition": "PRÓPRIO",
-          "rain": "Fraca"
         }
       ]
     },
     {
       "point_id": 44,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-15",
-      "e_coli": 145,
-      "e_coli_raw": "145",
+      "collection_date": "2026-12-21",
+      "e_coli": 41,
+      "e_coli_raw": "41",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 41,
+          "e_coli_raw": "41",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-15",
           "e_coli": 145,
@@ -1711,23 +1718,23 @@
           "e_coli_raw": "110",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-17",
-          "e_coli": 74,
-          "e_coli_raw": "74",
-          "condition": "PRÓPRIO",
-          "rain": "Fraca"
         }
       ]
     },
     {
       "point_id": 45,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-15",
+      "collection_date": "2026-12-21",
       "e_coli": 10,
-      "e_coli_raw": "<10",
+      "e_coli_raw": "10",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 10,
+          "e_coli_raw": "10",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-15",
           "e_coli": 10,
@@ -1755,23 +1762,23 @@
           "e_coli_raw": "4106",
           "condition": "IMPRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-17",
-          "e_coli": 98,
-          "e_coli_raw": "98",
-          "condition": "PRÓPRIO",
-          "rain": "Fraca"
         }
       ]
     },
     {
       "point_id": 47,
-      "condition": "PROPRIA",
-      "collection_date": "2026-12-14",
-      "e_coli": 262,
-      "e_coli_raw": "262",
+      "condition": "IMPROPRIA",
+      "collection_date": "2026-12-21",
+      "e_coli": 1137,
+      "e_coli_raw": "1137",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 1137,
+          "e_coli_raw": "1137",
+          "condition": "IMPRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-14",
           "e_coli": 262,
@@ -1799,23 +1806,23 @@
           "e_coli_raw": "2105",
           "condition": "IMPRÓPRIO",
           "rain": "Moderada"
-        },
-        {
-          "date": "2026-11-16",
-          "e_coli": 63,
-          "e_coli_raw": "63",
-          "condition": "PRÓPRIO",
-          "rain": "Moderada"
         }
       ]
     },
     {
       "point_id": 48,
       "condition": "IMPROPRIA",
-      "collection_date": "2026-12-14",
-      "e_coli": 10,
-      "e_coli_raw": "<10",
+      "collection_date": "2026-12-21",
+      "e_coli": 24196,
+      "e_coli_raw": ">24196",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 24196,
+          "e_coli_raw": ">24196",
+          "condition": "IMPRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-14",
           "e_coli": 10,
@@ -1843,23 +1850,23 @@
           "e_coli_raw": "2755",
           "condition": "IMPRÓPRIO",
           "rain": "Moderada"
-        },
-        {
-          "date": "2026-11-16",
-          "e_coli": 1354,
-          "e_coli_raw": "1354",
-          "condition": "IMPRÓPRIO",
-          "rain": "Moderada"
         }
       ]
     },
     {
       "point_id": 49,
-      "condition": "IMPROPRIA",
-      "collection_date": "2026-12-14",
-      "e_coli": 10,
-      "e_coli_raw": "10",
+      "condition": "PROPRIA",
+      "collection_date": "2026-12-21",
+      "e_coli": 97,
+      "e_coli_raw": "97",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 97,
+          "e_coli_raw": "97",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-14",
           "e_coli": 10,
@@ -1887,23 +1894,23 @@
           "e_coli_raw": "2613",
           "condition": "IMPRÓPRIO",
           "rain": "Moderada"
-        },
-        {
-          "date": "2026-11-16",
-          "e_coli": 2909,
-          "e_coli_raw": "2909",
-          "condition": "IMPRÓPRIO",
-          "rain": "Moderada"
         }
       ]
     },
     {
       "point_id": 52,
       "condition": "IMPROPRIA",
-      "collection_date": "2026-12-14",
-      "e_coli": 17329,
-      "e_coli_raw": "17329",
+      "collection_date": "2026-12-21",
+      "e_coli": 11199,
+      "e_coli_raw": "11199",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 11199,
+          "e_coli_raw": "11199",
+          "condition": "IMPRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-14",
           "e_coli": 17329,
@@ -1931,23 +1938,23 @@
           "e_coli_raw": ">24196",
           "condition": "IMPRÓPRIO",
           "rain": "Moderada"
-        },
-        {
-          "date": "2026-11-16",
-          "e_coli": 3076,
-          "e_coli_raw": "3076",
-          "condition": "IMPRÓPRIO",
-          "rain": "Moderada"
         }
       ]
     },
     {
       "point_id": 53,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-16",
-      "e_coli": 41,
-      "e_coli_raw": "41",
+      "collection_date": "2026-12-21",
+      "e_coli": 120,
+      "e_coli_raw": "120",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 120,
+          "e_coli_raw": "120",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 41,
@@ -1975,23 +1982,23 @@
           "e_coli_raw": "52",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 63,
-          "e_coli_raw": "63",
-          "condition": "PRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     },
     {
       "point_id": 54,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-16",
-      "e_coli": 581,
-      "e_coli_raw": "581",
+      "collection_date": "2026-12-21",
+      "e_coli": 10,
+      "e_coli_raw": "10",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 10,
+          "e_coli_raw": "10",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 581,
@@ -2019,23 +2026,23 @@
           "e_coli_raw": "41",
           "condition": "IMPRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 20,
-          "e_coli_raw": "20",
-          "condition": "IMPRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     },
     {
       "point_id": 55,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-16",
-      "e_coli": 10,
-      "e_coli_raw": "<10",
+      "collection_date": "2026-12-21",
+      "e_coli": 315,
+      "e_coli_raw": "315",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 315,
+          "e_coli_raw": "315",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 10,
@@ -2063,23 +2070,23 @@
           "e_coli_raw": "7270",
           "condition": "IMPRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 41,
-          "e_coli_raw": "41",
-          "condition": "PRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     },
     {
       "point_id": 56,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-16",
-      "e_coli": 30,
-      "e_coli_raw": "30",
+      "collection_date": "2026-12-21",
+      "e_coli": 168,
+      "e_coli_raw": "168",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 168,
+          "e_coli_raw": "168",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 30,
@@ -2107,23 +2114,23 @@
           "e_coli_raw": "158",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 30,
-          "e_coli_raw": "30",
-          "condition": "PRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     },
     {
       "point_id": 57,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-16",
-      "e_coli": 41,
-      "e_coli_raw": "41",
+      "collection_date": "2026-12-21",
+      "e_coli": 10,
+      "e_coli_raw": "10",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 10,
+          "e_coli_raw": "10",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 41,
@@ -2151,23 +2158,23 @@
           "e_coli_raw": "794",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 75,
-          "e_coli_raw": "75",
-          "condition": "PRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     },
     {
       "point_id": 58,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-16",
-      "e_coli": 41,
-      "e_coli_raw": "41",
+      "collection_date": "2026-12-21",
+      "e_coli": 10,
+      "e_coli_raw": "<10",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 10,
+          "e_coli_raw": "<10",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 41,
@@ -2195,23 +2202,23 @@
           "e_coli_raw": "86",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 10,
-          "e_coli_raw": "10",
-          "condition": "PRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     },
     {
       "point_id": 59,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-16",
-      "e_coli": 41,
-      "e_coli_raw": "41",
+      "collection_date": "2026-12-21",
+      "e_coli": 218,
+      "e_coli_raw": "218",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 218,
+          "e_coli_raw": "218",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 41,
@@ -2239,23 +2246,23 @@
           "e_coli_raw": "12033",
           "condition": "IMPRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 85,
-          "e_coli_raw": "85",
-          "condition": "PRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     },
     {
       "point_id": 60,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-16",
-      "e_coli": 20,
-      "e_coli_raw": "20",
+      "collection_date": "2026-12-21",
+      "e_coli": 31,
+      "e_coli_raw": "31",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 31,
+          "e_coli_raw": "31",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 20,
@@ -2283,23 +2290,23 @@
           "e_coli_raw": "146",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 31,
-          "e_coli_raw": "31",
-          "condition": "PRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     },
     {
       "point_id": 61,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-15",
-      "e_coli": 51,
-      "e_coli_raw": "51",
+      "collection_date": "2026-12-21",
+      "e_coli": 203,
+      "e_coli_raw": "203",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 203,
+          "e_coli_raw": "203",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-15",
           "e_coli": 51,
@@ -2327,23 +2334,23 @@
           "e_coli_raw": "281",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-17",
-          "e_coli": 97,
-          "e_coli_raw": "97",
-          "condition": "PRÓPRIO",
-          "rain": "Fraca"
         }
       ]
     },
     {
       "point_id": 63,
       "condition": "IMPROPRIA",
-      "collection_date": "2026-12-14",
-      "e_coli": 75,
-      "e_coli_raw": "75",
+      "collection_date": "2026-12-21",
+      "e_coli": 826,
+      "e_coli_raw": "826",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 826,
+          "e_coli_raw": "826",
+          "condition": "IMPRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-14",
           "e_coli": 75,
@@ -2371,23 +2378,23 @@
           "e_coli_raw": "1046",
           "condition": "PRÓPRIO",
           "rain": "Moderada"
-        },
-        {
-          "date": "2026-11-16",
-          "e_coli": 10,
-          "e_coli_raw": "10",
-          "condition": "PRÓPRIO",
-          "rain": "Moderada"
         }
       ]
     },
     {
       "point_id": 64,
       "condition": "IMPROPRIA",
-      "collection_date": "2026-12-15",
-      "e_coli": 7270,
-      "e_coli_raw": "7270",
+      "collection_date": "2026-12-21",
+      "e_coli": 8164,
+      "e_coli_raw": "8164",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 8164,
+          "e_coli_raw": "8164",
+          "condition": "IMPRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-15",
           "e_coli": 7270,
@@ -2415,23 +2422,23 @@
           "e_coli_raw": "2359",
           "condition": "IMPRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-17",
-          "e_coli": 7270,
-          "e_coli_raw": "7270",
-          "condition": "IMPRÓPRIO",
-          "rain": "Fraca"
         }
       ]
     },
     {
       "point_id": 65,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-15",
-      "e_coli": 52,
-      "e_coli_raw": "52",
+      "collection_date": "2026-12-21",
+      "e_coli": 10,
+      "e_coli_raw": "<10",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 10,
+          "e_coli_raw": "<10",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-15",
           "e_coli": 52,
@@ -2459,23 +2466,23 @@
           "e_coli_raw": "41",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-17",
-          "e_coli": 86,
-          "e_coli_raw": "86",
-          "condition": "PRÓPRIO",
-          "rain": "Fraca"
         }
       ]
     },
     {
       "point_id": 68,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-16",
-      "e_coli": 30,
-      "e_coli_raw": "30",
+      "collection_date": "2026-12-21",
+      "e_coli": 20,
+      "e_coli_raw": "20",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 20,
+          "e_coli_raw": "20",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 30,
@@ -2503,23 +2510,23 @@
           "e_coli_raw": "63",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 10,
-          "e_coli_raw": "10",
-          "condition": "PRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     },
     {
       "point_id": 69,
       "condition": "IMPROPRIA",
-      "collection_date": "2026-12-16",
-      "e_coli": 520,
-      "e_coli_raw": "520",
+      "collection_date": "2026-12-21",
+      "e_coli": 1396,
+      "e_coli_raw": "1396",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 1396,
+          "e_coli_raw": "1396",
+          "condition": "IMPRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 520,
@@ -2547,23 +2554,23 @@
           "e_coli_raw": "2909",
           "condition": "IMPRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 3255,
-          "e_coli_raw": "3255",
-          "condition": "IMPRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     },
     {
       "point_id": 70,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-16",
-      "e_coli": 1191,
-      "e_coli_raw": "1191",
+      "collection_date": "2026-12-21",
+      "e_coli": 211,
+      "e_coli_raw": "211",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 211,
+          "e_coli_raw": "211",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 1191,
@@ -2591,23 +2598,23 @@
           "e_coli_raw": "31",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 98,
-          "e_coli_raw": "98",
-          "condition": "PRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     },
     {
       "point_id": 71,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-15",
+      "collection_date": "2026-12-21",
       "e_coli": 10,
       "e_coli_raw": "<10",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 10,
+          "e_coli_raw": "<10",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-15",
           "e_coli": 10,
@@ -2635,23 +2642,23 @@
           "e_coli_raw": "<10",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-17",
-          "e_coli": 10,
-          "e_coli_raw": "<10",
-          "condition": "PRÓPRIO",
-          "rain": "Fraca"
         }
       ]
     },
     {
       "point_id": 72,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-15",
-      "e_coli": 74,
-      "e_coli_raw": "74",
+      "collection_date": "2026-12-21",
+      "e_coli": 432,
+      "e_coli_raw": "432",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 432,
+          "e_coli_raw": "432",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-15",
           "e_coli": 74,
@@ -2679,23 +2686,23 @@
           "e_coli_raw": "4106",
           "condition": "IMPRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-17",
-          "e_coli": 794,
-          "e_coli_raw": "794",
-          "condition": "PRÓPRIO",
-          "rain": "Fraca"
         }
       ]
     },
     {
       "point_id": 74,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-15",
-      "e_coli": 31,
-      "e_coli_raw": "31",
+      "collection_date": "2026-12-21",
+      "e_coli": 97,
+      "e_coli_raw": "97",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 97,
+          "e_coli_raw": "97",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-15",
           "e_coli": 31,
@@ -2723,23 +2730,23 @@
           "e_coli_raw": "10",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-17",
-          "e_coli": 52,
-          "e_coli_raw": "52",
-          "condition": "PRÓPRIO",
-          "rain": "Fraca"
         }
       ]
     },
     {
       "point_id": 75,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-15",
+      "collection_date": "2026-12-21",
       "e_coli": 10,
-      "e_coli_raw": "10",
+      "e_coli_raw": "<10",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 10,
+          "e_coli_raw": "<10",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-15",
           "e_coli": 10,
@@ -2767,23 +2774,23 @@
           "e_coli_raw": "10",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-17",
-          "e_coli": 10,
-          "e_coli_raw": "<10",
-          "condition": "PRÓPRIO",
-          "rain": "Fraca"
         }
       ]
     },
     {
       "point_id": 76,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-16",
-      "e_coli": 10,
-      "e_coli_raw": "<10",
+      "collection_date": "2026-12-21",
+      "e_coli": 20,
+      "e_coli_raw": "20",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 20,
+          "e_coli_raw": "20",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 10,
@@ -2811,23 +2818,23 @@
           "e_coli_raw": "10",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 10,
-          "e_coli_raw": "<10",
-          "condition": "PRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     },
     {
       "point_id": 77,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-16",
+      "collection_date": "2026-12-21",
       "e_coli": 10,
       "e_coli_raw": "10",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 10,
+          "e_coli_raw": "10",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 10,
@@ -2855,23 +2862,23 @@
           "e_coli_raw": "657",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 31,
-          "e_coli_raw": "31",
-          "condition": "PRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     },
     {
       "point_id": 78,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-16",
-      "e_coli": 464,
-      "e_coli_raw": "464",
+      "collection_date": "2026-12-21",
+      "e_coli": 10,
+      "e_coli_raw": "<10",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 10,
+          "e_coli_raw": "<10",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 464,
@@ -2899,23 +2906,23 @@
           "e_coli_raw": "160",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 63,
-          "e_coli_raw": "63",
-          "condition": "PRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     },
     {
       "point_id": 79,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-16",
+      "collection_date": "2026-12-21",
       "e_coli": 10,
       "e_coli_raw": "<10",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 10,
+          "e_coli_raw": "<10",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 10,
@@ -2943,23 +2950,23 @@
           "e_coli_raw": "<10",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 10,
-          "e_coli_raw": "<10",
-          "condition": "PRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     },
     {
       "point_id": 80,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-16",
-      "e_coli": 10,
-      "e_coli_raw": "<10",
+      "collection_date": "2026-12-21",
+      "e_coli": 249,
+      "e_coli_raw": "249",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 249,
+          "e_coli_raw": "249",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 10,
@@ -2987,23 +2994,23 @@
           "e_coli_raw": "185",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 52,
-          "e_coli_raw": "52",
-          "condition": "PRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     },
     {
       "point_id": 81,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-16",
+      "collection_date": "2026-12-21",
       "e_coli": 10,
-      "e_coli_raw": "10",
+      "e_coli_raw": "<10",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 10,
+          "e_coli_raw": "<10",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 10,
@@ -3031,23 +3038,23 @@
           "e_coli_raw": "148",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 10,
-          "e_coli_raw": "<10",
-          "condition": "PRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     },
     {
       "point_id": 82,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-16",
-      "e_coli": 10,
-      "e_coli_raw": "10",
+      "collection_date": "2026-12-21",
+      "e_coli": 285,
+      "e_coli_raw": "285",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 285,
+          "e_coli_raw": "285",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 10,
@@ -3075,23 +3082,23 @@
           "e_coli_raw": "145",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 10,
-          "e_coli_raw": "10",
-          "condition": "PRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     },
     {
       "point_id": 84,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-16",
-      "e_coli": 75,
-      "e_coli_raw": "75",
+      "collection_date": "2026-12-21",
+      "e_coli": 41,
+      "e_coli_raw": "41",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 41,
+          "e_coli_raw": "41",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 75,
@@ -3119,23 +3126,23 @@
           "e_coli_raw": "10",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 10,
-          "e_coli_raw": "10",
-          "condition": "PRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     },
     {
       "point_id": 85,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-16",
-      "e_coli": 10,
-      "e_coli_raw": "<10",
+      "collection_date": "2026-12-21",
+      "e_coli": 158,
+      "e_coli_raw": "158",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 158,
+          "e_coli_raw": "158",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 10,
@@ -3163,23 +3170,23 @@
           "e_coli_raw": "<10",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 379,
-          "e_coli_raw": "379",
-          "condition": "PRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     },
     {
       "point_id": 86,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-16",
-      "e_coli": 20,
-      "e_coli_raw": "20",
+      "collection_date": "2026-12-21",
+      "e_coli": 10,
+      "e_coli_raw": "10",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 10,
+          "e_coli_raw": "10",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 20,
@@ -3207,23 +3214,23 @@
           "e_coli_raw": "<10",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 10,
-          "e_coli_raw": "10",
-          "condition": "PRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     },
     {
       "point_id": 87,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-15",
+      "collection_date": "2026-12-21",
       "e_coli": 10,
       "e_coli_raw": "<10",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 10,
+          "e_coli_raw": "<10",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-15",
           "e_coli": 10,
@@ -3251,23 +3258,23 @@
           "e_coli_raw": "<10",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-17",
-          "e_coli": 10,
-          "e_coli_raw": "<10",
-          "condition": "PRÓPRIO",
-          "rain": "Fraca"
         }
       ]
     },
     {
       "point_id": 88,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-15",
-      "e_coli": 30,
-      "e_coli_raw": "30",
+      "collection_date": "2026-12-21",
+      "e_coli": 75,
+      "e_coli_raw": "75",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 75,
+          "e_coli_raw": "75",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-15",
           "e_coli": 30,
@@ -3293,13 +3300,6 @@
           "date": "2026-11-24",
           "e_coli": 84,
           "e_coli_raw": "84",
-          "condition": "PRÓPRIO",
-          "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-17",
-          "e_coli": 20,
-          "e_coli_raw": "20",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
         }
@@ -3352,10 +3352,17 @@
     {
       "point_id": 90,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-15",
-      "e_coli": 20,
-      "e_coli_raw": "20",
+      "collection_date": "2026-12-21",
+      "e_coli": 85,
+      "e_coli_raw": "85",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 85,
+          "e_coli_raw": "85",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-15",
           "e_coli": 20,
@@ -3383,23 +3390,23 @@
           "e_coli_raw": "<10",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-17",
-          "e_coli": 10,
-          "e_coli_raw": "<10",
-          "condition": "PRÓPRIO",
-          "rain": "Fraca"
         }
       ]
     },
     {
       "point_id": 91,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-15",
-      "e_coli": 10,
-      "e_coli_raw": "<10",
+      "collection_date": "2026-12-21",
+      "e_coli": 20,
+      "e_coli_raw": "20",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 20,
+          "e_coli_raw": "20",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-15",
           "e_coli": 10,
@@ -3427,23 +3434,23 @@
           "e_coli_raw": "31",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-17",
-          "e_coli": 10,
-          "e_coli_raw": "10",
-          "condition": "PRÓPRIO",
-          "rain": "Fraca"
         }
       ]
     },
     {
       "point_id": 92,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-15",
+      "collection_date": "2026-12-21",
       "e_coli": 10,
-      "e_coli_raw": "<10",
+      "e_coli_raw": "10",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 10,
+          "e_coli_raw": "10",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-15",
           "e_coli": 10,
@@ -3471,23 +3478,23 @@
           "e_coli_raw": "20",
           "condition": "PRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-17",
-          "e_coli": 10,
-          "e_coli_raw": "<10",
-          "condition": "PRÓPRIO",
-          "rain": "Fraca"
         }
       ]
     },
     {
       "point_id": 93,
       "condition": "PROPRIA",
-      "collection_date": "2026-12-15",
+      "collection_date": "2026-12-21",
       "e_coli": 10,
       "e_coli_raw": "<10",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 10,
+          "e_coli_raw": "<10",
+          "condition": "PRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-15",
           "e_coli": 10,
@@ -3511,13 +3518,6 @@
         },
         {
           "date": "2026-11-24",
-          "e_coli": 10,
-          "e_coli_raw": "<10",
-          "condition": "PRÓPRIO",
-          "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-17",
           "e_coli": 10,
           "e_coli_raw": "<10",
           "condition": "PRÓPRIO",
@@ -3572,10 +3572,17 @@
     {
       "point_id": 95,
       "condition": "IMPROPRIA",
-      "collection_date": "2026-12-14",
-      "e_coli": 12997,
-      "e_coli_raw": "12997",
+      "collection_date": "2026-12-21",
+      "e_coli": 262,
+      "e_coli_raw": "262",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 262,
+          "e_coli_raw": "262",
+          "condition": "IMPRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-14",
           "e_coli": 12997,
@@ -3601,13 +3608,6 @@
           "date": "2026-11-23",
           "e_coli": 1137,
           "e_coli_raw": "1137",
-          "condition": "IMPRÓPRIO",
-          "rain": "Moderada"
-        },
-        {
-          "date": "2026-11-16",
-          "e_coli": 663,
-          "e_coli_raw": "663",
           "condition": "IMPRÓPRIO",
           "rain": "Moderada"
         }
@@ -3660,10 +3660,17 @@
     {
       "point_id": 97,
       "condition": "IMPROPRIA",
-      "collection_date": "2026-12-15",
-      "e_coli": 41,
-      "e_coli_raw": "41",
+      "collection_date": "2026-12-21",
+      "e_coli": 327,
+      "e_coli_raw": "327",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 327,
+          "e_coli_raw": "327",
+          "condition": "IMPRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-15",
           "e_coli": 41,
@@ -3691,23 +3698,23 @@
           "e_coli_raw": "4106",
           "condition": "IMPRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-17",
-          "e_coli": 199,
-          "e_coli_raw": "199",
-          "condition": "IMPRÓPRIO",
-          "rain": "Fraca"
         }
       ]
     },
     {
       "point_id": 98,
       "condition": "IMPROPRIA",
-      "collection_date": "2026-12-16",
-      "e_coli": 1274,
-      "e_coli_raw": "1274",
+      "collection_date": "2026-12-21",
+      "e_coli": 1467,
+      "e_coli_raw": "1467",
       "history": [
+        {
+          "date": "2026-12-21",
+          "e_coli": 1467,
+          "e_coli_raw": "1467",
+          "condition": "IMPRÓPRIO",
+          "rain": "Ausente"
+        },
         {
           "date": "2026-12-16",
           "e_coli": 1274,
@@ -3735,13 +3742,6 @@
           "e_coli_raw": "19863",
           "condition": "IMPRÓPRIO",
           "rain": "Fraca"
-        },
-        {
-          "date": "2026-11-18",
-          "e_coli": 2723,
-          "e_coli_raw": "2723",
-          "condition": "IMPRÓPRIO",
-          "rain": "Ausente"
         }
       ]
     }
