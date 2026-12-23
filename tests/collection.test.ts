@@ -27,9 +27,15 @@ describe("data de coleta por ponto", () => {
     expect(collectionRangeText(messages.ru, "ru", r)).toMatch(/^Отбор проб с \d\d\.\d\d по \d\d\.\d\d$/);
     expect(formatDayMonth("2026-12-07", "pt-BR")).toBe("07/12");
   });
-  it("cada ponto usa a data da sua própria última coleta registrada", () => {
+  it("data da coleta do relatório consta no histórico (que pode ter coleta mais nova)", () => {
     for (const x of ima.entries) {
-      if (x.history.length && x.collection_date) expect(x.collection_date).toBe([...x.history.map((h) => h.date)].sort().at(-1));
+      if (x.history.length && x.collection_date) {
+        // O IMA pode publicar análise nova em analisesPonto antes do próximo
+        // relatório PDF: o histórico fica mais novo que a coleta do relatório.
+        // A condição exibida continua sendo a do relatório oficial.
+        expect(x.history.map((h) => h.date)).toContain(x.collection_date);
+        expect(x.collection_date <= [...x.history.map((h) => h.date)].sort().at(-1)!).toBe(true);
+      }
     }
     const r = collectionDates()!;
     expect(r.from <= r.to).toBe(true);
