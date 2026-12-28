@@ -34,7 +34,7 @@ export const posts: Post[] = [
     date: "2026-12-13",
     sample: false,
     image: {
-      src: "/images/blog/praia-campeche-floripa.jpg",
+      src: "/images/blog/praia-campeche-floripa.webp",
       width: 1280,
       height: 853,
       credit: "Daniel Vianna / MTur Destinos",
@@ -67,7 +67,7 @@ export const posts: Post[] = [
     sample: false,
     beachPointId: 35,
     image: {
-      src: "/images/blog/praia-jurere-forte-floripa.jpg",
+      src: "/images/blog/praia-jurere-forte-floripa.webp",
       width: 1280,
       height: 720,
       credit: "Douglas da Silva Braga",
@@ -99,7 +99,7 @@ export const posts: Post[] = [
     date: "2026-12-13",
     sample: false,
     image: {
-      src: "/images/blog/lagoa-da-conceicao-floripa.jpg",
+      src: "/images/blog/lagoa-da-conceicao-floripa.webp",
       width: 1280,
       height: 869,
       credit: "Ezarate",
@@ -121,7 +121,7 @@ export const posts: Post[] = [
     inlineImages: [
       {
         afterIndex: 1,
-        src: "/images/blog/mercado-publico-floripa.jpg",
+        src: "/images/blog/mercado-publico-floripa.webp",
         width: 1280,
         height: 960,
         credit: "Luluhgomes",
@@ -142,7 +142,7 @@ export const posts: Post[] = [
       },
       {
         afterIndex: 8,
-        src: "/images/blog/dunas-joaquina-floripa.jpg",
+        src: "/images/blog/dunas-joaquina-floripa.webp",
         width: 1280,
         height: 850,
         credit: "Mike Vondran",

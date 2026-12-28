@@ -1,3 +1,4 @@
+import { formatEditorialDate } from "@/lib/format";
 import { Fragment } from "react";
 import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/ad-slot";
@@ -53,11 +54,11 @@ export default async function PostPage({ params }: P) {
         </p>
         <h1 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{t.title}</h1>
         <p className="text-sm text-muted-foreground">
-          <time dateTime={p.date}>{p.date}</time>
+          <time dateTime={p.date}>{formatEditorialDate(p.date, locale)}</time>
         </p>
       </header>
 
-      <EditorialFigure image={p.image} locale={locale} photoCreditLabel={m.photoCredit} priority />
+      <EditorialFigure image={p.image} locale={locale} photoCreditLabel={m.photoCredit} publicDomainLabel={m.ux.publicDomain} priority />
 
       <p className="rounded-2xl bg-secondary p-4 font-medium text-secondary-foreground">{t.summary}</p>
 
@@ -67,7 +68,7 @@ export default async function PostPage({ params }: P) {
           <Fragment key={b}>
             <p>{b}</p>
             {idx === 0 && <AdSlot label={m.ad} placeholder={m.adPlaceholder} cta={m.adCta} message={m.adMessage} />}
-            {inline && <EditorialFigure image={inline} locale={locale} photoCreditLabel={m.photoCredit} />}
+            {inline && <EditorialFigure image={inline} locale={locale} photoCreditLabel={m.photoCredit} publicDomainLabel={m.ux.publicDomain} />}
           </Fragment>
         );
       })}

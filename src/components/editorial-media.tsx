@@ -1,16 +1,19 @@
 import type { Post, PostImage } from "@/content/posts";
 import { Link } from "@/i18n/navigation";
 import type { Locale, Messages } from "@/messages";
+import { formatEditorialDate } from "@/lib/format";
 
 export function EditorialFigure({
   image,
   locale,
   photoCreditLabel,
+  publicDomainLabel,
   priority = false,
 }: {
   image: PostImage;
   locale: Locale;
   photoCreditLabel: string;
+  publicDomainLabel: string;
   priority?: boolean;
 }) {
   return (
@@ -35,9 +38,9 @@ export function EditorialFigure({
             href={image.sourceUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="underline hover:text-foreground"
+            className="inline-flex min-h-11 items-center underline hover:text-foreground"
           >
-            {image.credit} · {image.license}
+            {image.credit} · {image.license === "Domínio público" ? publicDomainLabel : image.license}
           </a>
           )
         </span>
@@ -80,14 +83,14 @@ export function EditorialCard({
             {post.sample ? ` · ${m.sample}` : ""}
           </p>
           <h3 className="text-base font-extrabold leading-snug text-foreground">
-            <Link href={href} locale={locale} className="after:absolute after:inset-0 focus-visible:outline-none">
+            <Link href={href} locale={locale} className="card-link after:absolute after:inset-0">
               {post.t[locale].title}
             </Link>
           </h3>
           <p className="text-sm leading-relaxed text-muted-foreground">{post.t[locale].summary}</p>
         </div>
         <p className="text-xs text-muted-foreground tabular-nums">
-          <time dateTime={post.date}>{post.date}</time>
+          <time dateTime={post.date}>{formatEditorialDate(post.date, locale)}</time>
         </p>
       </div>
     </article>
