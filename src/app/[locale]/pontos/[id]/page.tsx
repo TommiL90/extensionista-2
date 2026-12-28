@@ -317,6 +317,7 @@ export default async function PointPage({ params }: P) {
             windFlow={windFlow([r.point, ...siblings.filter((s) => s.point.point_id !== r.point.point_id).map((s) => s.point)], rank.date)}
             labels={{
               openFullMap: m.openFullMap,
+              mapToggle: m.tourist.mapToggle,
               point: m.point,
               statusShort: m.statusShort,
               ux: m.ux,

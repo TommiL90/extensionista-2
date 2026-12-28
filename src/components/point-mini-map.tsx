@@ -1,5 +1,5 @@
 "use client";
-import { MapPin } from "lucide-react";
+import { MapPin, Wind } from "lucide-react";
 import { WindLayer } from "./wind-layer";
 import { useState } from "react";
 import { Map, MapMarker, MarkerContent } from "@/components/ui/map";
@@ -79,18 +79,20 @@ export function PointMiniMap({
     point: string;
     statusShort: Record<Condition, string>;
     ux: Messages["ux"];
+    mapToggle: string;
   };
 }) {
   const allMarkers = [point, ...siblings.filter((s) => s.id !== point.id)];
   const [attempt, setAttempt] = useState(0);
   const retry = () => setAttempt((a) => a + 1);
+  const [showWind, setShowWind] = useState(true);
 
   return (
     <div className="relative aspect-square max-h-72 w-full overflow-hidden rounded-2xl border bg-muted">
       <MapBoundary key={attempt} ux={labels.ux} onRetry={retry}>
       <Map theme="light" center={[point.lng, point.lat]} zoom={14} cooperativeGestures locale={mapLibreLocale(labels.ux)}>
         <LocalizedMapControls ux={labels.ux} />
-        {windFlow && <WindLayer flow={windFlow} />}
+        {windFlow && <WindLayer flow={windFlow} enabled={showWind} />}
         <MapStatus ux={labels.ux} onRetry={retry} />
         {allMarkers.map((m) => {
           const isCurrent = m.id === point.id;
@@ -127,6 +129,19 @@ export function PointMiniMap({
         <MapPin className="size-3.5 text-primary" aria-hidden="true" />
         {labels.openFullMap}
       </Link>
+
+      {windFlow && windFlow.length > 0 && (
+        <button
+          type="button"
+          aria-pressed={showWind}
+          onClick={() => setShowWind((v) => !v)}
+          className="absolute bottom-10 left-2.5 z-[15] inline-flex min-h-11 items-center gap-2 rounded-xl bg-card/95 px-3 text-xs font-semibold text-foreground shadow-sm"
+        >
+          <Wind className="size-4 text-primary" aria-hidden="true" />
+          {labels.mapToggle}
+          <span aria-hidden="true" className={cn("inline-flex size-4 items-center justify-center rounded border", showWind ? "border-primary bg-primary text-primary-foreground" : "border-border")}>{showWind ? "✓" : ""}</span>
+        </button>
+      )}
     </div>
   );
 }

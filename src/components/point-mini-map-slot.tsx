@@ -22,6 +22,7 @@ export function PointMiniMapSlot(props: {
     point: string;
     statusShort: Record<Condition, string>;
     ux: Messages["ux"];
+    mapToggle: string;
   };
 }) {
   const ref = useRef<HTMLDivElement>(null);
