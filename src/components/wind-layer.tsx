@@ -91,7 +91,7 @@ export function WindLayer({ flow, enabled = true }: { flow: WindFlow[]; enabled?
 
     const loop = (time: number) => {
       frame = 0;
-      if (!visible || document.hidden) return;
+      if (reduced || !visible || document.hidden) return;
       if (time - last >= 33) {
         last = time;
         draw(time);
@@ -99,7 +99,7 @@ export function WindLayer({ flow, enabled = true }: { flow: WindFlow[]; enabled?
       if (!reduced) frame = requestAnimationFrame(loop);
     };
     const start = () => {
-      if (!frame && visible && !document.hidden) frame = requestAnimationFrame(loop);
+      if (!reduced && !frame && visible && !document.hidden) frame = requestAnimationFrame(loop);
     };
     const refresh = () => {
       build();
@@ -128,7 +128,6 @@ export function WindLayer({ flow, enabled = true }: { flow: WindFlow[]; enabled?
     draw(performance.now());
     map.on("move", onMove);
     map.on("moveend", refresh);
-    map.on("resize", refresh);
     media.addEventListener("change", onMotion);
     document.addEventListener("visibilitychange", start);
     const io = new IntersectionObserver((entries) => {
@@ -144,7 +143,6 @@ export function WindLayer({ flow, enabled = true }: { flow: WindFlow[]; enabled?
       ro.disconnect();
       map.off("move", onMove);
       map.off("moveend", refresh);
-      map.off("resize", refresh);
       media.removeEventListener("change", onMotion);
       document.removeEventListener("visibilitychange", start);
       canvas.remove();
