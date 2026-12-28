@@ -5,6 +5,19 @@ import type { WindFlow } from "@/lib/conditions";
 
 type Cell = { lng: number; lat: number; to: number; speed: number; phase: number };
 
+function cycleDuration(speed: number): number {
+  if (speed >= 25) return 1400;
+  if (speed >= 12) return 2000;
+  return 2800;
+}
+
+function arrowLength(speed: number): number {
+  if (speed < 3) return 8;
+  if (speed >= 25) return 24;
+  if (speed >= 12) return 20;
+  return 16;
+}
+
 /** Camada leve de setas sincronizada com o MapLibre. Usa apenas o snapshot enviado pelo servidor. */
 export function WindLayer({ flow, enabled = true }: { flow: WindFlow[]; enabled?: boolean }) {
   const { map } = useMap();
@@ -65,10 +78,10 @@ export function WindLayer({ flow, enabled = true }: { flow: WindFlow[]; enabled?
         const a = ((c.to - bearing) * Math.PI) / 180;
         const dx = Math.sin(a), dy = -Math.cos(a);
         const calm = c.speed < 3;
-        const cycle = reduced || calm ? 0.5 : (time / (c.speed >= 25 ? 1400 : c.speed >= 12 ? 2000 : 2800) + c.phase) % 1;
+        const cycle = reduced || calm ? 0.5 : (time / cycleDuration(c.speed) + c.phase) % 1;
         const shift = reduced || calm ? 0 : (cycle - 0.5) * 30;
         const alpha = reduced || calm ? 0.85 : Math.sin(cycle * Math.PI) * 0.9;
-        const len = calm ? 8 : c.speed >= 25 ? 24 : c.speed >= 12 ? 20 : 16;
+        const len = arrowLength(c.speed);
         const x = p.x + dx * shift, y = p.y + dy * shift;
         const x1 = x - dx * len / 2, y1 = y - dy * len / 2;
         const x2 = x + dx * len / 2, y2 = y + dy * len / 2;

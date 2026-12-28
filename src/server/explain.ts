@@ -44,18 +44,25 @@ function directionText(from: number, locale: Locale) {
   };
 }
 
+function waveText(ctx: ScoreContext, locale: Locale): string {
+  const t = messages[locale].tourist;
+  if (ctx.lagoon) return t.lagoonShort;
+  if (!waveKnown(ctx.sea)) return t.noWaveShort;
+  const w = new Intl.NumberFormat(htmlLang[locale], { maximumFractionDigits: 1 }).format(ctx.sea.wave_max);
+  return fmt(t.waveHeight, { w });
+}
+
 export function conditionsFor(r: RankedPoint, date: string, locale: Locale): ConditionsView | null {
   const d = r.day;
   if (!d) return null;
   const t = messages[locale].tourist;
   const ctx = scoreContext(r.point, date);
-  const num = (n: number) => new Intl.NumberFormat(htmlLang[locale], { maximumFractionDigits: 1 }).format(n);
   const rel = windComponents(d, ctx.shoreBearing).relation;
   const dir = knownDir(d) ? directionText(d.wind_dir, locale) : null;
   return {
     why: whyToday(r.sanitary.condition, d, ctx, locale),
     wind: weatherText(d.wind_mean, " " + t.kmh, messages[locale].notAvailable),
-    waves: ctx.lagoon ? t.lagoonShort : waveKnown(ctx.sea) ? fmt(t.waveHeight, { w: num(ctx.sea.wave_max) }) : t.noWaveShort,
+    waves: waveText(ctx, locale),
     temp: weatherText(d.temp_max, "°C", messages[locale].notAvailable),
     windLabel: t.wind,
     waveLabel: t.waves,

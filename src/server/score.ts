@@ -44,6 +44,13 @@ export interface ScoreContext {
   marineDegraded?: boolean;
 }
 
+function windRelation(speed: number, cos: number): WindRelation {
+  if (speed < 8) return "calm";
+  if (cos >= 0.5 - 1e-9) return "onshore";
+  if (cos <= -0.5 + 1e-9) return "offshore";
+  return "cross";
+}
+
 /**
  * Decomposição do vento em relação à praia.
  * Open-Meteo informa de onde o vento VEM. Vento que vem da direção para a qual a praia olha
@@ -55,7 +62,7 @@ export function windComponents(d: Pick<DayWeather, "wind_mean" | "wind_dir" | "w
   }
   const a = ((d.wind_dir - shoreBearing) * Math.PI) / 180;
   const cos = Math.cos(a), sin = Math.sin(a);
-  const relation: WindRelation = d.wind_mean < 8 ? "calm" : cos >= 0.5 - 1e-9 ? "onshore" : cos <= -0.5 + 1e-9 ? "offshore" : "cross";
+  const relation = windRelation(d.wind_mean, cos);
   return { relation, cos, sin, onshore: d.wind_mean * cos, cross: d.wind_mean * Math.abs(sin) };
 }
 
