@@ -25,7 +25,7 @@ export function whyToday(condition: string, d: DayWeather, ctx: ScoreContext, lo
   if (d.apparent_mean < 20) return t.cold;
   if (ctx.lagoon) return rel === "calm" || rel === "offshore" ? t.lagoonWhy : t.generic;
   if (!sea) return t.noWaves;
-  if (sea.wave_max > 0.5) return fmt(t.midWaves, { w });
+  if (sea.wave_max > 0.5) return fmt(t.smallishWaves, { w });
   if (rel === "offshore") return t.offshoreWhy;
   if (rel === "calm") return t.calmWhy;
   if (rel === "cross") return t.crossWhy;
