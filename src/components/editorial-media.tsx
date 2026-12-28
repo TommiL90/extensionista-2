@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Post, PostImage } from "@/content/posts";
 import { Link } from "@/i18n/navigation";
 import type { Locale, Messages } from "@/messages";
@@ -19,14 +20,13 @@ export function EditorialFigure({
   return (
     <figure className="space-y-2">
       <div className="overflow-hidden rounded-2xl ring-1 ring-inset ring-foreground/10">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src={image.src}
           alt={image.alt[locale]}
           width={image.width}
           height={image.height}
-          loading={priority ? "eager" : "lazy"}
-          decoding={priority ? "sync" : "async"}
+          priority={priority}
+          sizes="(max-width: 768px) 100vw, 70ch"
           className="aspect-[16/10] w-full object-cover"
         />
       </div>
@@ -38,7 +38,7 @@ export function EditorialFigure({
             href={image.sourceUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center underline hover:text-foreground"
+            className="underline hover:text-foreground"
           >
             {image.credit} · {image.license === "Domínio público" ? publicDomainLabel : image.license}
           </a>
@@ -66,14 +66,12 @@ export function EditorialCard({
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-2xl bg-card card-elevated tap-press">
       <div className="relative aspect-video w-full overflow-hidden bg-muted">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src={post.image.src}
           alt={post.image.alt[locale]}
           width={post.image.width}
           height={post.image.height}
-          loading="lazy"
-          decoding="async"
+          sizes="(max-width: 768px) 100vw, 70ch"
           className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
         />
         <span className="sr-only">{post.image.credit}</span>
