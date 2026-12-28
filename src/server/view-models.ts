@@ -2,10 +2,10 @@ import "server-only";
 import { roundedWeather } from "@/lib/weather-values";
 import type { ConditionsView } from "@/lib/conditions";
 import { conditionsFor } from "./explain";
-import type { Condition, Zone } from "@/lib/types";
+import type { Condition, SportKey, Zone } from "@/lib/types";
 import { htmlLang, type Locale } from "@/messages";
 import { formatDate, usableMarine } from "./data";
-import { classifySports, type SportKey } from "./marine";
+import { classifySports } from "./marine";
 import { compareRanked, type RankedPoint, type RankingResult } from "./ranking";
 import { distanceKm } from "@/lib/geo";
 

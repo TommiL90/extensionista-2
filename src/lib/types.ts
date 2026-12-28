@@ -1,4 +1,5 @@
 export type Condition = "PROPRIA" | "IMPROPRIA" | "SUSPENSO";
+export type SportKey = "surf" | "kite" | "sup";
 export type Zone = "norte" | "leste" | "sul" | "centro";
 
 export interface Point {

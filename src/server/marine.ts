@@ -1,4 +1,5 @@
-import type { DayMarine } from "@/lib/types";
+import "server-only";
+import type { DayMarine, SportKey } from "@/lib/types";
 
 /**
  * Mar e esportes — regras determinísticas e documentadas (sem IA).
@@ -11,8 +12,6 @@ import type { DayMarine } from "@/lib/types";
  * usual de velejo; acima disso é só para experientes.
  * SUP/caiaque: onda <= 0,5 m e vento <= 20 km/h é mar calmo para remar.
  */
-export type SportKey = "surf" | "kite" | "sup";
-
 export function classifySports(day: Pick<DayMarine, "wave_max" | "wave_period_max">, windMeanKmh: number): SportKey[] {
   const sports: SportKey[] = [];
   if (day.wave_max >= 0.5 && day.wave_max <= 2.0 && day.wave_period_max >= 7) sports.push("surf");
