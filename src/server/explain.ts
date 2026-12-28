@@ -55,7 +55,7 @@ export function conditionsFor(r: RankedPoint, date: string, locale: Locale): Con
   return {
     why: whyToday(r.sanitary.condition, d, ctx, locale),
     wind: weatherText(d.wind_mean, " " + t.kmh, messages[locale].notAvailable),
-    waves: ctx.lagoon ? t.lagoonShort : waveKnown(ctx.sea) ? num(ctx.sea.wave_max) + " m" : t.noWaveShort,
+    waves: ctx.lagoon ? t.lagoonShort : waveKnown(ctx.sea) ? fmt(t.waveHeight, { w: num(ctx.sea.wave_max) }) : t.noWaveShort,
     temp: weatherText(d.temp_max, "°C", messages[locale].notAvailable),
     windLabel: t.wind,
     waveLabel: t.waves,
