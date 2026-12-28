@@ -29,7 +29,7 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
           <SiteFooter locale={locale} m={m} />
           <MobileBottomNav
             locale={locale}
-            labels={{ today: m.nav.todayShort, beaches: m.nav.beachesShort, more: m.nav.more }}
+            labels={{ today: m.nav.todayShort, beaches: m.nav.beachesShort, more: m.nav.more, navigation: m.ux.mobileNav }}
           />
           <SwRegister />
           <Analytics />

@@ -12,7 +12,7 @@ export function FreshnessBar({ locale, m }: { locale: Locale; m: Messages }) {
         <Clock className="mr-1.5 inline size-3.5 align-[-2px]" aria-hidden="true" />
         {fmt(m.freshness, { date: col, time: formatDateTime(weather.fetched_at, lang) })}
         {" · "}
-        <a className="underline hover:text-foreground" href={ima.source_url}>
+        <a className="touch-inline underline hover:text-foreground" href={ima.source_url}>
           IMA/SC nº {ima.report_number}
         </a>
       </p>

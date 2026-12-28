@@ -9,7 +9,7 @@ export function MobileBottomNav({
   labels,
 }: {
   locale: Locale;
-  labels: { today: string; beaches: string; more: string };
+  labels: { today: string; beaches: string; more: string; navigation: string };
 }) {
   const pathname = usePathname();
   // Point Detail owns the bottom thumb zone with its sticky Directions/Rescue bar
@@ -27,7 +27,8 @@ export function MobileBottomNav({
 
   return (
     <nav
-      aria-label="Mobile navigation"
+      aria-label={labels.navigation}
+      data-mobile-nav
       className="fixed inset-x-0 bottom-0 z-40 border-t bg-card/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
       <ul className="mx-auto grid h-16 max-w-md grid-cols-3">
@@ -44,7 +45,7 @@ export function MobileBottomNav({
             >
               {active && <span className="absolute top-0 h-0.5 w-10 rounded-full bg-primary" aria-hidden="true" />}
               <Icon className={cn("size-5", active && "stroke-[2.4]")} aria-hidden="true" />
-              <span className="max-w-full truncate px-1">{label}</span>
+              <span className="max-w-full px-1 text-center leading-tight">{label}</span>
             </Link>
           </li>
         ))}

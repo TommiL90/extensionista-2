@@ -23,7 +23,7 @@ export function SiteHeader({ locale, m }: { locale: Locale; m: Messages }) {
         href="#conteudo"
         className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground"
       >
-        Skip
+        {m.ux.skip}
       </a>
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 lg:h-16">
         <Link href="/" locale={locale} className="flex min-h-11 shrink-0 items-center" aria-label="QualPraia">
@@ -33,7 +33,7 @@ export function SiteHeader({ locale, m }: { locale: Locale; m: Messages }) {
           <img src="/brand/logo-b-lockup-dark.svg" alt="" width={132} height={35} className="hidden h-7 w-auto sm:h-8 dark:block" />
         </Link>
 
-        <nav aria-label="Menu" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label={m.ux.mobileNav} className="hidden items-center gap-1 lg:flex">
           {nav.map((item) => (
             <Link
               key={item.href}
