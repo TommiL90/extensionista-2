@@ -210,7 +210,7 @@ export function BeachMap({
           type="button"
           aria-pressed={showWind}
           onClick={() => setShowWind((v) => !v)}
-          className="absolute bottom-7 left-2.5 z-[15] inline-flex min-h-11 items-center gap-2 rounded-xl bg-card/95 px-3 text-xs font-semibold text-foreground shadow-sm"
+          className="absolute bottom-14 left-2.5 z-[15] inline-flex min-h-11 items-center gap-2 rounded-xl bg-card/95 px-3 text-xs font-semibold text-foreground shadow-sm"
         >
           <Wind className="size-4 text-primary" aria-hidden="true" />
           {labels.tourist.mapToggle}
