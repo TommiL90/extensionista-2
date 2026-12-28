@@ -1,16 +1,18 @@
 "use client";
-import { ChevronDown, ChevronRight, List, Map as MapIcon, Search, X } from "lucide-react";
+import { ChevronDown, ChevronRight, List, LocateFixed, Map as MapIcon, Search, X } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import type { Condition, Zone } from "@/lib/types";
+import { distanceKm, formatDistance } from "@/lib/geo";
+import { fill, plural } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import type { Locale } from "@/messages";
+import type { Locale, Messages } from "@/messages";
 import type { SportKey } from "@/server/marine";
-import type { ScoreBreakdown } from "@/server/score";
 import { IslandMiniMap } from "./island-mini-map";
 import { ShorelineBead, StatusBadge } from "./status-badge";
+import { useGeolocation } from "./use-geolocation";
 
 export interface ExplorerPoint {
   id: number;
@@ -23,9 +25,7 @@ export interface ExplorerPoint {
   condition: Condition;
   collection: string | null;
   collectionLabel?: string | null;
-  eColiRaw?: string | number | null;
   score: number | null;
-  breakdown?: ScoreBreakdown | null;
   rank: number | null;
   gustWarning?: boolean;
   tempMax?: number | null;
@@ -69,9 +69,13 @@ export interface ExplorerLabels {
   wind: string;
   waves: string;
   mapPinAria: string;
+  ux: Messages["ux"];
+  plurals: Messages["plurals"];
+  locationNote: string;
+  notAvailable: string;
 }
 
-type SortKey = "score" | "name" | "wind";
+type SortKey = "score" | "name" | "wind" | "distance";
 
 const BeachMap = dynamic(() => import("./beach-map").then((m) => m.BeachMap), {
   ssr: false,
@@ -82,11 +86,34 @@ function normalizeSearch(s: string): string {
   return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 }
 
-function fmtTpl(tpl: string, vars: Record<string, string | number>): string {
-  return tpl.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ""));
+const displayDate = (p: ExplorerPoint) => p.collectionLabel ?? p.collection?.split("-").reverse().join("/") ?? null;
+
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+function parseFilters(search: string, defaultView: "list" | "map") {
+  const params = new URLSearchParams(search);
+  const point = Number(params.get("point"));
+  const sort = params.get("sort");
+  return {
+    view: (params.get("view") === "map" ? "map" : defaultView) as "list" | "map",
+    zone: (["norte", "leste", "sul", "centro"].includes(params.get("zone") ?? "") ? params.get("zone") : "all") as Zone | "all",
+    status: (["PROPRIA", "IMPROPRIA", "SUSPENSO"].includes(params.get("status") ?? "") ? params.get("status") : "all") as Condition | "all",
+    sport: (["surf", "kite", "sup"].includes(params.get("sport") ?? "") ? params.get("sport") : "all") as SportKey | "all",
+    q: params.get("q") ?? "",
+    point: Number.isFinite(point) && point > 0 ? point : null,
+    sort: (sort === "name" || sort === "wind" ? sort : "score") as SortKey,
+    focus: params.get("focus") === "search",
+  };
 }
 
-const displayDate = (p: ExplorerPoint) => p.collectionLabel ?? p.collection?.split("-").reverse().join("/") ?? null;
+function UrlBridge({ onChange }: { onChange: (search: string) => void }) {
+  const params = useSearchParams();
+  const search = params.toString();
+  useEffect(() => {
+    onChange(search);
+  }, [search, onChange]);
+  return null;
+}
 
 export function BeachExplorer({
   points,
@@ -101,50 +128,121 @@ export function BeachExplorer({
   defaultView?: "list" | "map";
   desktopSplit?: boolean;
 }) {
-  const searchParams = useSearchParams();
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const dockRef = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<HTMLDivElement>(null);
+  const [ready, setReady] = useState(false);
+  const [reveal, setReveal] = useState(0);
+  const [mapVisible, setMapVisible] = useState(false);
+  const lastUrl = useRef<string | null>(null);
+  const geo = useGeolocation();
 
-  const initialView = searchParams.get("view") === "map" ? "map" : defaultView;
-  const initialZone = (["norte", "leste", "sul", "centro"].includes(searchParams.get("zone") ?? "")
-    ? searchParams.get("zone")
-    : "all") as Zone | "all";
-  const initialStatus = (["PROPRIA", "IMPROPRIA", "SUSPENSO"].includes(searchParams.get("status") ?? "")
-    ? searchParams.get("status")
-    : "all") as Condition | "all";
-  const initialSport = (["surf", "kite", "sup"].includes(searchParams.get("sport") ?? "")
-    ? searchParams.get("sport")
-    : "all") as SportKey | "all";
-  const initialQ = searchParams.get("q") ?? "";
-  const pointParam = Number(searchParams.get("point"));
-  const initialPoint = Number.isFinite(pointParam) && pointParam > 0 ? pointParam : null;
-
-  const [view, setView] = useState<"list" | "map">(initialView);
-  const [zone, setZone] = useState<Zone | "all">(initialZone);
-  const [statusFilter, setStatusFilter] = useState<Condition | "all">(initialStatus);
-  const [sport, setSport] = useState<SportKey | "all">(initialSport);
-  const [query, setQuery] = useState<string>(initialQ);
+  const [view, setView] = useState<"list" | "map">(defaultView);
+  const [zone, setZone] = useState<Zone | "all">("all");
+  const [statusFilter, setStatusFilter] = useState<Condition | "all">("all");
+  const [sport, setSport] = useState<SportKey | "all">("all");
+  const [query, setQuery] = useState<string>("");
   const [sort, setSort] = useState<SortKey>("score");
-  const [hover, setHover] = useState<number | null>(initialPoint);
-  const [mapFocusPoint, setMapFocusPoint] = useState<number | null>(initialPoint);
+  const [hover, setHover] = useState<number | null>(null);
+  const [mapFocusPoint, setMapFocusPoint] = useState<number | null>(null);
+
+  // A lista padrão é renderizada no HTML estático; os filtros da URL entram antes da primeira pintura.
+  useIsoLayoutEffect(() => {
+    const f = parseFilters(window.location.search, defaultView);
+    setView(f.view);
+    setZone(f.zone);
+    setStatusFilter(f.status);
+    setSport(f.sport);
+    setQuery(f.q);
+    setSort(f.sort);
+    setHover(f.point);
+    setMapFocusPoint(f.point);
+    if (f.point != null && f.view === "map") setReveal((n) => n + 1);
+    if (f.focus) searchInputRef.current?.focus();
+    lastUrl.current = new URLSearchParams(window.location.search).toString();
+    setReady(true);
+  }, [defaultView]);
+
+  const onExternalUrl = useCallback((search: string) => {
+    if (lastUrl.current == null || search === lastUrl.current) return;
+    // Ignora notificações atrasadas de uma URL que já mudou.
+    const current = new URLSearchParams(window.location.search).toString();
+    if (search !== current) return;
+    lastUrl.current = search;
+    const f = parseFilters(search, defaultView);
+    setView(f.view);
+    setZone(f.zone);
+    setStatusFilter(f.status);
+    setSport(f.sport);
+    setQuery(f.q);
+    setSort(f.sort);
+    setHover(f.point);
+    setMapFocusPoint(f.point);
+    if (f.point != null && f.view === "map") setReveal((n) => n + 1);
+    if (f.focus) searchInputRef.current?.focus();
+  }, [defaultView]);
 
   useEffect(() => {
-    if (searchParams.get("focus") === "search") {
-      searchInputRef.current?.focus();
-    }
-  }, [searchParams]);
-
-  useEffect(() => {
+    if (!ready) return;
     const params = new URLSearchParams();
     if (view !== "list") params.set("view", view);
     if (zone !== "all") params.set("zone", zone);
     if (statusFilter !== "all") params.set("status", statusFilter);
     if (sport !== "all") params.set("sport", sport);
     if (query.trim()) params.set("q", query.trim());
+    if (sort === "name" || sort === "wind") params.set("sort", sort);
     if (mapFocusPoint != null && view === "map") params.set("point", String(mapFocusPoint));
     const qs = params.toString();
-    const nextUrl = window.location.pathname + (qs ? "?" + qs : "");
-    window.history.replaceState(null, "", nextUrl);
-  }, [view, zone, statusFilter, sport, query, mapFocusPoint]);
+    lastUrl.current = qs;
+    const nextUrl = window.location.pathname + (qs ? "?" + qs : "") + window.location.hash;
+    if (nextUrl !== window.location.pathname + window.location.search + window.location.hash) {
+      window.history.replaceState(null, "", nextUrl);
+    }
+    try {
+      sessionStorage.setItem("qp-praias-query", qs);
+    } catch {
+      // Armazenamento indisponível: o link de volta usa a lista padrão.
+    }
+  }, [ready, view, zone, statusFilter, sport, query, sort, mapFocusPoint]);
+
+  useEffect(() => {
+    const el = mapRef.current;
+    if (!el || mapVisible) return;
+    if (!("IntersectionObserver" in window)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setMapVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        setMapVisible(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "200px" });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [mapVisible]);
+
+  useEffect(() => {
+    if (!reveal) return;
+    const frame = requestAnimationFrame(() => {
+      const el = mapRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const desktop = window.matchMedia("(min-width: 1024px)").matches;
+      const header = document.querySelector("body > header, header")?.getBoundingClientRect().height ?? 56;
+      const dock = dockRef.current;
+      const dockSticky = dock && getComputedStyle(dock).position === "sticky";
+      const topLimit = header + (dockSticky ? dock.getBoundingClientRect().height : 0) + 8;
+      const nav = document.querySelector<HTMLElement>("[data-mobile-nav]");
+      const bottomLimit = window.innerHeight - (!desktop && nav ? nav.getBoundingClientRect().height : 0) - 8;
+      if (rect.top >= topLimit - 1 && rect.bottom <= bottomLimit + 1) return;
+      let delta = rect.top - topLimit;
+      if (rect.height > bottomLimit - topLimit) delta = rect.bottom - bottomLimit;
+      window.scrollTo({ top: Math.max(0, window.scrollY + delta), behavior: "auto" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [reveal]);
 
   const normalizedQ = useMemo(() => normalizeSearch(query), [query]);
 
@@ -177,6 +275,9 @@ export function BeachExplorer({
       const bestClean = cleanPts[0] ?? null;
       const topScore = bestClean?.score ?? -1;
       const minWind = Math.min(...sortedPts.map((p) => p.windMean ?? 999));
+      const location = geo.coords;
+      const distancePoints = cleanPts.length ? cleanPts : sortedPts;
+      const distance = location ? Math.min(...distancePoints.map((p) => distanceKm(location, p))) : Infinity;
       const matchedReference = normalizedQ
         ? sortedPts.some((p) => normalizeSearch(p.reference).includes(normalizedQ))
         : false;
@@ -190,16 +291,20 @@ export function BeachExplorer({
         topScore,
         minWind,
         matchedReference,
+        distance,
       };
     });
 
     groups.sort((a, b) => {
+      if (sort === "distance" && geo.coords) {
+        return Number(b.cleanCount > 0) - Number(a.cleanCount > 0) || a.distance - b.distance || a.beach.localeCompare(b.beach);
+      }
       if (sort === "name") return a.beach.localeCompare(b.beach);
       if (sort === "wind") return a.minWind - b.minWind || b.topScore - a.topScore;
       return b.topScore - a.topScore || b.cleanCount - a.cleanCount || a.beach.localeCompare(b.beach);
     });
     return groups;
-  }, [filtered, sort, normalizedQ]);
+  }, [filtered, sort, normalizedQ, geo.coords]);
 
   const hasActiveFilters = zone !== "all" || statusFilter !== "all" || sport !== "all" || query.trim().length > 0;
 
@@ -214,7 +319,20 @@ export function BeachExplorer({
     setMapFocusPoint(pointId);
     setHover(pointId);
     setView("map");
+    setMapVisible(true);
+    setReveal((n) => n + 1);
   };
+
+  const locate = () => {
+    if (geo.coords) {
+      setSort("distance");
+      return;
+    }
+    geo.request(() => setSort("distance"));
+  };
+
+  const collectionText = (p: ExplorerPoint) => labels.collection + ": " + (displayDate(p) ?? labels.notAvailable);
+  const distanceText = (km: number) => fill(labels.ux.distance, { d: formatDistance(km, locale) });
 
   const chip = (active: boolean) =>
     cn(
@@ -228,7 +346,7 @@ export function BeachExplorer({
   return (
     <div className="min-w-0 space-y-3">
       {/* Sticky Search, Mode Switch & Filter Dock */}
-      <div className="sticky top-14 z-20 -mx-4 border-b bg-background/95 px-4 py-2.5 backdrop-blur-md lg:top-16">
+      <div ref={dockRef} className={cn("-mx-4 border-b bg-background/95 px-4 py-2.5 backdrop-blur-md", view === "map" ? "lg:sticky lg:top-16 lg:z-20" : "sticky top-14 z-20 lg:top-16")}>
         <div className="mx-auto max-w-6xl space-y-2">
           {/* Search + Inline Segmented Lista/Mapa Switch */}
           <div className="flex items-center gap-2">
@@ -240,15 +358,18 @@ export function BeachExplorer({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={labels.searchPlaceholder}
-                aria-label={labels.searchPlaceholder}
-                className="min-h-11 w-full min-w-0 bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+                aria-label={labels.ux.searchLabel}
+                className="min-h-11 w-full min-w-0 rounded-md bg-transparent text-base text-foreground placeholder:text-muted-foreground sm:text-sm [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-cancel-button]:appearance-none"
               />
               {query && (
                 <button
                   type="button"
-                  onClick={() => setQuery("")}
+                  onClick={() => {
+                    setQuery("");
+                    searchInputRef.current?.focus();
+                  }}
                   aria-label={labels.searchClear}
-                  className="-mr-1 inline-flex size-10 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-card hover:text-foreground"
+                  className="-mr-1 inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-card hover:text-foreground"
                 >
                   <X className="size-4" aria-hidden="true" />
                 </button>
@@ -266,7 +387,7 @@ export function BeachExplorer({
                   aria-pressed={view === "list"}
                   onClick={() => setView("list")}
                   className={cn(
-                    "inline-flex min-h-9 items-center gap-1 rounded-lg px-2.5 text-xs font-bold transition-colors",
+                    "inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-lg px-2 text-xs font-bold transition-colors",
                     view === "list" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground",
                   )}
                 >
@@ -278,7 +399,7 @@ export function BeachExplorer({
                   aria-pressed={view === "map"}
                   onClick={() => setView("map")}
                   className={cn(
-                    "inline-flex min-h-9 items-center gap-1 rounded-lg px-2.5 text-xs font-bold transition-colors",
+                    "inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-lg px-2 text-xs font-bold transition-colors",
                     view === "map" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground",
                   )}
                 >
@@ -290,7 +411,7 @@ export function BeachExplorer({
           </div>
 
           {/* Single-Row Horizontal Filter Chips */}
-          <div className="-mx-4 flex items-center gap-1.5 overflow-x-auto px-4 no-scrollbar" role="group" aria-label="Filters">
+          <div className="-mx-4 flex items-center gap-1.5 overflow-x-auto px-4 py-1 no-scrollbar" role="group" aria-label={labels.ux.filters}>
             {hasActiveFilters && (
               <button
                 type="button"
@@ -358,26 +479,54 @@ export function BeachExplorer({
           </div>
 
           {/* Count & Sort Sub-Bar */}
-          <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
-            <span className="font-semibold tabular-nums">
-              {fmtTpl(labels.beachesPointsCount, { b: groupedBeaches.length, n: filtered.length })}
+          <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs text-muted-foreground">
+            <span className="min-w-0 flex-1 basis-20 font-semibold leading-tight tabular-nums" aria-live="polite">
+              {plural(labels.plurals.beach, groupedBeaches.length, locale)} · {plural(labels.plurals.point, filtered.length, locale)}
             </span>
-            <label className="inline-flex items-center gap-1.5">
-              <span className="sr-only">{labels.sortLabel}</span>
-              <select
-                aria-label={labels.sortLabel}
-                value={sort}
-                onChange={(e) => setSort(e.target.value as SortKey)}
-                className="min-h-9 rounded-lg border border-border bg-card px-2 text-xs font-semibold text-foreground"
+            <div className="ml-auto flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onClick={locate}
+                disabled={geo.state === "loading"}
+                aria-pressed={sort === "distance" && geo.coords != null}
+                title={labels.locationNote}
+                aria-label={labels.ux.nearMe}
+                className={cn(
+                  "inline-flex min-h-11 items-center gap-1 rounded-lg border px-2 text-xs font-semibold tap-press disabled:opacity-70",
+                  sort === "distance" && geo.coords ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-foreground hover:bg-accent",
+                )}
               >
-                <option value="score">{labels.sortScore}</option>
-                <option value="name">{labels.sortName}</option>
-                <option value="wind">{labels.sortWind}</option>
-              </select>
-            </label>
+                <LocateFixed className="size-4 shrink-0" aria-hidden="true" />
+                {geo.state === "loading" ? labels.ux.locating : labels.ux.nearShort}
+              </button>
+              <label className="inline-flex items-center gap-1.5">
+                <span className="sr-only">{labels.sortLabel}</span>
+                <select
+                  aria-label={labels.sortLabel}
+                  value={sort}
+                  onChange={(e) => {
+                    const next = e.target.value as SortKey;
+                    if (next === "distance" && !geo.coords) locate();
+                    else setSort(next);
+                  }}
+                  className="min-h-11 rounded-lg border border-border bg-card px-2 text-xs font-semibold text-foreground"
+                >
+                  <option value="score">{labels.sortScore}</option>
+                  <option value="name">{labels.sortName}</option>
+                  <option value="wind">{labels.sortWind}</option>
+                  <option value="distance">{labels.ux.sortDistance}</option>
+                </select>
+              </label>
+            </div>
           </div>
         </div>
       </div>
+
+      {(geo.state === "error" || geo.coords) && (
+        <p role="status" className="text-xs text-muted-foreground">
+          {geo.state === "error" ? labels.ux.locationDenied : labels.locationNote}
+        </p>
+      )}
 
       {/* Main Split Container */}
       <div className={cn("min-w-0", desktopSplit && "lg:grid lg:grid-cols-[440px_minmax(0,1fr)] lg:gap-6")}>
@@ -426,17 +575,17 @@ export function BeachExplorer({
                       </button>
 
                       <div className="min-w-0 flex-1 space-y-1">
-                        <div className="flex items-baseline gap-1.5">
+                        <div className="flex flex-col">
                           <Link
                             href={"/pontos/" + p.id}
                             locale={locale}
-                            className="truncate text-base font-bold text-foreground after:absolute after:inset-0 focus-visible:outline-none"
+                            className="card-link text-base font-bold leading-snug break-words text-foreground after:absolute after:inset-0"
                           >
                             {p.beach}
                           </Link>
-                          <span className="shrink-0 text-xs text-muted-foreground">{labels.zones[p.zone]}</span>
+                          <span className="text-xs text-muted-foreground">{labels.zones[p.zone]}</span>
                         </div>
-                        <p className="truncate text-xs text-muted-foreground">
+                        <p className="break-words text-xs text-muted-foreground">
                           {labels.point} {p.id}
                           {p.reference ? ` · ${p.reference}` : ""}
                         </p>
@@ -445,7 +594,8 @@ export function BeachExplorer({
                           {p.tempMax != null && <span>{p.tempMax}°</span>}
                           {p.windMean != null && <span>{p.windMean} km/h</span>}
                           {p.waveMax != null && <span>{p.waveMax}m</span>}
-                          {p.collection && <span>· {displayDate(p)}</span>}
+                          <span className="w-full">{collectionText(p)}</span>
+                          {geo.coords && <span className="w-full font-semibold text-foreground">{distanceText(distanceKm(geo.coords, p))}</span>}
                         </div>
                       </div>
                       <div className="flex shrink-0 items-center gap-1">
@@ -487,9 +637,9 @@ export function BeachExplorer({
                         </button>
 
                         <div className="min-w-0 flex-1 space-y-1.5">
-                          <div className="flex items-start justify-between gap-2">
+                          <div className="flex flex-col items-start gap-1">
                             <div className="min-w-0">
-                              <h2 className="truncate text-base font-extrabold text-foreground">{g.beach}</h2>
+                              <h2 className="text-base font-extrabold leading-snug break-words text-foreground">{g.beach}</h2>
                               <p className="text-xs text-muted-foreground">{labels.zones[g.zone]}</p>
                             </div>
                             <span
@@ -498,7 +648,7 @@ export function BeachExplorer({
                                 g.cleanCount > 0 ? "bg-propria text-propria-foreground" : "bg-impropria text-impropria-foreground",
                               )}
                             >
-                              {fmtTpl(labels.suitableRatio, { p: g.cleanCount, n: g.points.length })}
+                              {plural(labels.plurals.ratio, g.cleanCount, locale, { p: g.cleanCount, n: g.points.length })}
                             </span>
                           </div>
 
@@ -508,6 +658,7 @@ export function BeachExplorer({
                               <ShorelineBead key={pt.id} condition={pt.condition} size="sm" />
                             ))}
                           </div>
+                          {geo.coords && <p className="text-xs font-semibold text-foreground">{distanceText(g.distance)}</p>}
                         </div>
                       </div>
 
@@ -516,11 +667,14 @@ export function BeachExplorer({
                         <Link
                           href={"/pontos/" + g.bestClean.id}
                           locale={locale}
-                          className="flex items-center justify-between gap-2 rounded-xl bg-secondary/60 px-3 py-2 text-xs font-semibold text-secondary-foreground hover:bg-accent tap-press"
+                          className="flex min-h-11 items-center justify-between gap-2 rounded-xl bg-secondary/60 px-3 py-2 text-xs font-semibold text-secondary-foreground hover:bg-accent tap-press"
                         >
-                          <span className="min-w-0 truncate">
-                            {labels.bestStretch}: {labels.point} {g.bestClean.id}
-                            {g.bestClean.reference ? ` · ${g.bestClean.reference}` : ""}
+                          <span className="flex min-w-0 flex-col gap-0.5 break-words">
+                            <span>
+                              {labels.bestStretch}: {labels.point} {g.bestClean.id}
+                              {g.bestClean.reference ? " · " + g.bestClean.reference : ""}
+                            </span>
+                            <span className="font-normal">{collectionText(g.bestClean)}</span>
                           </span>
                           <span className="inline-flex shrink-0 items-center gap-1 font-bold">
                             {g.bestClean.score != null && <span className="font-display text-sm tabular-nums">{g.bestClean.score}</span>}
@@ -532,8 +686,9 @@ export function BeachExplorer({
 
                     {/* Expandable Points List */}
                     <details open={autoOpen} className="group border-t border-border/60 bg-background/40">
-                      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-3.5 text-xs font-bold text-primary hover:bg-accent/40">
-                        <span>{fmtTpl(labels.showAllPoints, { n: g.points.length })}</span>
+                      <summary className="flex min-h-11 cursor-pointer focus-inset list-none items-center justify-between px-3.5 text-xs font-bold text-primary hover:bg-accent/40">
+                        <span className="group-open:hidden">{plural(labels.plurals.see, g.points.length, locale)}</span>
+                        <span className="hidden group-open:inline">{labels.hidePoints}</span>
                         <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden="true" />
                       </summary>
                       <ul className="divide-y divide-border/60 border-t border-border/60">
@@ -551,14 +706,15 @@ export function BeachExplorer({
                               <Link
                                 href={"/pontos/" + p.id}
                                 locale={locale}
-                                className="block truncate text-sm font-semibold text-foreground after:absolute after:inset-0"
+                                className="card-link block break-words text-sm font-semibold text-foreground after:absolute after:inset-0"
                               >
                                 {labels.point} {p.id}
                                 {p.reference ? ` · ${p.reference}` : ""}
                               </Link>
                               <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground tabular-nums">
                                 <StatusBadge condition={p.condition} label={labels.statusShort[p.condition]} size="sm" />
-                                {p.collection && <span>{displayDate(p)}</span>}
+                                <span>{collectionText(p)}</span>
+                                {geo.coords && <span>{distanceText(distanceKm(geo.coords, p))}</span>}
                               </div>
                             </div>
                             <div className="flex shrink-0 items-center gap-1">
@@ -582,19 +738,38 @@ export function BeachExplorer({
 
         {/* Map View */}
         <div className={cn("min-w-0", view === "map" ? "block" : "hidden", desktopSplit && "lg:block")}>
-          <div className="h-[calc(100dvh-16rem)] min-h-[420px] lg:sticky lg:top-20 lg:h-[calc(100dvh-6.5rem)]">
-            <BeachMap
-              key={mapFocusPoint ?? "default"}
-              points={filtered}
-              labels={labels}
-              locale={locale}
-              highlight={hover}
-              initialSelectedId={mapFocusPoint}
-              cooperative={false}
-            />
+          <div ref={mapRef} className="h-[calc(100dvh-9rem-env(safe-area-inset-bottom))] min-h-[440px] max-h-[720px] lg:sticky lg:top-[17rem] lg:h-[calc(100dvh-18rem)] lg:max-h-none lg:min-h-[480px]">
+            {mapVisible ? (
+              <BeachMap
+                key={mapFocusPoint ?? "default"}
+                points={filtered}
+                labels={labels}
+                locale={locale}
+                highlight={hover}
+                initialSelectedId={mapFocusPoint}
+                cooperative
+                userLocation={geo.coords}
+                onLocate={(c) => {
+                  geo.setCoords(c);
+                  geo.setState("idle");
+                  setSort("distance");
+                }}
+                onShowList={() => {
+                  setView("list");
+                  searchInputRef.current?.focus();
+                }}
+              />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center rounded-2xl border bg-muted text-sm text-muted-foreground">
+                {labels.ux.mapLoading}
+              </div>
+            )}
           </div>
         </div>
       </div>
+      <Suspense fallback={null}>
+        <UrlBridge onChange={onExternalUrl} />
+      </Suspense>
     </div>
   );
 }

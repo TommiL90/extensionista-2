@@ -1,11 +1,14 @@
 "use client";
-import { ChevronRight, CloudRain, Navigation, Thermometer, Waves, Wind } from "lucide-react";
+import { ChevronRight, CloudRain, LocateFixed, Navigation, Thermometer, Waves, Wind } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { gmapsUrl } from "@/lib/links";
 import type { Zone } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import type { Locale } from "@/messages";
+import type { Locale, Messages } from "@/messages";
+import { distanceKm, formatDistance, nearestSuitable } from "@/lib/geo";
+import { fill } from "@/lib/format";
+import { useGeolocation } from "./use-geolocation";
 import type { SportKey } from "@/server/marine";
 import type { HomePointItem } from "@/server/view-models";
 import { IslandMiniMap } from "./island-mini-map";
@@ -30,6 +33,9 @@ export interface HomeRankingLabels {
   statusShort: Record<"PROPRIA" | "IMPROPRIA" | "SUSPENSO", string>;
   zones: Record<Zone, string>;
   sports: Record<SportKey, string>;
+  ux: Messages["ux"];
+  locationNote: string;
+  notAvailable: string;
 }
 
 function pickTop5ForLens(top5: HomePointItem[], eligible: HomePointItem[], lens: LensKey): HomePointItem[] {
@@ -62,8 +68,24 @@ export function HomeRanking({
   labels: HomeRankingLabels;
 }) {
   const [lens, setLens] = useState<LensKey>("all");
+  const [nearby, setNearby] = useState(false);
+  const geo = useGeolocation();
 
-  const items = useMemo(() => pickTop5ForLens(top5, eligible, lens), [top5, eligible, lens]);
+  const items = useMemo(() => {
+    if (nearby && geo.coords) return nearestSuitable(eligible, geo.coords, 5);
+    return pickTop5ForLens(top5, eligible, lens);
+  }, [top5, eligible, lens, nearby, geo.coords]);
+
+  const chooseLens = (next: LensKey) => {
+    setNearby(false);
+    setLens(next);
+  };
+  const locate = () => {
+    if (geo.coords) setNearby(true);
+    else geo.request(() => setNearby(true));
+  };
+  const distanceLabel = (p: HomePointItem) =>
+    nearby && geo.coords ? fill(labels.ux.distance, { d: formatDistance(distanceKm(geo.coords, p), locale) }) : null;
 
   const sportPills: { key: SportKey; label: string }[] = [
     { key: "surf", label: labels.sports.surf.split("/")[0] },
@@ -86,7 +108,9 @@ export function HomeRanking({
   const hero = items[0];
   const rest = items.slice(1);
   const activeLensLabel =
-    lens === "all"
+    nearby && geo.coords
+      ? labels.ux.nearTitle
+      : lens === "all"
       ? labels.bestToday
       : lens === "surf" || lens === "kite" || lens === "sup"
         ? labels.sports[lens].split("/")[0]
@@ -95,31 +119,47 @@ export function HomeRanking({
   return (
     <div className="min-w-0 space-y-3">
       {/* Quick Lens Pill Rail */}
-      <div className="-mx-4 flex items-center gap-1.5 overflow-x-auto px-4 py-0.5 no-scrollbar" role="group" aria-label="Filters">
-        <button type="button" aria-pressed={lens === "all"} onClick={() => setLens("all")} className={pillClass(lens === "all")}>
+      <div className="-mx-4 flex items-center gap-1.5 overflow-x-auto px-4 py-0.5 no-scrollbar" role="group" aria-label={labels.ux.filters}>
+        <button type="button" aria-pressed={!nearby && lens === "all"} onClick={() => chooseLens("all")} className={pillClass(!nearby && lens === "all")}>
           {labels.lensAll}
         </button>
+        <button
+          type="button"
+          onClick={locate}
+          disabled={geo.state === "loading"}
+          aria-pressed={nearby && geo.coords != null}
+          aria-label={labels.ux.nearMe}
+          title={labels.locationNote}
+          className={cn(pillClass(nearby && geo.coords != null), "gap-1.5")}
+        >
+          <LocateFixed className="size-4 shrink-0" aria-hidden="true" />
+          {geo.state === "loading" ? labels.ux.locating : labels.ux.nearShort}
+        </button>
         {sportPills.map((s) => (
-          <button key={s.key} type="button" aria-pressed={lens === s.key} onClick={() => setLens(s.key)} className={pillClass(lens === s.key)}>
+          <button key={s.key} type="button" aria-pressed={!nearby && lens === s.key} onClick={() => chooseLens(s.key)} className={pillClass(!nearby && lens === s.key)}>
             {s.label}
           </button>
         ))}
         <span className="mx-0.5 h-5 w-px shrink-0 bg-border" aria-hidden="true" />
         {zonePills.map((z) => (
-          <button key={z.key} type="button" aria-pressed={lens === z.key} onClick={() => setLens(z.key)} className={pillClass(lens === z.key)}>
+          <button key={z.key} type="button" aria-pressed={!nearby && lens === z.key} onClick={() => chooseLens(z.key)} className={pillClass(!nearby && lens === z.key)}>
             {z.label}
           </button>
         ))}
       </div>
 
-      {incomplete && lens === "all" && <p className="text-sm font-semibold text-warning-foreground">{labels.incomplete}</p>}
+      <p role="status" className={cn("text-xs text-muted-foreground", !(geo.state === "error" || nearby) && "sr-only")}>
+        {geo.state === "error" ? labels.ux.locationDenied : nearby ? labels.locationNote : ""}
+      </p>
+
+      {incomplete && !nearby && lens === "all" && <p className="text-sm font-semibold text-warning-foreground">{labels.incomplete}</p>}
 
       {!hero ? (
         <div className="rounded-2xl bg-card p-6 text-center card-elevated space-y-3">
           <p className="font-semibold text-foreground">{labels.noLensResults}</p>
           <button
             type="button"
-            onClick={() => setLens("all")}
+            onClick={() => chooseLens("all")}
             className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground tap-press"
           >
             {labels.resetLens}
@@ -146,7 +186,7 @@ export function HomeRanking({
             <div className="mt-3.5 flex items-start justify-between gap-3">
               <div className="min-w-0 flex-1 space-y-1">
                 <h2 className="text-xl font-extrabold leading-tight tracking-tight sm:text-2xl">
-                  <Link href={"/pontos/" + hero.id} locale={locale} className="after:absolute after:inset-0 focus-visible:outline-none">
+                  <Link href={"/pontos/" + hero.id} locale={locale} className="card-link card-link-on-dark after:absolute after:inset-0">
                     {hero.beach}
                   </Link>
                 </h2>
@@ -154,8 +194,9 @@ export function HomeRanking({
                   {labels.point} {hero.id} · {labels.zones[hero.zone]}
                 </p>
                 {hero.reference && (
-                  <p className="truncate text-xs text-primary-foreground/75">{hero.reference}</p>
+                  <p className="break-words text-xs text-primary-foreground/85">{hero.reference}</p>
                 )}
+                {distanceLabel(hero) && <p className="text-sm font-semibold">{distanceLabel(hero)}</p>}
               </div>
 
               <div className="flex shrink-0 items-center gap-3">
@@ -214,16 +255,16 @@ export function HomeRanking({
               ))}
             </div>
 
-            <div className="mt-3 flex items-center justify-between gap-2 border-t border-white/15 pt-2.5 text-xs">
-              <span className="text-primary-foreground/80">
-                {labels.collection}: {hero.collectionLabel ?? "—"}
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-t border-white/15 pt-2.5 text-xs">
+              <span className="min-w-0 flex-1 text-primary-foreground/85">
+                {labels.collection}: {hero.collectionLabel ?? labels.notAvailable}
               </span>
-              <div className="flex items-center gap-3">
+              <div className="flex shrink-0 items-center gap-3">
                 <a
                   href={gmapsUrl(hero.lat, hero.lng)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="relative z-10 inline-flex min-h-9 items-center gap-1 rounded-full bg-white/15 px-3 font-semibold text-white hover:bg-white/25"
+                  className="focus-on-dark relative z-10 inline-flex min-h-11 items-center gap-1 rounded-full bg-white/15 px-3 font-semibold text-white hover:bg-white/25"
                 >
                   <Navigation className="size-3.5" aria-hidden="true" />
                   {labels.routesShort}
@@ -239,7 +280,7 @@ export function HomeRanking({
           {/* #2–#5 Ranked Stack */}
           {rest.length > 0 && (
             <div className="min-w-0 space-y-2 lg:col-span-5">
-              <h2 className="text-sm font-bold text-muted-foreground">{labels.alsoGreat}</h2>
+              <h2 className="text-sm font-bold text-muted-foreground">{nearby ? labels.ux.sortDistance : labels.alsoGreat}</h2>
               <ol className="space-y-2.5">
                 {rest.map((r, idx) => (
                   <li
@@ -268,14 +309,14 @@ export function HomeRanking({
                         >
                           #{idx + 2}
                         </span>
-                        <h3 className="truncate text-base font-bold leading-snug text-foreground">
-                          <Link href={"/pontos/" + r.id} locale={locale} className="after:absolute after:inset-0 focus-visible:outline-none">
+                        <h3 className="min-w-0 text-base font-bold leading-snug break-words text-foreground">
+                          <Link href={"/pontos/" + r.id} locale={locale} className="card-link after:absolute after:inset-0">
                             {r.beach}
                           </Link>
                         </h3>
                       </div>
 
-                      <p className="truncate text-xs text-muted-foreground">
+                      <p className="break-words text-xs text-muted-foreground">
                         {labels.zones[r.zone]} · {labels.point} {r.id}
                         {r.reference ? ` · ${r.reference}` : ""}
                       </p>
@@ -286,6 +327,10 @@ export function HomeRanking({
                         {r.tempMax != null && <span>{r.tempMax}°</span>}
                         {r.windMean != null && <span>{r.windMean} km/h</span>}
                         {r.waveMax != null && <span>{r.waveMax}m</span>}
+                        <span className="w-full font-medium text-foreground">
+                          {labels.collection}: {r.collection ? <time dateTime={r.collection}>{r.collectionLabel}</time> : labels.notAvailable}
+                        </span>
+                        {distanceLabel(r) && <span className="w-full font-semibold text-foreground">{distanceLabel(r)}</span>}
                       </div>
                     </div>
 

@@ -26,9 +26,7 @@ export function explorerData(rank: RankingResult, m: Messages, locale: Locale = 
         condition: r.sanitary.condition,
         collection: r.sanitary.collection_date,
         collectionLabel: r.sanitary.collection_date ? formatDate(r.sanitary.collection_date, lang) : null,
-        eColiRaw: r.sanitary.e_coli_raw ?? r.sanitary.e_coli ?? null,
         score: r.score?.total ?? null,
-        breakdown: r.score,
         rank: topIds.includes(r.point.point_id) ? topIds.indexOf(r.point.point_id) + 1 : null,
         gustWarning: r.gustWarning,
         tempMax: r.day ? Math.round(r.day.temp_max) : null,
@@ -73,6 +71,10 @@ export function explorerData(rank: RankingResult, m: Messages, locale: Locale = 
     wind: m.wind,
     waves: m.waves,
     mapPinAria: m.mapPinAria,
+    ux: m.ux,
+    plurals: m.plurals,
+    locationNote: m.locationNote,
+    notAvailable: m.notAvailable,
   };
   return { points, labels };
 }

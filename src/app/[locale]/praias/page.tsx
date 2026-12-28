@@ -1,8 +1,7 @@
-import { Suspense } from "react";
 import { BeachExplorer } from "@/components/beach-explorer";
 import { FreshnessBar } from "@/components/freshness-bar";
 import { pageMetadata, resolveLocale, type LocaleParams } from "@/lib/page";
-import { fmt } from "@/messages";
+import { plural } from "@/lib/format";
 import { getRanking } from "@/server/data";
 import { explorerData } from "@/server/explorer";
 
@@ -17,18 +16,17 @@ export default async function Praias({ params }: LocaleParams) {
   const { points, labels } = explorerData(rank, m, locale);
   const p = points.filter((x) => x.condition === "PROPRIA").length;
   const i = points.filter((x) => x.condition === "IMPROPRIA").length;
+  const suspended = points.filter((x) => x.condition === "SUSPENSO").length;
 
   return (
     <div className="space-y-3 overflow-x-clip">
       <header className="space-y-1">
         <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{m.praiasTitle}</h1>
-        <p className="text-xs font-medium text-muted-foreground sm:text-sm">{fmt(m.pointsCount, { n: points.length, p, i })}</p>
+        <p className="text-xs font-medium text-muted-foreground sm:text-sm">{plural(m.plurals.point, points.length, locale)} · {plural(m.plurals.proper, p, locale)} · {plural(m.plurals.improper, i, locale)}{suspended > 0 ? " · " + plural(m.plurals.suspended, suspended, locale) : ""}</p>
         <FreshnessBar locale={locale} m={m} />
       </header>
 
-      <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-muted" />}>
-        <BeachExplorer points={points} labels={labels} locale={locale} />
-      </Suspense>
+      <BeachExplorer points={points} labels={labels} locale={locale} />
 
       <p className="text-xs text-muted-foreground sm:text-sm">{m.praiasIntro}</p>
     </div>

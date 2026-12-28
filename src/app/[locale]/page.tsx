@@ -9,6 +9,7 @@ import { posts } from "@/content/posts";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata, resolveLocale, type LocaleParams } from "@/lib/page";
 import { fmt, htmlLang } from "@/messages";
+import { plural } from "@/lib/format";
 import { SITE_URL, collectionDates, formatDate, getRanking, ima, weather } from "@/server/data";
 import { buildHomeData } from "@/server/view-models";
 
@@ -91,25 +92,36 @@ export default async function Home({ params }: LocaleParams) {
           <h1 id="hero" className="text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">
             {m.tagline}
           </h1>
-          <div className="flex flex-wrap items-center gap-2.5 text-xs">
+          <span className="text-xs font-semibold text-muted-foreground">
+            <time dateTime={rank.date}>{formatDate(rank.date, lang)}</time>
+          </span>
+          <div className="flex flex-wrap items-center gap-1.5 text-xs">
             <Link
               href="/praias?status=PROPRIA"
               locale={locale}
-              className="inline-flex items-center gap-2 rounded-full bg-card px-2.5 py-1 font-semibold card-elevated hover:bg-accent"
+              className="inline-flex min-h-11 items-center gap-1 rounded-full bg-card px-2.5 py-1 font-semibold text-propria-foreground tabular-nums card-elevated hover:bg-accent"
             >
-              <span className="inline-flex items-center gap-1 text-propria-foreground tabular-nums">
-                <ShorelineBead condition="PROPRIA" size="xs" />
-                {homeData.counts.propria}
-              </span>
-              <span className="text-muted-foreground" aria-hidden="true">·</span>
-              <span className="inline-flex items-center gap-1 text-impropria-foreground tabular-nums">
-                <ShorelineBead condition="IMPROPRIA" size="xs" />
-                {homeData.counts.impropria}
-              </span>
+              <ShorelineBead condition="PROPRIA" size="xs" />
+              {plural(m.plurals.proper, homeData.counts.propria, locale)}
             </Link>
-            <span className="font-semibold text-muted-foreground">
-              <time dateTime={rank.date}>{formatDate(rank.date, lang)}</time>
-            </span>
+            <Link
+              href="/praias?status=IMPROPRIA"
+              locale={locale}
+              className="inline-flex min-h-11 items-center gap-1 rounded-full bg-card px-2.5 py-1 font-semibold text-impropria-foreground tabular-nums card-elevated hover:bg-accent"
+            >
+              <ShorelineBead condition="IMPROPRIA" size="xs" />
+              {plural(m.plurals.improper, homeData.counts.impropria, locale)}
+            </Link>
+            {homeData.counts.suspenso > 0 && (
+              <Link
+                href="/praias?status=SUSPENSO"
+                locale={locale}
+                className="inline-flex min-h-11 items-center gap-1 rounded-full bg-card px-2.5 py-1 font-semibold text-stale-foreground tabular-nums card-elevated hover:bg-accent"
+              >
+                <ShorelineBead condition="SUSPENSO" size="xs" />
+                {plural(m.plurals.suspended, homeData.counts.suspenso, locale)}
+              </Link>
+            )}
           </div>
         </div>
 
@@ -143,11 +155,14 @@ export default async function Home({ params }: LocaleParams) {
             statusShort: m.statusShort,
             zones: m.zones,
             sports: m.sports,
+            ux: m.ux,
+            locationNote: m.locationNote,
+            notAvailable: m.notAvailable,
           }}
         />
         <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
           {answer} {m.grid}{" "}
-          <Link className="underline" href="/metodologia" locale={locale}>
+          <Link className="inline-flex min-h-11 items-center underline" href="/metodologia" locale={locale}>
             {m.nav.method}
           </Link>
         </p>
@@ -187,7 +202,7 @@ export default async function Home({ params }: LocaleParams) {
                 <div className="space-y-0.5">
                   <p className="text-sm font-bold text-foreground">{m.zones[z.zone]}</p>
                   <p className="text-xs font-semibold text-propria-foreground tabular-nums">
-                    {fmt(m.suitableRatio, { p: z.propria, n: z.total })}
+                    {plural(m.plurals.ratio, z.propria, locale, { p: z.propria, n: z.total })}
                   </p>
                 </div>
                 <div className="flex h-1 w-full overflow-hidden rounded-full bg-stale">

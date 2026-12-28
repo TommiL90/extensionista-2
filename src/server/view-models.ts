@@ -4,7 +4,7 @@ import { htmlLang, type Locale } from "@/messages";
 import { formatDate, marine } from "./data";
 import { classifySports, type SportKey } from "./marine";
 import { compareRanked, type RankedPoint, type RankingResult } from "./ranking";
-import type { ScoreBreakdown } from "./score";
+import { distanceKm } from "@/lib/geo";
 
 export interface HomePointItem {
   id: number;
@@ -17,9 +17,7 @@ export interface HomePointItem {
   condition: Condition;
   collection: string | null;
   collectionLabel: string | null;
-  eColiRaw: string | number | null;
   score: number | null;
-  breakdown: ScoreBreakdown | null;
   rank: number | null;
   gustWarning: boolean;
   tempMax: number | null;
@@ -50,7 +48,8 @@ export interface HomeData {
 }
 
 export interface CleanAlternative {
-  kind: "same_beach" | "same_zone";
+  kind: "same_beach" | "nearest";
+  distanceKm: number;
   cleanCountOnBeach: number;
   pointId: number;
   beach: string;
@@ -79,9 +78,7 @@ function toHomePointItem(r: RankedPoint, date: string, rank: number | null, lang
     condition: r.sanitary.condition,
     collection: r.sanitary.collection_date,
     collectionLabel: r.sanitary.collection_date ? formatDate(r.sanitary.collection_date, lang) : null,
-    eColiRaw: r.sanitary.e_coli_raw ?? r.sanitary.e_coli ?? null,
     score: r.score?.total ?? null,
-    breakdown: r.score,
     rank,
     gustWarning: r.gustWarning,
     tempMax: r.day ? Math.round(r.day.temp_max) : null,
@@ -130,41 +127,24 @@ export function buildHomeData(rank: RankingResult, locale: Locale): HomeData {
 
 export function findCleanAlternative(rank: RankingResult, current: RankedPoint): CleanAlternative | null {
   if (current.sanitary.condition === "PROPRIA") return null;
-  const sameBeachClean = rank.all
-    .filter((r) => r.point.beach_id === current.point.beach_id && r.point.point_id !== current.point.point_id && r.sanitary.condition === "PROPRIA")
-    .sort(compareRanked);
-
-  if (sameBeachClean.length > 0) {
-    const best = sameBeachClean[0];
-    return {
-      kind: "same_beach",
-      cleanCountOnBeach: sameBeachClean.length,
-      pointId: best.point.point_id,
-      beach: best.point.beach_name,
-      reference: best.point.reference,
-      zone: best.point.zone,
-      score: best.score?.total ?? null,
-    };
-  }
-
-  const sameZoneClean = rank.all
-    .filter((r) => r.point.zone === current.point.zone && r.sanitary.condition === "PROPRIA")
-    .sort(compareRanked);
-
-  if (sameZoneClean.length > 0) {
-    const best = sameZoneClean[0];
-    return {
-      kind: "same_zone",
-      cleanCountOnBeach: 0,
-      pointId: best.point.point_id,
-      beach: best.point.beach_name,
-      reference: best.point.reference,
-      zone: best.point.zone,
-      score: best.score?.total ?? null,
-    };
-  }
-
-  return null;
+  const origin = { lat: current.point.latitude, lng: current.point.longitude };
+  const candidates = rank.all
+    .filter((r) => r.point.point_id !== current.point.point_id && r.sanitary.condition === "PROPRIA")
+    .map((r) => ({ r, distanceKm: distanceKm(origin, { lat: r.point.latitude, lng: r.point.longitude }) }))
+    .sort((a, b) => a.distanceKm - b.distanceKm || compareRanked(a.r, b.r));
+  if (!candidates.length) return null;
+  const best = candidates[0];
+  const same = best.r.point.beach_id === current.point.beach_id;
+  return {
+    kind: same ? "same_beach" : "nearest",
+    distanceKm: best.distanceKm,
+    cleanCountOnBeach: candidates.filter((c) => c.r.point.beach_id === current.point.beach_id).length,
+    pointId: best.r.point.point_id,
+    beach: best.r.point.beach_name,
+    reference: best.r.point.reference,
+    zone: best.r.point.zone,
+    score: best.r.score?.total ?? null,
+  };
 }
 
 /** Normaliza strings do histórico do IMA ("PRÓPRIO", "IMPRÓPRIO", etc.) para o tipo Condition. */
