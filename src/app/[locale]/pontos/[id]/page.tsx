@@ -1,5 +1,4 @@
 import {
-  ArrowLeft,
   ArrowRight,
   ChevronDown,
   Cloud,
@@ -12,7 +11,10 @@ import {
   Wind,
 } from "lucide-react";
 import { notFound } from "next/navigation";
+import { BackToBeaches } from "@/components/back-to-beaches";
 import { Directions } from "@/components/directions";
+import { formatDistance } from "@/lib/geo";
+import { fill, plural } from "@/lib/format";
 import { FreshnessBar } from "@/components/freshness-bar";
 import { JsonLd } from "@/components/json-ld";
 import { PointMiniMapSlot } from "@/components/point-mini-map-slot";
@@ -111,20 +113,13 @@ export default async function PointPage({ params }: P) {
 
       {/* Compact Top Back & Breadcrumb */}
       <div className="flex items-center justify-between gap-2">
-        <Link
-          href="/praias"
-          locale={locale}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-full border bg-card px-3.5 text-sm font-semibold text-foreground hover:bg-accent tap-press"
-        >
-          <ArrowLeft className="size-4" aria-hidden="true" />
-          {m.backToBeaches}
-        </Link>
-        <nav aria-label="Breadcrumb" className="hidden text-xs text-muted-foreground sm:block">
-          <Link className="underline" href="/" locale={locale}>
+        <BackToBeaches locale={locale} label={m.backToBeaches} />
+        <nav aria-label={m.ux.breadcrumb} className="hidden text-xs text-muted-foreground sm:block">
+          <Link className="inline-flex min-h-11 items-center underline" href="/" locale={locale}>
             QualPraia
           </Link>{" "}
           /{" "}
-          <Link className="underline" href="/praias" locale={locale}>
+          <Link className="inline-flex min-h-11 items-center underline" href="/praias" locale={locale}>
             {m.allPoints}
           </Link>{" "}
           / {r.point.beach_name}
@@ -184,9 +179,21 @@ export default async function PointPage({ params }: P) {
                   </div>
                 </div>
               ) : (
-                <p className="text-sm font-bold text-foreground">
-                  {isImpropria ? m.notScored : m.suspendedNote}
-                </p>
+                <div className="flex flex-col gap-2 text-foreground">
+                  <p className="text-sm font-bold">
+                    {isImpropria ? m.notScored : m.suspendedNote}
+                  </p>
+                  <p className="text-sm leading-relaxed">
+                    {isImpropria ? m.ux.improperExplain : m.ux.suspendedExplain}
+                  </p>
+                  {isImpropria && r.sanitary.e_coli != null && r.sanitary.e_coli > 2000 && (
+                    <p className="text-sm font-semibold leading-relaxed">
+                      {fill(m.ux.improperHigh, {
+                        n: formatEcoli(r.sanitary.e_coli_raw ?? r.sanitary.e_coli, lang, m.notAvailable),
+                      })}
+                    </p>
+                  )}
+                </div>
               )}
 
               <dl className="grid grid-cols-2 gap-3 border-t border-border/60 pt-3 text-sm">
@@ -202,7 +209,7 @@ export default async function PointPage({ params }: P) {
                 </div>
                 <div className="min-w-0">
                   <dt className="text-xs text-muted-foreground">{m.ecoli}</dt>
-                  <dd className="font-bold tabular-nums">{r.sanitary.e_coli_raw ?? r.sanitary.e_coli ?? m.notAvailable}</dd>
+                  <dd className="font-bold tabular-nums">{formatEcoli(r.sanitary.e_coli_raw ?? r.sanitary.e_coli, lang, m.notAvailable)}</dd>
                 </div>
               </dl>
 
@@ -222,14 +229,15 @@ export default async function PointPage({ params }: P) {
               <div className="min-w-0 flex-1 space-y-0.5">
                 <p className="text-xs font-bold">
                   {cleanAlt.kind === "same_beach"
-                    ? fmt(m.rescueSameBeach, { n: cleanAlt.cleanCountOnBeach })
-                    : fmt(m.rescueNearestZone, { zone: m.zones[cleanAlt.zone] })}
+                    ? plural(m.plurals.rescue, cleanAlt.cleanCountOnBeach, locale)
+                    : m.ux.nearestAlternative}
                 </p>
-                <p className="truncate text-sm font-extrabold">
+                <p className="break-words text-sm font-extrabold">
                   {cleanAlt.beach} · {m.point} {cleanAlt.pointId}
                   {cleanAlt.score != null ? ` (${cleanAlt.score}/100)` : ""}
                 </p>
-                <p className="truncate text-xs opacity-90">{cleanAlt.reference}</p>
+                <p className="break-words text-xs opacity-90">{cleanAlt.reference}</p>
+                <p className="text-xs font-semibold">{fill(m.ux.distance, { d: formatDistance(cleanAlt.distanceKm, locale) })}</p>
               </div>
               <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-propria-solid px-3 py-1.5 text-xs font-bold text-white">
                 {m.rescueCta}
@@ -297,6 +305,7 @@ export default async function PointPage({ params }: P) {
               openFullMap: m.openFullMap,
               point: m.point,
               statusShort: m.statusShort,
+              ux: m.ux,
             }}
           />
 
@@ -456,7 +465,7 @@ export default async function PointPage({ params }: P) {
               <h2 id="why" className="text-lg font-extrabold">
                 {m.why}
               </h2>
-              <Link href="/metodologia" locale={locale} className="text-xs font-semibold text-primary underline">
+              <Link href="/metodologia" locale={locale} className="inline-flex min-h-11 items-center text-xs font-semibold text-primary underline">
                 {m.understandFormula}
               </Link>
             </div>
@@ -561,14 +570,27 @@ export default async function PointPage({ params }: P) {
                         <span className="min-w-20 font-bold capitalize text-foreground">
                           <time dateTime={d.date}>{weekday(d.date, lang)}</time>
                         </span>
-                        <span className="flex items-center gap-2.5 text-xs font-semibold text-muted-foreground tabular-nums">
-                          <span>{Math.round(d.apparent_mean)}°C</span>
-                          <span>{d.precip_prob_max}%</span>
-                          <span>{Math.round(d.wind_mean)} km/h</span>
+                        <span className="flex flex-wrap items-center justify-end gap-x-2.5 gap-y-1 text-xs font-semibold text-muted-foreground tabular-nums">
+                          <span className="inline-flex items-center gap-1" title={m.temp}>
+                            <Thermometer className="size-3.5" aria-hidden="true" />
+                            <span className="sr-only">{m.temp}: </span>
+                            {Math.round(d.apparent_mean)}°C
+                          </span>
+                          <span className="inline-flex items-center gap-1" title={m.ux.rainChance}>
+                            <CloudRain className="size-3.5" aria-hidden="true" />
+                            <span className="sr-only">{m.ux.rainChance}: </span>
+                            {d.precip_prob_max}%
+                          </span>
+                          <span className="inline-flex items-center gap-1" title={m.wind}>
+                            <Wind className="size-3.5" aria-hidden="true" />
+                            <span className="sr-only">{m.wind}: </span>
+                            {Math.round(d.wind_mean)} km/h
+                          </span>
                         </span>
                         <span className="flex items-center gap-1.5">
                           {dayScore != null && (
-                            <span className="font-display rounded-full bg-secondary px-2 py-0.5 text-xs text-secondary-foreground tabular-nums">
+                            <span className="font-display rounded-full bg-secondary px-2 py-0.5 text-xs text-secondary-foreground tabular-nums" title={m.score}>
+                              <span className="sr-only">{m.score}: </span>
                               {dayScore}
                             </span>
                           )}
@@ -582,7 +604,7 @@ export default async function PointPage({ params }: P) {
                           <dd className="font-bold">{Math.round(d.gust_max)} km/h</dd>
                         </div>
                         <div>
-                          <dt className="text-muted-foreground">{m.rain}</dt>
+                          <dt className="text-muted-foreground">{m.rain} · {m.ux.rainChance}</dt>
                           <dd className="font-bold">
                             {d.precip_sum} mm · {d.precip_prob_max}%
                           </dd>
@@ -634,4 +656,11 @@ export default async function PointPage({ params }: P) {
       />
     </article>
   );
+}
+
+function formatEcoli(value: string | number | null | undefined, lang: string, fallback: string): string {
+  if (value == null) return fallback;
+  const text = String(value);
+  if (/^\d+$/.test(text)) return new Intl.NumberFormat(lang).format(Number(text));
+  return text;
 }
