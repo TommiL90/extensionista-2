@@ -1,0 +1,1437 @@
+{
+ "wind": {
+  "slug": "como-ler-o-vento-em-florianopolis",
+  "image": "dunas",
+  "sources": [
+   {
+    "name": "G1 SC — recomendações da Prefeitura de Florianópolis sobre vento (23/01/2026)",
+    "url": "https://g1.globo.com/sc/santa-catarina/noticia/2026/01/23/praias-florianopolis-direcao-vento.ghtml"
+   },
+   {
+    "name": "NSC Total — como escolher a praia de acordo com o vento",
+    "url": "https://www.nsctotal.com.br/noticias/como-escolher-a-praia-ideal-em-florianopolis-de-acordo-com-a-direcao-do-vento"
+   },
+   {
+    "name": "GEA/Fpolis — Meteorologia da Ilha: os ventos",
+    "url": "https://www.gea.org.br/personagens/avelino-alves/outros-trabalhos/metereologia-da-ilha-os-ventos/"
+   },
+   {
+    "name": "Open-Meteo — documentação da previsão do tempo",
+    "url": "https://open-meteo.com/en/docs"
+   },
+   {
+    "name": "RNLI — offshore winds warning (09/07/2026)",
+    "url": "https://rnli.org/news-and-media/2026/july/09/rnli-issue-warning-as-forecast-of-hot-weather-and-offshore-winds-in-wales"
+   }
+  ],
+  "related": [
+   "onde-ir-em-florianopolis-conforme-o-vento",
+   "surf-kite-sup-iniciantes-florianopolis",
+   "seguranca-nas-praias-correntes-e-bandeiras"
+  ],
+  "t": {
+   "pt": {
+    "title": "Como ler o vento em Florianópolis: nordeste, sul e sudeste",
+    "summary": "O vento recebe o nome do lugar de onde vem. Com vento sul ou sudeste, o norte da ilha costuma ficar mais protegido; com vento nordeste, procure o oeste e alguns trechos do sul.",
+    "sections": [
+     {
+      "heading": "De onde vem o vento?",
+      "paragraphs": [
+       "Quando a previsão diz \"vento nordeste\", o ar vem do nordeste e vai para o sudoeste. No mapa do QualPraia, as setas mostram para onde o vento vai. O topo do mapa é o norte.",
+       "Segundo a NSC Total, um estudo de pesquisadores da UFSC indica que o vento norte predomina em Florianópolis em 10 dos 12 meses do ano, e o vento sul aparece com mais frequência em abril e maio. A mesma reportagem explica, com um sargento dos Bombeiros, que morros e construções barram parte do vento, enquanto o vento que chega direto do mar não encontra essa barreira."
+      ]
+     },
+     {
+      "heading": "Vento nordeste",
+      "paragraphs": [
+       "O nordeste vem do lado do mar aberto para muitas praias do norte e do leste da ilha. Nesses dias, as recomendações da Prefeitura divulgadas pelo G1 apontam praias do oeste e do sul, como Santo Antônio de Lisboa, Cacupé, Sambaqui, Ribeirão da Ilha e Pântano do Sul.",
+       "Observações locais registradas pelo GEA/Fpolis associam o nordeste, em muitas épocas, a tempo bom e quente, mas ele também pode trazer chuva. Por isso, veja também a previsão de chuva."
+      ]
+     },
+     {
+      "heading": "Vento sul e sudeste",
+      "paragraphs": [
+       "O vento sul costuma ter rajadas fortes, trazer sensação de frio e deixar o mar agitado. O sudeste é comum depois da passagem de frentes frias. Nos dois casos, a Prefeitura recomenda procurar praias do norte da ilha, como Canasvieiras, Jurerê Internacional e Cachoeira do Bom Jesus.",
+       "Uma praia protegida do vento não é necessariamente segura para nadar. Ondas que vêm de longe podem continuar chegando, e a qualidade da água depende da análise do IMA."
+      ]
+     },
+     {
+      "heading": "Como conferir antes de sair",
+      "paragraphs": [
+       "Abra o QualPraia e veja a frase de cada praia: \"vento vindo do mar\" indica que a água ali tende a ficar mais agitada; \"vento vindo da terra\" indica água geralmente mais calma perto da areia. A orientação de cada praia usada no site é aproximada.",
+       "Se o vento vindo da terra estiver forte, cuidado com boias, colchões infláveis e pranchas: ele pode afastá-los da praia. Veja também [qual praia escolher para cada vento](/blog/onde-ir-em-florianopolis-conforme-o-vento)."
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "Qual lado de Florianópolis fica mais calmo com vento sul?",
+      "Em geral, o norte da ilha. A Prefeitura indica praias como Canasvieiras, Jurerê Internacional, Daniela e Santo Antônio de Lisboa."
+     ],
+     [
+      "Qual lado fica mais calmo com vento nordeste?",
+      "Principalmente o oeste, voltado para o continente, e alguns trechos do sul, como Pântano do Sul e Ribeirão da Ilha."
+     ]
+    ]
+   },
+   "es": {
+    "title": "Cómo leer el viento en Florianópolis: noreste, sur y sureste",
+    "summary": "El viento recibe el nombre del lugar desde donde viene. Con viento sur o sureste, el norte de la isla suele estar más protegido; con viento noreste, busca el oeste y algunos tramos del sur.",
+    "sections": [
+     {
+      "heading": "¿Desde dónde viene el viento?",
+      "paragraphs": [
+       "Cuando el pronóstico dice \"viento noreste\", el aire viene del noreste y va hacia el suroeste. En el mapa de QualPraia, las flechas muestran hacia dónde va el viento. La parte de arriba del mapa es el norte.",
+       "Según NSC Total, un estudio de investigadores de la UFSC indica que el viento norte predomina en Florianópolis 10 de los 12 meses del año, y el viento sur aparece con más frecuencia en abril y mayo. La misma nota explica, con un sargento de Bomberos, que los cerros y las construcciones frenan parte del viento, mientras que el viento que llega directo desde el mar no encuentra esa barrera."
+      ]
+     },
+     {
+      "heading": "Viento noreste",
+      "paragraphs": [
+       "El noreste llega desde el mar abierto a muchas playas del norte y del este de la isla. En esos días, las recomendaciones de la municipalidad difundidas por G1 apuntan a playas del oeste y del sur, como Santo Antônio de Lisboa, Cacupé, Sambaqui, Ribeirão da Ilha y Pântano do Sul.",
+       "Observaciones locales registradas por GEA/Fpolis asocian el noreste, en muchas épocas, con tiempo bueno y cálido, pero también puede traer lluvia. Por eso, revisa también el pronóstico de lluvia."
+      ]
+     },
+     {
+      "heading": "Viento sur y sureste",
+      "paragraphs": [
+       "El viento sur suele tener ráfagas fuertes, traer sensación de frío y agitar el mar. El sureste es común después del paso de frentes fríos. En ambos casos, la municipalidad recomienda buscar playas del norte de la isla, como Canasvieiras, Jurerê Internacional y Cachoeira do Bom Jesus.",
+       "Una playa protegida del viento no es necesariamente segura para nadar. Pueden seguir llegando olas desde lejos, y la calidad del agua depende del análisis del IMA."
+      ]
+     },
+     {
+      "heading": "Cómo revisarlo antes de salir",
+      "paragraphs": [
+       "Abre QualPraia y mira la frase de cada playa: \"viento desde el mar\" indica que el agua allí tiende a estar más agitada; \"viento desde tierra\" indica agua generalmente más tranquila cerca de la arena. La orientación de cada playa que usa el sitio es aproximada.",
+       "Si el viento desde tierra es fuerte, ten cuidado con flotadores, colchones inflables y tablas: puede alejarlos de la playa. Mira también [qué playa elegir según el viento](/blog/onde-ir-em-florianopolis-conforme-o-vento)."
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "¿Qué lado de Florianópolis queda más tranquilo con viento sur?",
+      "En general, el norte de la isla. La municipalidad indica playas como Canasvieiras, Jurerê Internacional, Daniela y Santo Antônio de Lisboa."
+     ],
+     [
+      "¿Qué lado queda más tranquilo con viento noreste?",
+      "Principalmente el oeste, frente al continente, y algunos tramos del sur, como Pântano do Sul y Ribeirão da Ilha."
+     ]
+    ]
+   },
+   "en": {
+    "title": "How to read the wind in Florianópolis: northeast, south and southeast",
+    "summary": "Wind is named after the direction it comes from. With south or southeast winds, the north of the island is usually more sheltered; with northeast winds, look to the west and parts of the south.",
+    "sections": [
+     {
+      "heading": "Where does the wind come from?",
+      "paragraphs": [
+       "When the forecast says \"northeast wind\", the air comes from the northeast and moves toward the southwest. On the QualPraia map, arrows show where the wind is going. The top of the map is north.",
+       "According to NSC Total, a study by UFSC researchers indicates that north winds prevail in Florianópolis in 10 of the 12 months of the year, while south winds occur more often in April and May. The same article explains, citing a Fire Department sergeant, that hills and buildings block part of the wind, whereas wind coming straight from the sea meets no such barrier."
+      ]
+     },
+     {
+      "heading": "Northeast wind",
+      "paragraphs": [
+       "The northeast wind arrives from the open sea at many beaches in the north and east of the island. On these days, the city recommendations reported by G1 point to beaches in the west and south, such as Santo Antônio de Lisboa, Cacupé, Sambaqui, Ribeirão da Ilha and Pântano do Sul.",
+       "Local observations recorded by GEA/Fpolis associate the northeast wind with good, warm weather at many times of year, but it can also bring rain. Check the rain forecast as well."
+      ]
+     },
+     {
+      "heading": "South and southeast winds",
+      "paragraphs": [
+       "The south wind often brings strong gusts, feels cold and makes the sea rough. Southeast winds are common after cold fronts pass. In both cases, the city recommends beaches in the north of the island, such as Canasvieiras, Jurerê Internacional and Cachoeira do Bom Jesus.",
+       "A beach sheltered from the wind is not necessarily safe for swimming. Waves generated far away may still arrive, and water quality depends on IMA testing."
+      ]
+     },
+     {
+      "heading": "How to check before you go",
+      "paragraphs": [
+       "Open QualPraia and read the line for each beach: \"wind from the sea\" means the water there tends to be rougher; \"wind from land\" means the water near the sand is usually calmer. The beach orientations used on the site are approximate.",
+       "If the wind from land is strong, be careful with rings, inflatable mattresses and boards: it can carry them away from the beach. See also [which beach to choose for each wind](/blog/onde-ir-em-florianopolis-conforme-o-vento)."
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "Which side of Florianópolis is calmer with a south wind?",
+      "Generally, the north of the island. The city recommends beaches such as Canasvieiras, Jurerê Internacional, Daniela and Santo Antônio de Lisboa."
+     ],
+     [
+      "Which side is calmer with a northeast wind?",
+      "Mainly the west, facing the mainland, and parts of the south, such as Pântano do Sul and Ribeirão da Ilha."
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Как понимать ветер во Флорианополисе: северо-восточный, южный и юго-восточный",
+    "summary": "Ветер называют по направлению, откуда он дует. При южном или юго-восточном ветре обычно лучше защищён север острова; при северо-восточном выбирайте запад и отдельные участки юга.",
+    "sections": [
+     {
+      "heading": "Откуда дует ветер?",
+      "paragraphs": [
+       "Когда в прогнозе указан «северо-восточный ветер», воздух движется с северо-востока на юго-запад. На карте QualPraia стрелки показывают, куда дует ветер. Верх карты — север.",
+       "По данным NSC Total, исследование учёных UFSC показывает, что во Флорианополисе северный ветер преобладает 10 месяцев из 12, а южный чаще бывает в апреле и мае. В той же статье со ссылкой на сержанта пожарной службы объясняется, что холмы и здания задерживают часть ветра, тогда как ветер прямо с моря таких препятствий не встречает."
+      ]
+     },
+     {
+      "heading": "Северо-восточный ветер",
+      "paragraphs": [
+       "Северо-восточный ветер приходит с открытого моря на многие пляжи севера и востока острова. В такие дни рекомендации мэрии, опубликованные G1, указывают на пляжи запада и юга, например Санту-Антониу-ди-Лизбоа, Какупе, Самбаки, Рибейран-да-Илья и Пантану-ду-Сул.",
+       "Местные наблюдения, записанные GEA/Fpolis, во многие периоды связывают северо-восточный ветер с хорошей тёплой погодой, но он может приносить и дождь. Поэтому проверяйте также прогноз осадков."
+      ]
+     },
+     {
+      "heading": "Южный и юго-восточный ветер",
+      "paragraphs": [
+       "Южный ветер обычно сопровождается сильными порывами, приносит ощущение холода и волнение на море. Юго-восточный ветер часто бывает после прохождения холодных фронтов. В обоих случаях мэрия рекомендует пляжи севера острова, например Канасвиейрас, Журере-Интернасьонал и Кашоэйра-ду-Бон-Жезус.",
+       "Пляж, защищённый от ветра, не всегда безопасен для купания. Волны издалека могут продолжать приходить, а качество воды определяется анализами IMA."
+      ]
+     },
+     {
+      "heading": "Как проверить условия перед выходом",
+      "paragraphs": [
+       "Откройте QualPraia и прочитайте описание каждого пляжа: «ветер с моря» означает, что вода там обычно более неспокойная; «ветер с суши» — что у берега вода обычно спокойнее. Ориентация пляжей на сайте приблизительная.",
+       "Если с суши дует сильный ветер, будьте осторожны с кругами, надувными матрасами и досками: их может унести от пляжа. Смотрите также [какой пляж выбрать при разном ветре](/blog/onde-ir-em-florianopolis-conforme-o-vento)."
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "На какой стороне Флорианополиса спокойнее при южном ветре?",
+      "Как правило, на севере острова. Мэрия указывает такие пляжи, как Канасвиейрас, Журере-Интернасьонал, Даниэла и Санту-Антониу-ди-Лизбоа."
+     ],
+     [
+      "Где спокойнее при северо-восточном ветре?",
+      "Главным образом на западе, обращённом к материку, и на отдельных участках юга, например в Пантану-ду-Сул и Рибейран-да-Илья."
+     ]
+    ]
+   }
+  }
+ },
+ "where": {
+  "slug": "onde-ir-em-florianopolis-conforme-o-vento",
+  "image": "jurere",
+  "sources": [
+   {
+    "name": "G1 SC — recomendações da Prefeitura de Florianópolis sobre vento (23/01/2026)",
+    "url": "https://g1.globo.com/sc/santa-catarina/noticia/2026/01/23/praias-florianopolis-direcao-vento.ghtml"
+   },
+   {
+    "name": "NSC Total — como escolher a praia de acordo com o vento",
+    "url": "https://www.nsctotal.com.br/noticias/como-escolher-a-praia-ideal-em-florianopolis-de-acordo-com-a-direcao-do-vento"
+   },
+   {
+    "name": "RNLI — offshore winds warning (09/07/2026)",
+    "url": "https://rnli.org/news-and-media/2026/july/09/rnli-issue-warning-as-forecast-of-hot-weather-and-offshore-winds-in-wales"
+   }
+  ],
+  "related": [
+   "como-ler-o-vento-em-florianopolis",
+   "como-ler-o-relatorio-do-ima",
+   "florianopolis-dias-nublados-e-de-chuva"
+  ],
+  "t": {
+   "pt": {
+    "title": "Onde ir em Florianópolis conforme o vento do dia",
+    "summary": "Escolha uma praia que não esteja de frente para o vento: norte da ilha com vento sul, oeste e sul com vento norte ou nordeste. Depois, confira se a água está própria para banho.",
+    "sections": [
+     {
+      "heading": "Com vento sul, sudeste ou sudoeste",
+      "paragraphs": [
+       "Vento sul: procure o norte da ilha, como Daniela, Jurerê Internacional, Canasvieiras, Ponta das Canas e Ingleses. Santo Antônio de Lisboa, Cacupé e Sambaqui, no lado voltado para o continente, também estão entre as opções divulgadas pela Prefeitura.",
+       "Vento sudeste: Jurerê Internacional, Canasvieiras, Cachoeira do Bom Jesus, Ponta das Canas e Lagoinha do Norte. Vento sudoeste: Canasvieiras, Lagoinha do Norte e Praia do Forte."
+      ]
+     },
+     {
+      "heading": "Com vento norte ou nordeste",
+      "paragraphs": [
+       "Vento norte: os morros ajudam a proteger trechos do sul e do oeste. A Prefeitura cita Ribeirão da Ilha, Pântano do Sul, Armação, Campeche e Morro das Pedras.",
+       "Vento nordeste: prefira Pântano do Sul, Ribeirão da Ilha, Santo Antônio de Lisboa, Cacupé e Sambaqui."
+      ]
+     },
+     {
+      "heading": "Com vento noroeste",
+      "paragraphs": [
+       "O noroeste sopra do continente em direção ao mar e costuma favorecer o leste da ilha. As opções indicadas incluem Barra da Lagoa, Joaquina, Moçambique, Campeche e Armação.",
+       "Lembre-se de que o vento que sopra da terra para o mar pode levar pranchas e infláveis para longe. Fique perto da areia e observe os guarda-vidas."
+      ]
+     },
+     {
+      "heading": "Três passos para decidir",
+      "paragraphs": [
+       "1. Veja no QualPraia de onde vem o vento hoje. 2. Escolha uma praia protegida dessa direção. 3. Confira se o ponto está próprio para banho e a data da coleta do IMA.",
+       "Essas indicações são gerais e foram publicadas em janeiro de 2026. A mesma praia pode ter trechos diferentes, e o vento pode mudar durante o dia. Se não souber o que significa a direção, leia [como ler o vento em Florianópolis](/blog/como-ler-o-vento-em-florianopolis)."
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "Existe uma praia sempre protegida do vento?",
+      "Não. A melhor escolha muda com a direção do vento. Canasvieiras, por exemplo, é indicada com vento sul, mas não está entre as recomendações para vento norte."
+     ],
+     [
+      "Uma praia sem vento está sempre boa para nadar?",
+      "Não. Confira a balneabilidade do IMA, as ondas e as bandeiras dos guarda-vidas antes de entrar na água."
+     ]
+    ]
+   },
+   "es": {
+    "title": "Dónde ir en Florianópolis según el viento del día",
+    "summary": "Elige una playa que no esté de frente al viento: el norte de la isla con viento sur, el oeste y el sur con viento norte o noreste. Después, revisa si el agua está apta para bañarse.",
+    "sections": [
+     {
+      "heading": "Con viento sur, sureste o suroeste",
+      "paragraphs": [
+       "Viento sur: busca el norte de la isla, como Daniela, Jurerê Internacional, Canasvieiras, Ponta das Canas e Ingleses. Santo Antônio de Lisboa, Cacupé y Sambaqui, en el lado frente al continente, también están entre las opciones difundidas por la municipalidad.",
+       "Viento sureste: Jurerê Internacional, Canasvieiras, Cachoeira do Bom Jesus, Ponta das Canas y Lagoinha do Norte. Viento suroeste: Canasvieiras, Lagoinha do Norte y Praia do Forte."
+      ]
+     },
+     {
+      "heading": "Con viento norte o noreste",
+      "paragraphs": [
+       "Viento norte: los cerros ayudan a proteger tramos del sur y del oeste. La municipalidad menciona Ribeirão da Ilha, Pântano do Sul, Armação, Campeche y Morro das Pedras.",
+       "Viento noreste: prefiere Pântano do Sul, Ribeirão da Ilha, Santo Antônio de Lisboa, Cacupé y Sambaqui."
+      ]
+     },
+     {
+      "heading": "Con viento noroeste",
+      "paragraphs": [
+       "El noroeste sopla desde el continente hacia el mar y suele favorecer el este de la isla. Las opciones indicadas incluyen Barra da Lagoa, Joaquina, Moçambique, Campeche y Armação.",
+       "Recuerda que el viento que sopla desde tierra hacia el mar puede alejar tablas e inflables. Quédate cerca de la arena y sigue las indicaciones de los salvavidas."
+      ]
+     },
+     {
+      "heading": "Tres pasos para decidir",
+      "paragraphs": [
+       "1. Mira en QualPraia desde dónde viene el viento hoy. 2. Elige una playa protegida de esa dirección. 3. Revisa si el punto está apto para bañarse y la fecha de la muestra del IMA.",
+       "Estas indicaciones son generales y se publicaron en enero de 2026. Una misma playa puede tener tramos distintos, y el viento puede cambiar durante el día. Si no sabes qué significa la dirección, lee [cómo leer el viento en Florianópolis](/blog/como-ler-o-vento-em-florianopolis)."
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "¿Hay alguna playa siempre protegida del viento?",
+      "No. La mejor elección cambia con la dirección del viento. Canasvieiras, por ejemplo, se recomienda con viento sur, pero no está entre las recomendaciones para viento norte."
+     ],
+     [
+      "¿Una playa sin viento siempre es buena para nadar?",
+      "No. Revisa la calidad del agua del IMA, las olas y las banderas de los salvavidas antes de entrar."
+     ]
+    ]
+   },
+   "en": {
+    "title": "Where to go in Florianópolis for today's wind",
+    "summary": "Choose a beach that does not face into the wind: the north of the island with south winds, the west and south with north or northeast winds. Then check that the water is suitable for swimming.",
+    "sections": [
+     {
+      "heading": "With south, southeast or southwest winds",
+      "paragraphs": [
+       "South wind: look to the north of the island, such as Daniela, Jurerê Internacional, Canasvieiras, Ponta das Canas and Ingleses. Santo Antônio de Lisboa, Cacupé and Sambaqui, on the side facing the mainland, are also among the options published by the city.",
+       "Southeast wind: Jurerê Internacional, Canasvieiras, Cachoeira do Bom Jesus, Ponta das Canas and Lagoinha do Norte. Southwest wind: Canasvieiras, Lagoinha do Norte and Praia do Forte."
+      ]
+     },
+     {
+      "heading": "With north or northeast winds",
+      "paragraphs": [
+       "North wind: hills help shelter parts of the south and west. The city mentions Ribeirão da Ilha, Pântano do Sul, Armação, Campeche and Morro das Pedras.",
+       "Northeast wind: prefer Pântano do Sul, Ribeirão da Ilha, Santo Antônio de Lisboa, Cacupé and Sambaqui."
+      ]
+     },
+     {
+      "heading": "With northwest winds",
+      "paragraphs": [
+       "The northwest wind blows from the mainland toward the sea and usually favors the east of the island. Recommended options include Barra da Lagoa, Joaquina, Moçambique, Campeche and Armação.",
+       "Remember that wind blowing from land to sea can carry boards and inflatables away. Stay close to shore and follow the lifeguards' instructions."
+      ]
+     },
+     {
+      "heading": "Three steps to decide",
+      "paragraphs": [
+       "1. Check QualPraia to see where today's wind comes from. 2. Choose a beach sheltered from that direction. 3. Check that the point is suitable for swimming and look at the IMA sample date.",
+       "These are general recommendations published in January 2026. Different stretches of the same beach can vary, and the wind can change during the day. If you are unsure what the direction means, read [how to read the wind in Florianópolis](/blog/como-ler-o-vento-em-florianopolis)."
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "Is there a beach that is always sheltered from the wind?",
+      "No. The best choice changes with wind direction. Canasvieiras, for example, is recommended with south winds but is not among the recommendations for north winds."
+     ],
+     [
+      "Is a beach with no wind always good for swimming?",
+      "No. Check IMA water quality, waves and lifeguard flags before entering the water."
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Куда поехать во Флорианополисе в зависимости от ветра",
+    "summary": "Выбирайте пляж, который не обращён навстречу ветру: север острова при южном ветре, запад и юг при северном или северо-восточном. Затем проверьте, пригодна ли вода для купания.",
+    "sections": [
+     {
+      "heading": "При южном, юго-восточном или юго-западном ветре",
+      "paragraphs": [
+       "Южный ветер: выбирайте север острова, например Даниэлу, Журере-Интернасьонал, Канасвиейрас, Понта-дас-Канас и Инглезис. Санту-Антониу-ди-Лизбоа, Какупе и Самбаки на стороне, обращённой к материку, тоже входят в список мэрии.",
+       "Юго-восточный ветер: Журере-Интернасьонал, Канасвиейрас, Кашоэйра-ду-Бон-Жезус, Понта-дас-Канас и Лагоинья-ду-Норти. Юго-западный ветер: Канасвиейрас, Лагоинья-ду-Норти и Прая-ду-Форти."
+      ]
+     },
+     {
+      "heading": "При северном или северо-восточном ветре",
+      "paragraphs": [
+       "Северный ветер: холмы защищают участки юга и запада. Мэрия упоминает Рибейран-да-Илья, Пантану-ду-Сул, Армасан, Кампеши и Морру-дас-Педрас.",
+       "Северо-восточный ветер: выбирайте Пантану-ду-Сул, Рибейран-да-Илья, Санту-Антониу-ди-Лизбоа, Какупе и Самбаки."
+      ]
+     },
+     {
+      "heading": "При северо-западном ветре",
+      "paragraphs": [
+       "Северо-западный ветер дует с материка к морю и обычно благоприятен для востока острова. Среди рекомендуемых вариантов — Барра-да-Лагоа, Жоакина, Мосамбики, Кампеши и Армасан.",
+       "Помните, что ветер с суши в сторону моря может унести доски и надувные изделия. Держитесь ближе к берегу и следуйте указаниям спасателей."
+      ]
+     },
+     {
+      "heading": "Три шага для выбора",
+      "paragraphs": [
+       "1. Посмотрите в QualPraia, откуда сегодня дует ветер. 2. Выберите пляж, защищённый с этой стороны. 3. Проверьте, пригодна ли вода в этой точке, и посмотрите дату пробы IMA.",
+       "Это общие рекомендации, опубликованные в январе 2026 года. На одном пляже условия могут различаться, а ветер может меняться в течение дня. Если направление непонятно, прочитайте, [как понимать ветер во Флорианополисе](/blog/como-ler-o-vento-em-florianopolis)."
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "Есть ли пляж, который всегда защищён от ветра?",
+      "Нет. Лучший выбор зависит от направления ветра. Например, Канасвиейрас рекомендуют при южном ветре, но этого пляжа нет среди рекомендаций для северного ветра."
+     ],
+     [
+      "Если на пляже нет ветра, там всегда можно купаться?",
+      "Нет. Перед входом в воду проверьте качество воды по данным IMA, волны и флаги спасателей."
+     ]
+    ]
+   }
+  }
+ },
+ "rain": {
+  "slug": "florianopolis-dias-nublados-e-de-chuva",
+  "image": "mercado",
+  "sources": [
+   {
+    "name": "IMA/SC — relatório de balneabilidade da temporada 2026-2027 (04/12/2026)",
+    "url": "https://www.ima.sc.gov.br/ima-divulga-primeiro-relatorio-de-balneabilidade-da-temporada-2026-2027/"
+   },
+   {
+    "name": "CDC — How to Safely Visit Oceans, Lakes, and Rivers",
+    "url": "https://www.cdc.gov/healthy-swimming/safety/how-to-safely-visit-oceans-lakes-and-rivers.html"
+   },
+   {
+    "name": "CDC — Skin Cancer Prevention",
+    "url": "https://www.cdc.gov/skin-cancer/prevention/index.html"
+   },
+   {
+    "name": "Fundação Catarinense de Cultura — Museu Histórico de Santa Catarina",
+    "url": "https://cultura.sc.gov.br/1474-mhsc/institucional"
+   }
+  ],
+  "related": [
+   "como-ler-o-relatorio-do-ima",
+   "temperatura-agua-ar-florianopolis-estacoes",
+   "seguranca-nas-praias-correntes-e-bandeiras"
+  ],
+  "t": {
+   "pt": {
+    "title": "Florianópolis em dias nublados ou de chuva: o que fazer e quando nadar",
+    "summary": "Depois de chuva intensa, o IMA recomenda evitar o banho de mar nas primeiras 24 a 48 horas. Em dias nublados sem chuva, ainda dá para ir à praia, usando proteção solar.",
+    "sections": [
+     {
+      "heading": "Por que a chuva piora a qualidade da água",
+      "paragraphs": [
+       "A chuva escorre pelas ruas e pelo solo e leva sujeira e microrganismos para rios, córregos e galerias de água pluvial, que deságuam no mar. O CDC explica que a chuva forte pode carregar fezes de animais e de pessoas para locais de banho.",
+       "Por isso, uma praia que estava própria na última coleta pode ficar pior depois de uma chuva forte, antes de sair um novo relatório."
+      ]
+     },
+     {
+      "heading": "Quanto tempo esperar para entrar no mar",
+      "paragraphs": [
+       "O IMA/SC recomenda evitar o banho de mar nas primeiras 24 a 48 horas após chuvas intensas, principalmente perto de rios, córregos, canais e saídas de galerias pluviais.",
+       "Passado esse período, consulte o relatório mais recente e a data da coleta. Entenda os detalhes em [como ler o relatório do IMA](/blog/como-ler-o-relatorio-do-ima)."
+      ]
+     },
+     {
+      "heading": "Dia nublado também exige proteção solar",
+      "paragraphs": [
+       "Os raios ultravioleta chegam à pele mesmo em dias nublados e frescos, e são refletidos pela água e pela areia, segundo o CDC. Leve protetor solar, camiseta e chapéu mesmo quando o sol não aparece.",
+       "Se não choveu forte nos dias anteriores e a água está própria, um dia nublado pode ser agradável para nadar, especialmente para quem não gosta de calor intenso."
+      ]
+     },
+     {
+      "heading": "Passeios cobertos para dias de chuva",
+      "paragraphs": [
+       "No centro de Florianópolis, o Museu Histórico de Santa Catarina, no Palácio Cruz e Sousa, é uma opção coberta. A Fundação Catarinense de Cultura informa que ele não abre às segundas-feiras; confira os horários no site oficial antes de ir.",
+       "Outra alternativa no centro é o Mercado Público, um edifício histórico. Também é possível combinar os dois passeios, já que ambos ficam no centro."
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "Posso nadar logo depois de chover?",
+      "O IMA recomenda evitar o banho de mar durante as primeiras 24 a 48 horas após chuvas intensas, sobretudo perto de rios, córregos, canais e galerias."
+     ],
+     [
+      "Se o relatório diz que a praia está própria, posso entrar depois da chuva?",
+      "O relatório mostra a situação das coletas anteriores. Se choveu forte depois da coleta, siga a recomendação de esperar 24 a 48 horas."
+     ]
+    ]
+   },
+   "es": {
+    "title": "Florianópolis en días nublados o lluviosos: qué hacer y cuándo bañarse",
+    "summary": "Después de una lluvia intensa, el IMA recomienda evitar bañarse en el mar durante las primeras 24 a 48 horas. En días nublados sin lluvia puedes ir a la playa, usando protección solar.",
+    "sections": [
+     {
+      "heading": "Por qué la lluvia empeora la calidad del agua",
+      "paragraphs": [
+       "La lluvia corre por las calles y el suelo y arrastra suciedad y microorganismos hacia ríos, arroyos y desagües de aguas lluvia, que desembocan en el mar. Los CDC explican que la lluvia fuerte puede llevar excrementos de animales y personas a las zonas de baño.",
+       "Por eso, una playa que estaba apta en la última muestra puede empeorar después de una lluvia fuerte, antes de que salga un nuevo informe."
+      ]
+     },
+     {
+      "heading": "Cuánto esperar para entrar al mar",
+      "paragraphs": [
+       "El IMA/SC recomienda evitar bañarse en el mar durante las primeras 24 a 48 horas después de lluvias intensas, sobre todo cerca de ríos, arroyos, canales y salidas de aguas lluvia.",
+       "Pasado ese tiempo, consulta el informe más reciente y la fecha de la muestra. Encuentra más detalles en [cómo leer el informe del IMA](/blog/como-ler-o-relatorio-do-ima)."
+      ]
+     },
+     {
+      "heading": "Un día nublado también requiere protección solar",
+      "paragraphs": [
+       "Los rayos ultravioleta llegan a la piel incluso en días nublados y frescos, y se reflejan en el agua y la arena, según los CDC. Lleva protector solar, camiseta y sombrero aunque no se vea el sol.",
+       "Si no llovió fuerte en los días anteriores y el agua está apta, un día nublado puede ser agradable para nadar, especialmente si no te gusta el calor intenso."
+      ]
+     },
+     {
+      "heading": "Paseos bajo techo para días de lluvia",
+      "paragraphs": [
+       "En el centro de Florianópolis, el Museo Histórico de Santa Catarina, en el Palácio Cruz e Sousa, es una opción bajo techo. La Fundação Catarinense de Cultura informa que no abre los lunes; revisa los horarios en el sitio oficial antes de ir.",
+       "Otra alternativa en el centro es el Mercado Público, un edificio histórico. También puedes combinar ambos paseos, ya que los dos quedan en el centro."
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "¿Puedo nadar justo después de que llueva?",
+      "El IMA recomienda evitar bañarse en el mar durante las primeras 24 a 48 horas después de lluvias intensas, sobre todo cerca de ríos, arroyos, canales y desagües."
+     ],
+     [
+      "Si el informe dice que la playa está apta, ¿puedo entrar después de la lluvia?",
+      "El informe muestra la situación de las muestras anteriores. Si llovió fuerte después de la muestra, sigue la recomendación de esperar de 24 a 48 horas."
+     ]
+    ]
+   },
+   "en": {
+    "title": "Florianópolis on cloudy or rainy days: what to do and when to swim",
+    "summary": "After heavy rain, IMA recommends avoiding sea swimming for the first 24 to 48 hours. On cloudy days without rain, you can still go to the beach if you use sun protection.",
+    "sections": [
+     {
+      "heading": "Why rain makes water quality worse",
+      "paragraphs": [
+       "Rain runs over streets and soil and carries dirt and microorganisms into rivers, streams and storm drains that flow into the sea. The CDC explains that heavy rain can carry animal and human waste into swimming areas.",
+       "As a result, a beach that was suitable at the last sample can become worse after heavy rain, before a new report is published."
+      ]
+     },
+     {
+      "heading": "How long to wait before entering the sea",
+      "paragraphs": [
+       "IMA/SC recommends avoiding sea swimming for the first 24 to 48 hours after heavy rain, especially near rivers, streams, canals and storm drain outlets.",
+       "After that, check the latest report and the sample date. Learn more in [how to read the IMA report](/blog/como-ler-o-relatorio-do-ima)."
+      ]
+     },
+     {
+      "heading": "Cloudy days still require sun protection",
+      "paragraphs": [
+       "Ultraviolet rays reach your skin even on cloudy and cool days, and they reflect off water and sand, according to the CDC. Bring sunscreen, a shirt and a hat even when the sun is hidden.",
+       "If there has been no heavy rain in the previous days and the water is suitable, a cloudy day can be pleasant for swimming, especially if you dislike intense heat."
+      ]
+     },
+     {
+      "heading": "Indoor outings for rainy days",
+      "paragraphs": [
+       "In central Florianópolis, the Santa Catarina Historical Museum, in Palácio Cruz e Sousa, is an indoor option. The Santa Catarina Culture Foundation says it is closed on Mondays; check opening hours on the official website before going.",
+       "Another option downtown is the Mercado Público, a historic building. You can combine both visits, since they are both in the city center."
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "Can I swim right after it rains?",
+      "IMA recommends avoiding sea swimming for the first 24 to 48 hours after heavy rain, especially near rivers, streams, canals and drains."
+     ],
+     [
+      "If the report says the beach is suitable, can I go in after rain?",
+      "The report reflects previous samples. If it rained heavily after the sample was taken, follow the advice to wait 24 to 48 hours."
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Флорианополис в пасмурные и дождливые дни: что делать и когда купаться",
+    "summary": "После сильного дождя IMA рекомендует не купаться в море первые 24–48 часов. В пасмурный день без дождя на пляж можно пойти, используя защиту от солнца.",
+    "sections": [
+     {
+      "heading": "Почему дождь ухудшает качество воды",
+      "paragraphs": [
+       "Дождь стекает по улицам и почве и уносит грязь и микроорганизмы в реки, ручьи и ливневую канализацию, которые впадают в море. CDC объясняет, что сильный дождь может переносить отходы жизнедеятельности животных и людей в места купания.",
+       "Поэтому пляж, который по последней пробе был пригоден для купания, после сильного дождя может стать хуже ещё до выхода нового отчёта."
+      ]
+     },
+     {
+      "heading": "Сколько ждать перед купанием",
+      "paragraphs": [
+       "IMA/SC рекомендует не купаться в море первые 24–48 часов после сильных дождей, особенно рядом с реками, ручьями, каналами и выходами ливневой канализации.",
+       "После этого проверьте последний отчёт и дату пробы. Подробнее — в статье [как читать отчёт IMA](/blog/como-ler-o-relatorio-do-ima)."
+      ]
+     },
+     {
+      "heading": "В пасмурный день тоже нужна защита от солнца",
+      "paragraphs": [
+       "По данным CDC, ультрафиолетовые лучи достигают кожи даже в пасмурные и прохладные дни и отражаются от воды и песка. Берите солнцезащитный крем, футболку и головной убор, даже если солнце скрыто.",
+       "Если в предыдущие дни не было сильного дождя и вода пригодна, в пасмурный день купаться может быть приятно, особенно тем, кто не любит сильную жару."
+      ]
+     },
+     {
+      "heading": "Куда пойти в дождь",
+      "paragraphs": [
+       "В центре Флорианополиса можно посетить Исторический музей Санта-Катарины во дворце Паласиу-Крус-и-Соуза. Фонд культуры Санта-Катарины сообщает, что по понедельникам музей закрыт; перед посещением проверьте часы работы на официальном сайте.",
+       "Ещё один вариант в центре — Муниципальный рынок (Mercado Público), расположенный в историческом здании. Эти места можно совместить, так как оба находятся в центре."
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "Можно ли купаться сразу после дождя?",
+      "IMA рекомендует не купаться в море первые 24–48 часов после сильных дождей, особенно рядом с реками, ручьями, каналами и водостоками."
+     ],
+     [
+      "Если в отчёте пляж пригоден, можно ли купаться после дождя?",
+      "Отчёт отражает результаты предыдущих проб. Если после отбора пробы прошёл сильный дождь, подождите 24–48 часов, как рекомендует IMA."
+     ]
+    ]
+   }
+  }
+ },
+ "sports": {
+  "slug": "surf-kite-sup-iniciantes-florianopolis",
+  "image": "lagoa",
+  "sources": [
+   {
+    "name": "Barra Floripa Surf School",
+    "url": "https://barrafloripasurfschool.com.br/"
+   },
+   {
+    "name": "Surf-Meteo — Offshore vs. Onshore Wind",
+    "url": "https://www.surfmeteo.com/blog/vent-onshore-vs-offshore-quelles-differences-pour-le-surf"
+   },
+   {
+    "name": "Kiteclass — aulas de kitesurf em Florianópolis",
+    "url": "https://aulasdekitesurffloripa.com.br/"
+   },
+   {
+    "name": "Floripa Stand Up Paddle — Canal da Barra",
+    "url": "https://floripastanduppaddle.com.br/passeio/passeio-no-canal-da-barra"
+   },
+   {
+    "name": "RNLI — offshore winds warning (09/07/2026)",
+    "url": "https://rnli.org/news-and-media/2026/july/09/rnli-issue-warning-as-forecast-of-hot-weather-and-offshore-winds-in-wales"
+   },
+   {
+    "name": "IMA/SC — relatório de balneabilidade da temporada 2026-2027 (04/12/2026)",
+    "url": "https://www.ima.sc.gov.br/ima-divulga-primeiro-relatorio-de-balneabilidade-da-temporada-2026-2027/"
+   },
+   {
+    "name": "Corpo de Bombeiros Militar de Santa Catarina — dicas de prevenção: praia",
+    "url": "https://www.cbm.sc.gov.br/index.php/dicas-de-prevencao/praia"
+   }
+  ],
+  "related": [
+   "como-ler-o-vento-em-florianopolis",
+   "seguranca-nas-praias-correntes-e-bandeiras",
+   "temperatura-agua-ar-florianopolis-estacoes"
+  ],
+  "t": {
+   "pt": {
+    "title": "Surf, kitesurf e stand up paddle em Florianópolis para iniciantes",
+    "summary": "Para começar, faça uma aula com instrutor e deixe a escola escolher o local do dia. Surf e SUP pedem condições mais calmas; o kitesurf precisa de vento, mas não de qualquer vento.",
+    "sections": [
+     {
+      "heading": "Surf: comece com ondas pequenas",
+      "paragraphs": [
+       "A Barra Floripa Surf School, na Barra da Lagoa, dá aulas para iniciantes e começa a primeira aula com instruções de segurança. O instrutor escolhe um trecho adequado ao nível do aluno.",
+       "O vento que vem do mar tende a deixar a superfície mais bagunçada. O vento fraco que vem da terra costuma deixar as ondas mais organizadas, mas, se estiver forte, pode afastar iniciantes da praia. Para a primeira aula, siga a avaliação do instrutor."
+      ]
+     },
+     {
+      "heading": "Kitesurf: o local muda conforme o vento",
+      "paragraphs": [
+       "O kitesurf depende do vento para mover a pipa. A escola Kiteclass informa que dá aulas na Praia da Daniela e na Lagoa da Conceição, além da Reserva do Maciambu, em Palhoça, e escolhe o local conforme as melhores condições.",
+       "Não alugue equipamento para tentar sozinho. Comece com instrutor e pergunte o que fazer se o vento aumentar ou mudar de direção."
+      ]
+     },
+     {
+      "heading": "Stand up paddle: prefira água calma",
+      "paragraphs": [
+       "A Floripa Stand Up Paddle oferece passeios guiados para quem não tem experiência no Canal da Barra, que liga a Lagoa da Conceição ao mar, e usa colete salva-vidas obrigatoriamente.",
+       "Para SUP, prefira pouco vento. A RNLI, serviço britânico de salvamento, alerta que o vento que sopra da terra para o mar pode levar pranchas e infláveis para águas mais profundas com facilidade."
+      ]
+     },
+     {
+      "heading": "Quando não entrar na água",
+      "paragraphs": [
+       "Adie a atividade se houver bandeira vermelha, tempestade, água imprópria para banho ou se o instrutor cancelar a aula. Depois de chuva intensa, siga a orientação do IMA de evitar o banho por 24 a 48 horas.",
+       "Fique perto de um posto de guarda-vidas e não perca as crianças de vista. Leia também sobre [correntes de retorno e bandeiras](/blog/seguranca-nas-praias-correntes-e-bandeiras)."
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "Preciso saber surfar para fazer a primeira aula?",
+      "Não. Escolas como a Barra Floripa Surf School têm turmas para iniciantes e ensinam segurança antes de entrar na água."
+     ],
+     [
+      "Vento vindo da terra é bom para SUP?",
+      "Ele pode deixar a água perto da praia mais lisa, mas empurra a prancha para longe da areia. Iniciantes devem evitar SUP com vento forte vindo da terra."
+     ]
+    ]
+   },
+   "es": {
+    "title": "Surf, kitesurf y stand up paddle en Florianópolis para principiantes",
+    "summary": "Para empezar, toma una clase con instructor y deja que la escuela elija el lugar del día. El surf y el SUP requieren condiciones más tranquilas; el kitesurf necesita viento, pero no cualquier viento.",
+    "sections": [
+     {
+      "heading": "Surf: empieza con olas pequeñas",
+      "paragraphs": [
+       "La Barra Floripa Surf School, en Barra da Lagoa, da clases para principiantes y comienza la primera clase con instrucciones de seguridad. El instructor elige un tramo adecuado al nivel del alumno.",
+       "El viento que viene del mar tiende a desordenar la superficie. Un viento débil desde tierra suele dejar las olas más ordenadas, pero si es fuerte puede alejar a los principiantes de la playa. En tu primera clase, sigue la evaluación del instructor."
+      ]
+     },
+     {
+      "heading": "Kitesurf: el lugar cambia según el viento",
+      "paragraphs": [
+       "El kitesurf depende del viento para mover la cometa. La escuela Kiteclass informa que da clases en Praia da Daniela y en Lagoa da Conceição, además de la Reserva do Maciambu, en Palhoça, y elige el lugar según las mejores condiciones.",
+       "No arriendes equipo para intentarlo sin instrucción. Empieza con un instructor y pregunta qué hacer si el viento aumenta o cambia de dirección."
+      ]
+     },
+     {
+      "heading": "Stand up paddle: prefiere agua tranquila",
+      "paragraphs": [
+       "Floripa Stand Up Paddle ofrece paseos guiados para personas sin experiencia en el Canal da Barra, que une la Lagoa da Conceição con el mar, y el uso de chaleco salvavidas es obligatorio.",
+       "Para SUP, prefiere poco viento. La RNLI, el servicio británico de salvamento, advierte que el viento que sopla desde tierra hacia el mar puede llevar fácilmente tablas e inflables a aguas más profundas."
+      ]
+     },
+     {
+      "heading": "Cuándo no entrar al agua",
+      "paragraphs": [
+       "Posterga la actividad si hay bandera roja, tormenta, agua no apta para bañarse o si el instructor cancela la clase. Después de una lluvia intensa, sigue la orientación del IMA de evitar bañarse durante 24 a 48 horas.",
+       "Quédate cerca de un puesto de salvavidas y no pierdas de vista a los niños. Lee también sobre [corrientes de retorno y banderas](/blog/seguranca-nas-praias-correntes-e-bandeiras)."
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "¿Necesito saber surfear para tomar la primera clase?",
+      "No. Escuelas como Barra Floripa Surf School tienen grupos para principiantes y enseñan seguridad antes de entrar al agua."
+     ],
+     [
+      "¿El viento desde tierra es bueno para SUP?",
+      "Puede dejar más lisa el agua cerca de la playa, pero empuja la tabla lejos de la arena. Los principiantes deben evitar el SUP con viento fuerte desde tierra."
+     ]
+    ]
+   },
+   "en": {
+    "title": "Beginner surfing, kitesurfing and stand-up paddleboarding in Florianópolis",
+    "summary": "To start, take a lesson with an instructor and let the school choose the day's location. Surfing and SUP need calmer conditions; kitesurfing needs wind, but not just any wind.",
+    "sections": [
+     {
+      "heading": "Surfing: start with small waves",
+      "paragraphs": [
+       "Barra Floripa Surf School, at Barra da Lagoa, teaches beginners and starts the first lesson with safety instructions. The instructor chooses a stretch of beach suited to the student's level.",
+       "Wind from the sea tends to make the surface choppy. A light wind from land usually makes waves cleaner, but if it is strong it can carry beginners away from the beach. For your first lesson, follow your instructor's assessment."
+      ]
+     },
+     {
+      "heading": "Kitesurfing: the location changes with the wind",
+      "paragraphs": [
+       "Kitesurfing depends on wind to move the kite. The Kiteclass school says it gives lessons at Praia da Daniela and Lagoa da Conceição, as well as Reserva do Maciambu in Palhoça, and chooses the location according to the best conditions.",
+       "Do not rent equipment to try it on your own. Start with an instructor and ask what to do if the wind increases or changes direction."
+      ]
+     },
+     {
+      "heading": "Stand-up paddleboarding: prefer calm water",
+      "paragraphs": [
+       "Floripa Stand Up Paddle offers guided trips for people without experience on the Canal da Barra, which connects Lagoa da Conceição to the sea, and wearing a life jacket is mandatory.",
+       "For SUP, prefer light wind. The RNLI, the British lifesaving service, warns that wind blowing from land to sea can easily carry boards and inflatables into deeper water."
+      ]
+     },
+     {
+      "heading": "When not to enter the water",
+      "paragraphs": [
+       "Postpone the activity if there is a red flag, a storm, water unsuitable for swimming, or if the instructor cancels the lesson. After heavy rain, follow IMA's advice to avoid swimming for 24 to 48 hours.",
+       "Stay near a lifeguard station and keep children in sight. Also read about [rip currents and flags](/blog/seguranca-nas-praias-correntes-e-bandeiras)."
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "Do I need to know how to surf before my first lesson?",
+      "No. Schools such as Barra Floripa Surf School have beginner classes and teach safety before entering the water."
+     ],
+     [
+      "Is wind from land good for SUP?",
+      "It can make the water near the beach smoother, but it pushes the board away from shore. Beginners should avoid SUP in strong offshore winds."
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Серфинг, кайтсерфинг и сапбординг во Флорианополисе для начинающих",
+    "summary": "Для начала возьмите урок у инструктора и позвольте школе выбрать место на этот день. Для серфинга и сапбординга нужны более спокойные условия; кайтсерфингу нужен ветер, но не любой.",
+    "sections": [
+     {
+      "heading": "Серфинг: начните с небольших волн",
+      "paragraphs": [
+       "Barra Floripa Surf School на пляже Барра-да-Лагоа обучает начинающих и начинает первый урок с инструкций по безопасности. Инструктор выбирает участок, подходящий уровню ученика.",
+       "Ветер с моря обычно делает поверхность воды неровной. Слабый ветер с суши чаще делает волны более ровными, но сильный ветер может унести новичков от пляжа. На первом уроке следуйте оценке инструктора."
+      ]
+     },
+     {
+      "heading": "Кайтсерфинг: место зависит от ветра",
+      "paragraphs": [
+       "Кайтсерфингу нужен ветер, чтобы двигать кайт. Школа Kiteclass сообщает, что проводит занятия на пляже Даниэла и в лагуне Лагоа-да-Консейсан, а также в Reserva do Maciambu в Пальосе, и выбирает место по лучшим условиям.",
+       "Не арендуйте оборудование, чтобы попробовать самостоятельно. Начните с инструктором и спросите, что делать, если ветер усилится или изменит направление."
+      ]
+     },
+     {
+      "heading": "Сапбординг: выбирайте спокойную воду",
+      "paragraphs": [
+       "Floripa Stand Up Paddle проводит экскурсии с гидом для людей без опыта по каналу Канал-да-Барра, который соединяет лагуну Лагоа-да-Консейсан с морем; спасательный жилет обязателен.",
+       "Для сапбординга выбирайте слабый ветер. Британская спасательная служба RNLI предупреждает, что ветер с суши в сторону моря легко уносит доски и надувные изделия на глубину."
+      ]
+     },
+     {
+      "heading": "Когда не стоит заходить в воду",
+      "paragraphs": [
+       "Отложите занятие при красном флаге, грозе, непригодной для купания воде или если инструктор отменил урок. После сильного дождя следуйте рекомендации IMA и не купайтесь 24–48 часов.",
+       "Держитесь рядом с постом спасателей и не спускайте глаз с детей. Прочитайте также об [обратных течениях и флагах](/blog/seguranca-nas-praias-correntes-e-bandeiras)."
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "Нужно ли уметь серфить перед первым уроком?",
+      "Нет. Школы, такие как Barra Floripa Surf School, набирают группы начинающих и обучают безопасности до входа в воду."
+     ],
+     [
+      "Подходит ли ветер с суши для сапбординга?",
+      "Он может сделать воду у пляжа более гладкой, но уносит доску от берега. Начинающим следует избегать сапбординга при сильном ветре с суши."
+     ]
+    ]
+   }
+  }
+ },
+ "temp": {
+  "slug": "temperatura-agua-ar-florianopolis-estacoes",
+  "image": "campeche",
+  "sources": [
+   {
+    "name": "Open-Meteo Marine — dados históricos de temperatura do mar, 2023–2025",
+    "url": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.69&longitude=-48.45&daily=sea_surface_temperature_mean&start_date=2023-01-01&end_date=2025-12-31&timezone=America/Sao_Paulo&cell_selection=sea"
+   },
+   {
+    "name": "Open-Meteo — dados históricos de temperatura do ar, 2023–2025",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.6&longitude=-48.52&daily=temperature_2m_max,temperature_2m_min&start_date=2023-01-01&end_date=2025-12-31&timezone=America/Sao_Paulo"
+   },
+   {
+    "name": "NSC Total — medições do IMA sobre águas mais quentes (25/12/2026)",
+    "url": "https://www.nsctotal.com.br/turismo/com-poucos-banhistas-conheca-as-duas-praias-mais-quentes-de-sc"
+   },
+   {
+    "name": "G1 SC — recomendações da Prefeitura de Florianópolis sobre vento (23/01/2026)",
+    "url": "https://g1.globo.com/sc/santa-catarina/noticia/2026/01/23/praias-florianopolis-direcao-vento.ghtml"
+   }
+  ],
+  "related": [
+   "florianopolis-dias-nublados-e-de-chuva",
+   "surf-kite-sup-iniciantes-florianopolis",
+   "como-ler-o-vento-em-florianopolis"
+  ],
+  "t": {
+   "pt": {
+    "title": "Temperatura da água e do ar em Florianópolis em cada estação",
+    "summary": "O verão tem o ar e o mar mais quentes; o inverno é a época mais fria. Nos dados de 2023 a 2025, a temperatura média do mar em um ponto ao leste da ilha foi de 25,7 °C no verão e 18,5 °C no inverno.",
+    "sections": [
+     {
+      "heading": "Médias por estação",
+      "paragraphs": [
+       "Calculamos as médias com dados históricos da Open-Meteo de janeiro de 2023 a dezembro de 2025. O ar corresponde a um ponto no centro de Florianópolis; a água, a um ponto do mar a leste da ilha, perto do Campeche. São médias de modelo, não medições em cada praia.",
+       "Verão (dezembro a fevereiro): ar de 21,6 °C a 28,4 °C; mar 25,7 °C. Outono (março a maio): ar de 19,2 °C a 26,1 °C; mar 23,8 °C. Inverno (junho a agosto): ar de 13,8 °C a 21,0 °C; mar 18,5 °C. Primavera (setembro a novembro): ar de 17,5 °C a 23,7 °C; mar 20,6 °C. Para o ar, os valores são a média das mínimas e das máximas diárias."
+      ]
+     },
+     {
+      "heading": "Verão e outono",
+      "paragraphs": [
+       "No verão, o mar estava mais quente: fevereiro teve a maior média mensal, 26,8 °C. Em março, a média ainda era de 25,6 °C, e caiu para 22,4 °C em maio.",
+       "A temperatura varia entre praias. Em dezembro de 2026, por exemplo, medições do IMA divulgadas pela NSC Total mostraram média de cerca de 27 °C em Santo Antônio de Lisboa e Cacupé, no lado da ilha voltado para o continente."
+      ]
+     },
+     {
+      "heading": "Inverno e primavera",
+      "paragraphs": [
+       "Julho e agosto tiveram as menores médias do mar, 17,7 °C. Julho também teve a menor média das temperaturas mínimas do ar, 13,0 °C. Na primavera, a água foi esquentando aos poucos: 19,2 °C em setembro e 22,3 °C em novembro.",
+       "Quem pretende surfar ou remar no inverno pode perguntar à escola sobre roupa de borracha."
+      ]
+     },
+     {
+      "heading": "O que levar",
+      "paragraphs": [
+       "No verão, leve protetor solar, água e algo para fazer sombra. No inverno e nas estações de transição, leve um agasalho, principalmente se a previsão indicar vento sul, que costuma trazer sensação de frio.",
+       "Antes de viajar, veja a temperatura do dia na página de cada praia. Uma média de estação não substitui a previsão."
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "Qual é a época com a água mais quente em Florianópolis?",
+      "Nos dados de 2023 a 2025, o verão, com pico em fevereiro. O começo do outono, em março, ainda teve água relativamente quente."
+     ],
+     [
+      "Dá para entrar no mar no inverno?",
+      "Depende da sua tolerância ao frio. A média do mar no inverno foi de 18,5 °C nos dados analisados. Confira a previsão e as condições do dia."
+     ]
+    ]
+   },
+   "es": {
+    "title": "Temperatura del agua y del aire en Florianópolis en cada estación",
+    "summary": "El verano tiene el aire y el mar más cálidos; el invierno es la época más fría. En los datos de 2023 a 2025, la temperatura media del mar en un punto al este de la isla fue de 25,7 °C en verano y 18,5 °C en invierno.",
+    "sections": [
+     {
+      "heading": "Promedios por estación",
+      "paragraphs": [
+       "Calculamos los promedios con datos históricos de Open-Meteo de enero de 2023 a diciembre de 2025. El aire corresponde a un punto del centro de Florianópolis; el agua, a un punto del mar al este de la isla, cerca de Campeche. Son promedios de modelos, no mediciones en cada playa.",
+       "Verano (diciembre a febrero): aire de 21,6 °C a 28,4 °C; mar 25,7 °C. Otoño (marzo a mayo): aire de 19,2 °C a 26,1 °C; mar 23,8 °C. Invierno (junio a agosto): aire de 13,8 °C a 21,0 °C; mar 18,5 °C. Primavera (septiembre a noviembre): aire de 17,5 °C a 23,7 °C; mar 20,6 °C. Para el aire, los valores son el promedio de las mínimas y de las máximas diarias."
+      ]
+     },
+     {
+      "heading": "Verano y otoño",
+      "paragraphs": [
+       "En verano el mar estaba más cálido: febrero tuvo el mayor promedio mensual, 26,8 °C. En marzo el promedio todavía era de 25,6 °C, y bajó a 22,4 °C en mayo.",
+       "La temperatura varía entre playas. En diciembre de 2026, por ejemplo, mediciones del IMA difundidas por NSC Total mostraron un promedio cercano a 27 °C en Santo Antônio de Lisboa y Cacupé, en el lado de la isla frente al continente."
+      ]
+     },
+     {
+      "heading": "Invierno y primavera",
+      "paragraphs": [
+       "Julio y agosto tuvieron los promedios más bajos del mar, 17,7 °C. Julio también tuvo el menor promedio de temperaturas mínimas del aire, 13,0 °C. En primavera el agua se fue calentando poco a poco: 19,2 °C en septiembre y 22,3 °C en noviembre.",
+       "Si piensas surfear o remar en invierno, puedes preguntar en la escuela por trajes de neopreno."
+      ]
+     },
+     {
+      "heading": "Qué llevar",
+      "paragraphs": [
+       "En verano, lleva protector solar, agua y algo para hacer sombra. En invierno y en las estaciones de transición, lleva abrigo, sobre todo si el pronóstico indica viento sur, que suele traer sensación de frío.",
+       "Antes de viajar, mira la temperatura del día en la página de cada playa. Un promedio de estación no reemplaza el pronóstico."
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "¿En qué época está más cálida el agua en Florianópolis?",
+      "En los datos de 2023 a 2025, en verano, con un máximo en febrero. A comienzos del otoño, en marzo, el agua todavía estaba relativamente cálida."
+     ],
+     [
+      "¿Se puede entrar al mar en invierno?",
+      "Depende de tu tolerancia al frío. El promedio del mar en invierno fue de 18,5 °C en los datos analizados. Revisa el pronóstico y las condiciones del día."
+     ]
+    ]
+   },
+   "en": {
+    "title": "Water and air temperatures in Florianópolis by season",
+    "summary": "Summer has the warmest air and sea; winter is the coldest time. In data from 2023 to 2025, the average sea temperature at a point east of the island was 25.7 °C in summer and 18.5 °C in winter.",
+    "sections": [
+     {
+      "heading": "Averages by season",
+      "paragraphs": [
+       "We calculated the averages from Open-Meteo historical data from January 2023 to December 2025. Air data are for a point in central Florianópolis; water data are for a point at sea east of the island, near Campeche. These are model averages, not measurements at each beach.",
+       "Summer (December to February): air 21.6 °C to 28.4 °C; sea 25.7 °C. Autumn (March to May): air 19.2 °C to 26.1 °C; sea 23.8 °C. Winter (June to August): air 13.8 °C to 21.0 °C; sea 18.5 °C. Spring (September to November): air 17.5 °C to 23.7 °C; sea 20.6 °C. The air values are the averages of daily minimum and maximum temperatures."
+      ]
+     },
+     {
+      "heading": "Summer and autumn",
+      "paragraphs": [
+       "The sea was warmest in summer: February had the highest monthly average, 26.8 °C. In March the average was still 25.6 °C, falling to 22.4 °C in May.",
+       "Temperatures vary between beaches. In December 2026, for example, IMA measurements reported by NSC Total showed an average of about 27 °C at Santo Antônio de Lisboa and Cacupé, on the side of the island facing the mainland."
+      ]
+     },
+     {
+      "heading": "Winter and spring",
+      "paragraphs": [
+       "July and August had the lowest sea averages, 17.7 °C. July also had the lowest average minimum air temperature, 13.0 °C. In spring the water warmed gradually: 19.2 °C in September and 22.3 °C in November.",
+       "If you plan to surf or paddle in winter, ask the school about wetsuits."
+      ]
+     },
+     {
+      "heading": "What to bring",
+      "paragraphs": [
+       "In summer, bring sunscreen, water and something for shade. In winter and the transitional seasons, bring a warm layer, especially if the forecast shows a south wind, which often feels cold.",
+       "Before you go, check the day's temperature on each beach's page. A seasonal average does not replace the forecast."
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "When is the water warmest in Florianópolis?",
+      "In the 2023 to 2025 data, in summer, peaking in February. At the beginning of autumn, in March, the water was still relatively warm."
+     ],
+     [
+      "Can I swim in the sea in winter?",
+      "It depends on how well you tolerate cold. The average winter sea temperature was 18.5 °C in the data analyzed. Check the forecast and conditions on the day."
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Температура воды и воздуха во Флорианополисе по сезонам",
+    "summary": "Летом воздух и море самые тёплые, зима — самое холодное время. По данным за 2023–2025 годы, средняя температура моря в точке к востоку от острова составляла 25,7 °C летом и 18,5 °C зимой.",
+    "sections": [
+     {
+      "heading": "Средние значения по сезонам",
+      "paragraphs": [
+       "Мы рассчитали средние значения по историческим данным Open-Meteo с января 2023 по декабрь 2025 года. Данные о воздухе относятся к точке в центре Флорианополиса, о воде — к точке в море к востоку от острова, недалеко от Кампеши. Это средние значения моделей, а не измерения на каждом пляже.",
+       "Лето (декабрь — февраль): воздух от 21,6 °C до 28,4 °C; море 25,7 °C. Осень (март — май): воздух от 19,2 °C до 26,1 °C; море 23,8 °C. Зима (июнь — август): воздух от 13,8 °C до 21,0 °C; море 18,5 °C. Весна (сентябрь — ноябрь): воздух от 17,5 °C до 23,7 °C; море 20,6 °C. Для воздуха указаны средние суточные минимумы и максимумы."
+      ]
+     },
+     {
+      "heading": "Лето и осень",
+      "paragraphs": [
+       "Летом море было самым тёплым: самый высокий средний показатель за месяц был в феврале — 26,8 °C. В марте средняя температура ещё составляла 25,6 °C, а в мае снизилась до 22,4 °C.",
+       "Температура на разных пляжах отличается. Например, в декабре 2026 года измерения IMA, опубликованные NSC Total, показали в среднем около 27 °C в Санту-Антониу-ди-Лизбоа и Какупе, на стороне острова, обращённой к материку."
+      ]
+     },
+     {
+      "heading": "Зима и весна",
+      "paragraphs": [
+       "В июле и августе средняя температура моря была самой низкой — 17,7 °C. В июле также была самая низкая средняя минимальная температура воздуха — 13,0 °C. Весной вода постепенно теплела: 19,2 °C в сентябре и 22,3 °C в ноябре.",
+       "Если вы планируете заниматься серфингом или греблей зимой, спросите в школе о гидрокостюмах."
+      ]
+     },
+     {
+      "heading": "Что взять с собой",
+      "paragraphs": [
+       "Летом берите солнцезащитный крем, воду и что-нибудь для тени. Зимой и в переходные сезоны берите тёплую одежду, особенно если прогнозируется южный ветер, который часто приносит холод.",
+       "Перед поездкой посмотрите температуру дня на странице нужного пляжа. Среднее сезонное значение не заменяет прогноз."
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "Когда вода во Флорианополисе самая тёплая?",
+      "По данным за 2023–2025 годы — летом, с максимумом в феврале. В начале осени, в марте, вода ещё была относительно тёплой."
+     ],
+     [
+      "Можно ли купаться в море зимой?",
+      "Это зависит от того, как вы переносите холод. Средняя температура моря зимой в проанализированных данных составляла 18,5 °C. Проверьте прогноз и условия в этот день."
+     ]
+    ]
+   }
+  }
+ },
+ "ima": {
+  "slug": "como-ler-o-relatorio-do-ima",
+  "image": "campeche",
+  "sources": [
+   {
+    "name": "IMA/SC — relatório de balneabilidade da temporada 2026-2027 (04/12/2026)",
+    "url": "https://www.ima.sc.gov.br/ima-divulga-primeiro-relatorio-de-balneabilidade-da-temporada-2026-2027/"
+   },
+   {
+    "name": "IMA/SC — mapa de balneabilidade",
+    "url": "https://balneabilidade.ima.sc.gov.br/"
+   }
+  ],
+  "related": [
+   "florianopolis-dias-nublados-e-de-chuva",
+   "seguranca-nas-praias-correntes-e-bandeiras",
+   "onde-ir-em-florianopolis-conforme-o-vento"
+  ],
+  "t": {
+   "pt": {
+    "title": "Como ler o relatório do IMA e entender o que é praia imprópria",
+    "summary": "O IMA/SC classifica cada ponto de coleta como próprio ou impróprio para banho pela quantidade da bactéria Escherichia coli. Veja sempre o ponto exato onde você vai entrar e a data da coleta.",
+    "sections": [
+     {
+      "heading": "O que significam própria e imprópria",
+      "paragraphs": [
+       "Segundo o IMA, a água é própria quando, em 80% ou mais das amostras das últimas cinco semanas no mesmo local, há no máximo 800 Escherichia coli por 100 mililitros.",
+       "É imprópria quando mais de 20% dessas amostras passam de 800, ou quando a última coleta passa de 2.000 Escherichia coli por 100 mililitros. A regra segue a Resolução Conama nº 274/2000. Em um ponto impróprio, escolha outro lugar para nadar."
+      ]
+     },
+     {
+      "heading": "Um ponto impróprio não condena a praia inteira",
+      "paragraphs": [
+       "A classificação vale para o ponto onde a amostra foi coletada. Uma praia pode ter vários pontos com resultados diferentes. Por isso, o QualPraia mostra o número do ponto e a referência do local.",
+       "A condição também pode mudar de uma semana para outra: um ponto que costuma estar bom pode ficar impróprio e depois voltar a ficar próprio."
+      ]
+     },
+     {
+      "heading": "Por que olhar a data da coleta",
+      "paragraphs": [
+       "De outubro a março, o IMA monitora as praias semanalmente. De abril a setembro, a coleta e a divulgação são mensais. Os resultados aparecem no mapa do IMA e no aplicativo CBMSC Cidadão.",
+       "No mapa do IMA, toque na bandeirinha do ponto para ver a condição e a data da última coleta. O menu de histórico mostra coletas anteriores. Se choveu forte depois da coleta, leia [o que fazer em dias de chuva](/blog/florianopolis-dias-nublados-e-de-chuva)."
+      ]
+     },
+     {
+      "heading": "Como o QualPraia usa esse relatório",
+      "paragraphs": [
+       "O QualPraia só coloca no Top 5 pontos classificados como próprios pelo IMA, com no máximo um ponto por praia. Pontos impróprios continuam aparecendo na lista, identificados, mas não são recomendados.",
+       "A balneabilidade fala da contaminação da água. Ela não informa se há ondas grandes ou correntes de retorno. Para isso, veja as bandeiras dos guarda-vidas."
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "O que quer dizer praia imprópria?",
+      "Quer dizer que aquele ponto de coleta não atende aos critérios de qualidade da água para banho. Evite nadar ali e escolha um ponto próprio."
+     ],
+     [
+      "Água transparente é sempre própria para banho?",
+      "A classificação do IMA depende de análise de laboratório da bactéria Escherichia coli, e não apenas da aparência da água. Consulte sempre o relatório."
+     ]
+    ]
+   },
+   "es": {
+    "title": "Cómo leer el informe del IMA y entender qué es una playa no apta",
+    "summary": "El IMA/SC clasifica cada punto de muestreo como apto o no apto para bañarse según la cantidad de la bacteria Escherichia coli. Revisa siempre el punto exacto donde vas a entrar y la fecha de la muestra.",
+    "sections": [
+     {
+      "heading": "Qué significan apta y no apta",
+      "paragraphs": [
+       "Según el IMA, el agua es apta cuando, en el 80% o más de las muestras de las últimas cinco semanas en el mismo lugar, hay como máximo 800 Escherichia coli por 100 mililitros.",
+       "No es apta cuando más del 20% de esas muestras supera 800, o cuando la última muestra supera 2.000 Escherichia coli por 100 mililitros. La regla sigue la Resolución Conama n.º 274/2000. Si un punto no es apto, elige otro lugar para nadar."
+      ]
+     },
+     {
+      "heading": "Un punto no apto no significa que toda la playa lo sea",
+      "paragraphs": [
+       "La clasificación vale para el punto donde se tomó la muestra. Una playa puede tener varios puntos con resultados distintos. Por eso, QualPraia muestra el número del punto y la referencia del lugar.",
+       "La condición también puede cambiar de una semana a otra: un punto que suele estar bien puede quedar no apto y luego volver a estar apto."
+      ]
+     },
+     {
+      "heading": "Por qué mirar la fecha de la muestra",
+      "paragraphs": [
+       "De octubre a marzo, el IMA monitorea las playas cada semana. De abril a septiembre, el muestreo y la publicación son mensuales. Los resultados aparecen en el mapa del IMA y en la aplicación CBMSC Cidadão.",
+       "En el mapa del IMA, toca la bandera del punto para ver la condición y la fecha de la última muestra. El menú de historial muestra muestras anteriores. Si llovió fuerte después de la muestra, lee [qué hacer en días de lluvia](/blog/florianopolis-dias-nublados-e-de-chuva)."
+      ]
+     },
+     {
+      "heading": "Cómo usa QualPraia este informe",
+      "paragraphs": [
+       "QualPraia solo incluye en el Top 5 puntos clasificados como aptos por el IMA, con un máximo de un punto por playa. Los puntos no aptos siguen apareciendo en la lista, identificados, pero no se recomiendan.",
+       "La balneabilidad se refiere a la contaminación del agua. No informa si hay olas grandes o corrientes de retorno. Para eso, mira las banderas de los salvavidas."
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "¿Qué significa que una playa no sea apta?",
+      "Significa que ese punto de muestreo no cumple los criterios de calidad del agua para bañarse. Evita nadar allí y elige un punto apto."
+     ],
+     [
+      "¿El agua transparente siempre es apta para bañarse?",
+      "La clasificación del IMA depende de un análisis de laboratorio de la bacteria Escherichia coli, no solo de la apariencia del agua. Consulta siempre el informe."
+     ]
+    ]
+   },
+   "en": {
+    "title": "How to read the IMA report and what an unsuitable beach means",
+    "summary": "IMA/SC classifies each sampling point as suitable or unsuitable for swimming based on the amount of Escherichia coli bacteria. Always check the exact point where you will enter and the sample date.",
+    "sections": [
+     {
+      "heading": "What suitable and unsuitable mean",
+      "paragraphs": [
+       "According to IMA, water is suitable when 80% or more of the samples from the last five weeks at the same location contain no more than 800 Escherichia coli per 100 milliliters.",
+       "It is unsuitable when more than 20% of those samples exceed 800, or when the latest sample exceeds 2,000 Escherichia coli per 100 milliliters. This follows Conama Resolution No. 274/2000. If a point is unsuitable, choose another place to swim."
+      ]
+     },
+     {
+      "heading": "One unsuitable point does not mean the whole beach is unsuitable",
+      "paragraphs": [
+       "The classification applies to the point where the sample was collected. A beach can have several points with different results. That is why QualPraia shows the point number and a local reference.",
+       "Conditions can also change from week to week: a point that is usually good can become unsuitable and later become suitable again."
+      ]
+     },
+     {
+      "heading": "Why check the sample date",
+      "paragraphs": [
+       "From October to March, IMA monitors beaches weekly. From April to September, sampling and publication are monthly. Results appear on the IMA map and in the CBMSC Cidadão app.",
+       "On the IMA map, tap the point's flag to see its status and the date of the latest sample. The history menu shows previous samples. If it rained heavily after sampling, read [what to do on rainy days](/blog/florianopolis-dias-nublados-e-de-chuva)."
+      ]
+     },
+     {
+      "heading": "How QualPraia uses this report",
+      "paragraphs": [
+       "QualPraia only includes points classified as suitable by IMA in the Top 5, with at most one point per beach. Unsuitable points still appear in the list, clearly marked, but are not recommended.",
+       "Bathing water quality refers to water contamination. It does not tell you whether there are large waves or rip currents. For that, check the lifeguard flags."
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "What does an unsuitable beach mean?",
+      "It means that sampling point does not meet the water quality criteria for swimming. Avoid swimming there and choose a suitable point."
+     ],
+     [
+      "Is clear water always suitable for swimming?",
+      "IMA's classification depends on a laboratory analysis for Escherichia coli bacteria, not just on how the water looks. Always check the report."
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Как читать отчёт IMA и что значит непригодный для купания пляж",
+    "summary": "IMA/SC определяет, пригодна ли каждая точка отбора проб для купания, по количеству бактерий Escherichia coli. Всегда проверяйте именно ту точку, где собираетесь заходить в воду, и дату пробы.",
+    "sections": [
+     {
+      "heading": "Что означают «пригодно» и «непригодно»",
+      "paragraphs": [
+       "По данным IMA, вода пригодна, если в 80% или более проб за последние пять недель в одном и том же месте содержится не более 800 Escherichia coli на 100 миллилитров.",
+       "Вода непригодна, если более чем в 20% этих проб показатель превышает 800 или если в последней пробе более 2000 Escherichia coli на 100 миллилитров. Это правило соответствует резолюции Conama № 274/2000. Если точка непригодна, выберите другое место для купания."
+      ]
+     },
+     {
+      "heading": "Одна непригодная точка не означает, что непригоден весь пляж",
+      "paragraphs": [
+       "Классификация относится к точке, где была взята проба. На одном пляже может быть несколько точек с разными результатами. Поэтому QualPraia показывает номер точки и ориентир на местности.",
+       "Состояние воды может меняться от недели к неделе: обычно хорошая точка может стать непригодной, а затем снова стать пригодной."
+      ]
+     },
+     {
+      "heading": "Зачем смотреть дату пробы",
+      "paragraphs": [
+       "С октября по март IMA проверяет пляжи еженедельно. С апреля по сентябрь отбор проб и публикация проходят ежемесячно. Результаты публикуются на карте IMA и в приложении CBMSC Cidadão.",
+       "На карте IMA нажмите на флажок точки, чтобы увидеть состояние воды и дату последней пробы. В меню истории показаны предыдущие пробы. Если после отбора пробы прошёл сильный дождь, прочитайте, [что делать в дождливые дни](/blog/florianopolis-dias-nublados-e-de-chuva)."
+      ]
+     },
+     {
+      "heading": "Как QualPraia использует этот отчёт",
+      "paragraphs": [
+       "QualPraia включает в топ-5 только точки, которые IMA признал пригодными, не более одной точки на пляж. Непригодные точки остаются в списке с соответствующей отметкой, но не рекомендуются.",
+       "Пригодность воды для купания связана с её загрязнением. Она не показывает, есть ли большие волны или обратные течения. Для этого смотрите на флаги спасателей."
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "Что значит непригодный пляж?",
+      "Это значит, что данная точка не соответствует критериям качества воды для купания. Не купайтесь там и выберите пригодную точку."
+     ],
+     [
+      "Всегда ли прозрачная вода пригодна для купания?",
+      "Классификация IMA основана на лабораторном анализе на бактерии Escherichia coli, а не только на внешнем виде воды. Всегда проверяйте отчёт."
+     ]
+    ]
+   }
+  }
+ },
+ "safety": {
+  "slug": "seguranca-nas-praias-correntes-e-bandeiras",
+  "image": "dunas",
+  "sources": [
+   {
+    "name": "Corpo de Bombeiros Militar de Santa Catarina — dicas de prevenção: praia",
+    "url": "https://www.cbm.sc.gov.br/index.php/dicas-de-prevencao/praia"
+   },
+   {
+    "name": "SCTODODIA — significado das bandeiras segundo o CBMSC (22/12/2025)",
+    "url": "https://sctd.com.br/geral/saiba-o-que-significam-as-bandeiras-nas-praias/"
+   },
+   {
+    "name": "IMA/SC — relatório de balneabilidade da temporada 2026-2027 (04/12/2026)",
+    "url": "https://www.ima.sc.gov.br/ima-divulga-primeiro-relatorio-de-balneabilidade-da-temporada-2026-2027/"
+   }
+  ],
+  "related": [
+   "surf-kite-sup-iniciantes-florianopolis",
+   "como-ler-o-relatorio-do-ima",
+   "como-ler-o-vento-em-florianopolis"
+  ],
+  "t": {
+   "pt": {
+    "title": "Segurança nas praias de Florianópolis: correntes de retorno e bandeiras",
+    "summary": "Nade perto de um posto de guarda-vidas, respeite as bandeiras e, se for levado por uma corrente de retorno, não nade contra ela. Em emergência, ligue 193.",
+    "sections": [
+     {
+      "heading": "O que é uma corrente de retorno",
+      "paragraphs": [
+       "É um fluxo de água que volta da praia para o mar e pode levar uma pessoa para longe em poucos segundos. O Corpo de Bombeiros Militar de Santa Catarina (CBMSC) informa que essas correntes são responsáveis por mais de 90% dos afogamentos em água salgada.",
+       "Em praias vigiadas, os guarda-vidas marcam a corrente com duas bandeiras vermelhas na areia. Onde não há vigilância, um sinal possível é um trecho em que as ondas não quebram e a água parece mais escura."
+      ]
+     },
+     {
+      "heading": "O que fazer se a corrente levar você",
+      "paragraphs": [
+       "Se você sabe nadar, nade para o lado. Depois de sair da corrente, volte em direção à praia. Não tente nadar contra a corrente, porque isso cansa muito rápido.",
+       "Se você não sabe nadar, mantenha a calma, faça sinais para os guarda-vidas ou outras pessoas e tente boiar até chegar ajuda. A corrente tem um fim."
+      ]
+     },
+     {
+      "heading": "Como entender as bandeiras",
+      "paragraphs": [
+       "De acordo com explicações do CBMSC publicadas em dezembro de 2025: verde indica baixo risco; amarela pede atenção, com risco moderado; vermelha indica alto risco, e a recomendação é não entrar no mar.",
+       "A bandeira lilás indica presença de águas-vivas acima do normal, e a preta é usada em situações específicas, como áreas impróprias ou de risco extremo. Pode haver bandeiras vermelhas na areia mesmo quando o posto está com bandeira amarela."
+      ]
+     },
+     {
+      "heading": "Antes de entrar na água",
+      "paragraphs": [
+       "O CBMSC recomenda nadar a até 200 metros de um posto de guarda-vidas. Não perca crianças de vista, não ande sobre costões e não entre na água depois de beber álcool.",
+       "Se alguém estiver se afogando, não tente salvar sem preparo: jogue algo que flutue e chame os guarda-vidas ou o 193. O aplicativo CBMSC Cidadão mostra as bandeiras dos postos ativos e a balneabilidade."
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "Bandeira verde significa que a água está própria para banho?",
+      "Não necessariamente. As bandeiras dos guarda-vidas indicam as condições do mar e o risco de afogamento. A qualidade da água é informada separadamente pelo IMA."
+     ],
+     [
+      "O que fazer ao ver duas bandeiras vermelhas na areia?",
+      "Não entre na água entre elas. Elas marcam uma corrente de retorno."
+     ]
+    ]
+   },
+   "es": {
+    "title": "Seguridad en las playas de Florianópolis: corrientes de retorno y banderas",
+    "summary": "Nada cerca de un puesto de salvavidas, respeta las banderas y, si te lleva una corriente de retorno, no nades contra ella. En una emergencia, llama al 193.",
+    "sections": [
+     {
+      "heading": "Qué es una corriente de retorno",
+      "paragraphs": [
+       "Es un flujo de agua que vuelve desde la playa hacia el mar y puede alejar a una persona en pocos segundos. El Cuerpo de Bomberos Militar de Santa Catarina (CBMSC) informa que estas corrientes son responsables de más del 90% de los ahogamientos en agua salada.",
+       "En playas vigiladas, los salvavidas marcan la corriente con dos banderas rojas en la arena. Donde no hay vigilancia, una posible señal es un tramo donde las olas no rompen y el agua parece más oscura."
+      ]
+     },
+     {
+      "heading": "Qué hacer si te lleva la corriente",
+      "paragraphs": [
+       "Si sabes nadar, nada hacia un lado. Después de salir de la corriente, vuelve hacia la playa. No intentes nadar contra la corriente, porque cansa muy rápido.",
+       "Si no sabes nadar, mantén la calma, haz señales a los salvavidas u otras personas e intenta flotar hasta que llegue ayuda. La corriente tiene un final."
+      ]
+     },
+     {
+      "heading": "Cómo entender las banderas",
+      "paragraphs": [
+       "Según explicaciones del CBMSC publicadas en diciembre de 2025: verde indica bajo riesgo; amarilla pide atención, con riesgo moderado; roja indica alto riesgo, y la recomendación es no entrar al mar.",
+       "La bandera lila indica presencia de medusas por sobre lo normal, y la negra se usa en situaciones específicas, como áreas no aptas o de riesgo extremo. Puede haber banderas rojas en la arena aunque el puesto tenga bandera amarilla."
+      ]
+     },
+     {
+      "heading": "Antes de entrar al agua",
+      "paragraphs": [
+       "El CBMSC recomienda nadar a menos de 200 metros de un puesto de salvavidas. No pierdas de vista a los niños, no camines sobre las rocas de la costa y no entres al agua después de beber alcohol.",
+       "Si alguien se está ahogando, no intentes salvarlo sin preparación: lánzale algo que flote y llama a los salvavidas o al 193. La aplicación CBMSC Cidadão muestra las banderas de los puestos activos y la calidad del agua."
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "¿La bandera verde significa que el agua está apta para bañarse?",
+      "No necesariamente. Las banderas de los salvavidas indican las condiciones del mar y el riesgo de ahogamiento. La calidad del agua la informa por separado el IMA."
+     ],
+     [
+      "¿Qué hago si veo dos banderas rojas en la arena?",
+      "No entres al agua entre ellas. Marcan una corriente de retorno."
+     ]
+    ]
+   },
+   "en": {
+    "title": "Safety on Florianópolis beaches: rip currents and lifeguard flags",
+    "summary": "Swim near a lifeguard station, respect the flags and, if a rip current carries you out, do not swim against it. In an emergency, call 193.",
+    "sections": [
+     {
+      "heading": "What is a rip current",
+      "paragraphs": [
+       "It is a flow of water returning from the beach to the sea that can carry a person away within seconds. The Santa Catarina Military Fire Department (CBMSC) reports that these currents are responsible for more than 90% of drownings in salt water.",
+       "On patrolled beaches, lifeguards mark the current with two red flags on the sand. Where there is no patrol, a possible sign is a stretch where waves do not break and the water looks darker."
+      ]
+     },
+     {
+      "heading": "What to do if a current carries you",
+      "paragraphs": [
+       "If you can swim, swim sideways. Once out of the current, head back toward the beach. Do not try to swim against the current, because it exhausts you very quickly.",
+       "If you cannot swim, stay calm, signal to lifeguards or other people and try to float until help arrives. The current does come to an end."
+      ]
+     },
+     {
+      "heading": "How to understand the flags",
+      "paragraphs": [
+       "According to explanations by CBMSC published in December 2025: green means low risk; yellow calls for caution, with moderate risk; red means high risk, and the advice is not to enter the sea.",
+       "A lilac flag indicates an above-normal presence of jellyfish, and black is used in specific situations, such as unsuitable areas or extreme risk. There may be red flags on the sand even when the station has a yellow flag."
+      ]
+     },
+     {
+      "heading": "Before entering the water",
+      "paragraphs": [
+       "CBMSC recommends swimming within 200 meters of a lifeguard station. Keep children in sight, do not walk on rocky shores and do not enter the water after drinking alcohol.",
+       "If someone is drowning, do not attempt a rescue without training: throw them something that floats and call the lifeguards or 193. The CBMSC Cidadão app shows the flags at active stations and water quality."
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "Does a green flag mean the water is suitable for swimming?",
+      "Not necessarily. Lifeguard flags indicate sea conditions and drowning risk. Water quality is reported separately by IMA."
+     ],
+     [
+      "What should I do if I see two red flags on the sand?",
+      "Do not enter the water between them. They mark a rip current."
+     ]
+    ]
+   },
+   "ru": {
+    "title": "Безопасность на пляжах Флорианополиса: обратные течения и флаги",
+    "summary": "Купайтесь рядом с постом спасателей, соблюдайте сигналы флагов и, если вас подхватило обратное течение, не плывите против него. В экстренной ситуации звоните 193.",
+    "sections": [
+     {
+      "heading": "Что такое обратное течение",
+      "paragraphs": [
+       "Это поток воды, возвращающийся от пляжа в море, который за несколько секунд может унести человека от берега. Военная пожарная служба Санта-Катарины (CBMSC) сообщает, что на такие течения приходится более 90% случаев утопления в солёной воде.",
+       "На охраняемых пляжах спасатели обозначают течение двумя красными флагами на песке. Там, где нет наблюдения, возможным признаком служит участок, где не разбиваются волны и вода кажется темнее."
+      ]
+     },
+     {
+      "heading": "Что делать, если вас уносит течение",
+      "paragraphs": [
+       "Если вы умеете плавать, плывите в сторону. Выбравшись из течения, возвращайтесь к пляжу. Не пытайтесь плыть против течения: это очень быстро лишает сил.",
+       "Если вы не умеете плавать, сохраняйте спокойствие, подавайте сигналы спасателям или другим людям и старайтесь держаться на воде до прибытия помощи. У течения есть конец."
+      ]
+     },
+     {
+      "heading": "Как понимать флаги",
+      "paragraphs": [
+       "Согласно разъяснениям CBMSC, опубликованным в декабре 2025 года: зелёный означает низкий риск; жёлтый призывает к осторожности при умеренном риске; красный означает высокий риск, и в море заходить не рекомендуется.",
+       "Сиреневый флаг указывает на повышенное количество медуз, а чёрный используется в особых ситуациях, например на непригодных или крайне опасных участках. На песке могут стоять красные флаги, даже если на посту жёлтый флаг."
+      ]
+     },
+     {
+      "heading": "Перед входом в воду",
+      "paragraphs": [
+       "CBMSC рекомендует купаться не дальше 200 метров от поста спасателей. Не спускайте глаз с детей, не ходите по прибрежным скалам и не заходите в воду после употребления алкоголя.",
+       "Если кто-то тонет, не пытайтесь спасать его без подготовки: бросьте плавающий предмет и позовите спасателей или позвоните 193. Приложение CBMSC Cidadão показывает флаги действующих постов и качество воды."
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "Означает ли зелёный флаг, что вода пригодна для купания?",
+      "Не обязательно. Флаги спасателей показывают состояние моря и риск утопления. О качестве воды отдельно сообщает IMA."
+     ],
+     [
+      "Что делать, если на песке стоят два красных флага?",
+      "Не заходите в воду между ними. Они обозначают обратное течение."
+     ]
+    ]
+   }
+  }
+ }
+}

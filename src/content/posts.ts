@@ -1,4 +1,5 @@
 import type { Locale } from "@/messages";
+import guides from "./guides.json";
 
 export interface PostImage {
   src: string;
@@ -17,6 +18,10 @@ export interface InlinePostImage extends PostImage {
 
 /** Coleção de conteúdo editorial simples (sem banco). Itens marcados sample=true são exemplos. */
 export interface Post {
+  updated?: string;
+  sources?: { name: string; url: string }[];
+  related?: string[];
+  guide?: Record<Locale, { sections: { heading: string; paragraphs: string[] }[]; faq: string[][] }>;
   slug: string;
   kind: "blog" | "reco";
   date: string;
@@ -27,7 +32,7 @@ export interface Post {
   t: Record<Locale, { title: string; summary: string; body: string[] }>;
 }
 
-export const posts: Post[] = [
+const basePosts: Post[] = [
   {
     slug: "como-ler-o-relatorio-do-ima",
     kind: "blog",
@@ -222,3 +227,43 @@ export const posts: Post[] = [
     },
   },
 ];
+
+const imageByFile = (file: string): PostImage => {
+  for (const p of basePosts) {
+    for (const img of [p.image, ...(p.inlineImages ?? [])]) {
+      if (img.src === "/images/blog/" + file) return img;
+    }
+  }
+  throw new Error("Imagem não encontrada: " + file);
+};
+const guideImages: Record<string, PostImage> = {
+  dunas: imageByFile("dunas-joaquina-floripa.webp"),
+  jurere: imageByFile("praia-jurere-forte-floripa.webp"),
+  mercado: imageByFile("mercado-publico-floripa.webp"),
+  lagoa: imageByFile("lagoa-da-conceicao-floripa.webp"),
+  campeche: imageByFile("praia-campeche-floripa.webp"),
+};
+
+const guidePosts: Post[] = Object.values(guides).map((g) => {
+  const existing = basePosts.find((p) => p.slug === g.slug);
+  const tr = (l: Locale) => ({ title: g.t[l].title, summary: g.t[l].summary, body: g.t[l].sections.flatMap((s) => s.paragraphs) });
+  return {
+    slug: g.slug,
+    kind: "blog" as const,
+    date: existing?.date ?? "2026-12-28",
+    updated: "2026-12-28",
+    sample: false,
+    image: existing?.image ?? guideImages[g.image],
+    sources: g.sources,
+    related: g.related,
+    guide: {
+      pt: { sections: g.t.pt.sections, faq: g.t.pt.faq },
+      es: { sections: g.t.es.sections, faq: g.t.es.faq },
+      en: { sections: g.t.en.sections, faq: g.t.en.faq },
+      ru: { sections: g.t.ru.sections, faq: g.t.ru.faq },
+    },
+    t: { pt: tr("pt"), es: tr("es"), en: tr("en"), ru: tr("ru") },
+  };
+});
+
+export const posts: Post[] = [...guidePosts, ...basePosts.filter((p) => !guidePosts.some((g) => g.slug === p.slug))];

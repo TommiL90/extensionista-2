@@ -16,6 +16,8 @@ import { Directions } from "@/components/directions";
 import { formatDistance } from "@/lib/geo";
 import { fill, plural } from "@/lib/format";
 import { FreshnessBar } from "@/components/freshness-bar";
+import { GuideLinks } from "@/components/guide-links";
+import { GUIDE } from "@/lib/guides";
 import { Conditions, HowToRead, WindMapLegend } from "@/components/conditions";
 import { conditionsFor, windFlow } from "@/server/explain";
 import { JsonLd } from "@/components/json-ld";
@@ -470,6 +472,21 @@ export default async function PointPage({ params }: P) {
               </div>
             </section>
           )}
+
+          <GuideLinks
+            locale={locale}
+            title={m.tourist.pointGuides}
+            slugs={[
+              ...(isPropria ? [] : [GUIDE.ima]),
+              ...(r.day && (r.day.precip_sum >= 2 || r.day.precip_prob_max >= 70 || r.day.cloud_mean >= 80) ? [GUIDE.rain] : []),
+              GUIDE.wind,
+              GUIDE.where,
+              ...(isPropria ? [GUIDE.ima] : []),
+              GUIDE.safety,
+              GUIDE.temp,
+              ...(sports.length ? [GUIDE.sports] : []),
+            ]}
+          />
 
           {/* E. Visual Score Breakdown */}
           <section aria-labelledby="why" className="space-y-3 rounded-2xl bg-card p-4 card-elevated">

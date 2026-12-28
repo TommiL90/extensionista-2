@@ -243,13 +243,22 @@ export default async function Home({ params }: LocaleParams) {
       {/* Editorial Guides with Real Floripa Photography */}
       <section aria-labelledby="editorial" className="space-y-3">
         <h2 id="editorial" className="text-lg font-extrabold sm:text-xl">
-          {m.blogTitle} · {m.nav.reco}
+          {m.tourist.guides}
         </h2>
         <div className="grid gap-4 md:grid-cols-3">
           {posts.slice(0, 3).map((p) => (
             <EditorialCard key={p.slug} post={p} locale={locale} m={m} />
           ))}
         </div>
+        <ul className="grid gap-x-4 sm:grid-cols-2">
+          {posts.slice(3).filter((p) => p.kind === "blog").map((p) => (
+            <li key={p.slug}>
+              <Link href={"/blog/" + p.slug} locale={locale} className="flex min-h-11 items-center py-1 text-sm font-semibold text-primary underline-offset-2 hover:underline">
+                {p.t[locale].title}
+              </Link>
+            </li>
+          ))}
+        </ul>
         <Link href="/blog" locale={locale} className="inline-flex min-h-11 items-center font-semibold text-primary underline">{m.tourist.allGuides}</Link>
       </section>
 
