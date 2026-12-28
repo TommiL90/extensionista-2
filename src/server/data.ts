@@ -8,7 +8,7 @@ import trafficJson from "../../data/traffic-peaks.json";
 import { rankDay } from "./ranking";
 import { computeFreshness, marineIsStale, todayInFloripa } from "./freshness";
 import { isLagoon, shoreBearing } from "./shore";
-import type { ScoreContext } from "./score";
+import { waveKnown, type ScoreContext } from "./score";
 import { collectionRange, isSingleDate, type CollectionRange } from "./collection";
 import type { ImaSnapshot, MarineSnapshot, PipelineStatus, Point, WeatherSnapshot } from "@/lib/types";
 import { fmt, type Messages } from "@/messages";
@@ -44,8 +44,19 @@ export function usableMarine(pointId: number, date: string) {
   return d && d.wave_available !== false ? d : null;
 }
 
+const marineDays = new Set(
+  points.filter((p) => !isLagoon(p)).flatMap((p) =>
+    (marineIndex.get(p.point_id)?.days ?? []).filter((d) => waveKnown(d)).map((d) => d.date),
+  ),
+);
+
 export function scoreContext(p: Point, date: string): ScoreContext {
-  return { shoreBearing: shoreBearing(p), sea: usableMarine(p.point_id, date), lagoon: isLagoon(p) };
+  return {
+    shoreBearing: shoreBearing(p),
+    sea: usableMarine(p.point_id, date),
+    lagoon: isLagoon(p),
+    marineDegraded: marineStale() || !marineDays.has(date),
+  };
 }
 
 export function getRanking(date = rankingDate()) {

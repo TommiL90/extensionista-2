@@ -40,6 +40,8 @@ export interface ScoreContext {
   shoreBearing?: number | null;
   sea?: SeaInput;
   lagoon?: boolean;
+  /** Previsão marinha indisponível: lagoas e praias recebem o mesmo componente neutro. */
+  marineDegraded?: boolean;
 }
 
 /**
@@ -99,7 +101,7 @@ export function comfortScore(day: DayWeather, eColi: number | null, history: (nu
   const water = waterSubscore(eColi, history);
   const wind = windSubscore(day, ctx.shoreBearing);
   // Nas lagoas o modelo marinho devolve ondas do oceano vizinho; usa-se o vento local como aproximação.
-  const waves = ctx.lagoon ? wind : waveSubscore(ctx.sea);
+  const waves = ctx.marineDegraded ? MISSING_WAVE_COMPONENT : ctx.lagoon ? wind : waveSubscore(ctx.sea);
   const rain = rainSubscore(day);
   const temp = tempSubscore(day);
   const sky = skySubscore(day);

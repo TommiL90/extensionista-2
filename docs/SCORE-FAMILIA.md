@@ -46,7 +46,7 @@ Vento médio e rajadas são multiplicados por `1 + 0,25 × cos θ` (cos θ ≥ 0
 
 Se a API marinha falhar (rede, timeout, resposta inválida ou nenhuma onda), o pipeline mantém o último snapshot em disco e registra `status.marine.ok = false`. O restante da atualização continua.
 
-No site, se a atualização marinha falhou ou tem mais de 20 horas, as ondas antigas não são exibidas nem usadas. O mesmo vale para um ponto ou dia sem altura de onda: o pipeline marca `wave_available = false` em vez de interpretar a ausência como mar calmo. Nesses casos, o componente de ondas recebe 50 (neutro), e uma falha geral mostra aviso na barra de atualização. O ranking continua apenas com pontos próprios. Se o clima falhar, mantém-se o comportamento anterior.
+No site, se a atualização marinha falhou ou tem mais de 20 horas, as ondas antigas não são exibidas nem usadas. O mesmo vale para um ponto ou dia sem altura de onda: o pipeline marca `wave_available = false` em vez de interpretar a ausência como mar calmo. Nesses casos, o componente de ondas recebe 50 (neutro), e uma falha geral mostra aviso na barra de atualização. Quando a previsão marinha falha, está desatualizada ou não há ondas em nenhuma praia naquele dia, as lagoas também recebem 50 no componente de ondas. Com previsão marinha válida, as lagoas continuam usando a nota do vento local. O ranking continua apenas com pontos próprios. Se o clima falhar, mantém-se o comportamento anterior.
 
 ## Grades
 
