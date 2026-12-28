@@ -16,7 +16,7 @@ export default async function Index({ params }: LocaleParams) {
         {posts
           .filter((p) => p.kind === "blog")
           .map((p) => (
-            <EditorialCard key={p.slug} post={p} locale={locale} m={m} />
+            <EditorialCard key={p.slug} post={p} locale={locale} m={m} headingAs="h2" />
           ))}
       </div>
     </div>

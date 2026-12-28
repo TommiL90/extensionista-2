@@ -53,10 +53,12 @@ export function EditorialCard({
   post,
   locale,
   m,
+  headingAs: Heading = "h3",
 }: {
   post: Post;
   locale: Locale;
   m: Messages;
+  headingAs?: "h2" | "h3";
 }) {
   const href = "/" + (post.kind === "blog" ? "blog" : "recomendacoes") + "/" + post.slug;
   const sectionLabel = post.kind === "blog" ? m.nav.blog : m.nav.reco;
@@ -82,11 +84,11 @@ export function EditorialCard({
             {sectionLabel}
             {post.sample ? ` · ${m.sample}` : ""}
           </p>
-          <h3 className="text-base font-extrabold leading-snug text-foreground">
+          <Heading className="text-base font-extrabold leading-snug text-foreground">
             <Link href={href} locale={locale} className="card-link after:absolute after:inset-0">
               {post.t[locale].title}
             </Link>
-          </h3>
+          </Heading>
           <p className="text-sm leading-relaxed text-muted-foreground">{post.t[locale].summary}</p>
         </div>
         <p className="text-xs text-muted-foreground tabular-nums">

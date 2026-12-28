@@ -69,7 +69,7 @@ export function WindMapLegend({ t, locale }: { t: TouristMessages; locale: Local
         <span>{t.mapLegend}</span>
       </p>
       <details>
-        <summary className="flex min-h-11 cursor-pointer items-center font-semibold text-primary">{t.mapTitle}</summary>
+        <summary className="min-h-11 cursor-pointer py-3 font-semibold text-primary">{t.mapTitle}</summary>
         <p className="pb-1 text-muted-foreground">{t.mapExplain}</p>
       </details>
       <Link href={"/blog/" + GUIDE.wind} locale={locale} className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-primary underline">

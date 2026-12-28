@@ -99,9 +99,9 @@ export default async function PostPage({ params }: P) {
         ]}
       />
       <nav aria-label={m.ux.breadcrumb} className="flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
-        <Link className="inline-flex min-h-11 items-center underline" href="/" locale={locale}>{m.tourist.home}</Link>
+        <Link className="inline-flex min-h-11 min-w-11 items-center underline" href="/" locale={locale}>{m.tourist.home}</Link>
         <span aria-hidden="true">/</span>
-        <Link className="inline-flex min-h-11 items-center underline" href="/blog" locale={locale}>{m.blogTitle}</Link>
+        <Link className="inline-flex min-h-11 min-w-11 items-center underline" href="/blog" locale={locale}>{m.blogTitle}</Link>
       </nav>
       <header className="space-y-2">
         <p className="text-sm font-semibold text-primary">
@@ -176,7 +176,7 @@ export default async function PostPage({ params }: P) {
           <ul className="list-disc space-y-1 pl-5">
             {p.sources.map((s) => (
               <li key={s.url} className="break-words">
-                <a href={s.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{s.name}</a>
+                <a href={s.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center py-2 underline underline-offset-2">{s.name}</a>
               </li>
             ))}
           </ul>
