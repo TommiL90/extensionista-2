@@ -38,7 +38,7 @@ export function EditorialFigure({
             href={image.sourceUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="underline hover:text-foreground"
+            className="touch-inline underline hover:text-foreground"
           >
             {image.credit} · {image.license === "Domínio público" ? publicDomainLabel : image.license}
           </a>

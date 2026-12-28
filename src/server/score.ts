@@ -103,12 +103,18 @@ export function skySubscore(d: Pick<DayWeather, "cloud_mean" | "uv_max">): numbe
 
 export interface ScoreBreakdown { total: number; water: number; waves: number; wind: number; rain: number; temp: number; sky: number }
 
+// Nas lagoas o modelo marinho devolve ondas do oceano vizinho; usa-se o vento local como aproximação.
+function waveComponent(ctx: ScoreContext, wind: number): number {
+  if (ctx.marineDegraded) return MISSING_WAVE_COMPONENT;
+  if (ctx.lagoon) return wind;
+  return waveSubscore(ctx.sea);
+}
+
 /** Score inteiro 0–100. Arredondado para não desempatar com decimais fictícios da grade. */
 export function comfortScore(day: DayWeather, eColi: number | null, history: (number | null)[], ctx: ScoreContext = {}): ScoreBreakdown {
   const water = waterSubscore(eColi, history);
   const wind = windSubscore(day, ctx.shoreBearing);
-  // Nas lagoas o modelo marinho devolve ondas do oceano vizinho; usa-se o vento local como aproximação.
-  const waves = ctx.marineDegraded ? MISSING_WAVE_COMPONENT : ctx.lagoon ? wind : waveSubscore(ctx.sea);
+  const waves = waveComponent(ctx, wind);
   const rain = rainSubscore(day);
   const temp = tempSubscore(day);
   const sky = skySubscore(day);
