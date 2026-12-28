@@ -1,3 +1,4 @@
+import { InstallApp } from "@/components/install-app";
 import { pageMetadata, resolveLocale, type LocaleParams } from "@/lib/page";
 
 export async function generateMetadata({ params }: LocaleParams) {
@@ -10,7 +11,7 @@ export default async function Instalar({ params }: LocaleParams) {
   return (
     <div className="max-w-prose space-y-4">
       <h1 className="text-3xl font-extrabold">{m.installTitle}</h1>
-      <ol className="list-decimal space-y-2 pl-5"><li>{m.installIos}</li><li>{m.installAndroid}</li><li>{m.installDesktop}</li></ol>
+      <InstallApp labels={{ ios: m.installIos, android: m.installAndroid, desktop: m.installDesktop, button: m.ux.installButton, current: m.ux.installCurrent, installed: m.ux.installed }} />
       <p>{m.installOffline}</p>
     </div>
   );

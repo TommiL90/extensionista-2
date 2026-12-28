@@ -1,7 +1,7 @@
 // QualPraia service worker: app shell + último snapshot de dados para uso offline.
 // Só cacheia respostas same-origin, "basic", 200, de páginas, /data/*.json e estáticos.
 // Nunca cacheia /api/*, /_vercel/* (Analytics/Speed Insights), cross-origin (tiles, unpkg) nem respostas opacas.
-const CACHE = "qualpraia-v3";
+const CACHE = "qualpraia-v4";
 const MAX_ENTRIES = 80;
 const SHELL = ["/pt", "/es", "/en", "/ru", "/data/top5.json", "/data/pontos.json", "/brand/logo-icon.svg", "/brand/logo-b-lockup.svg"];
 const CACHEABLE = (url, req) =>
@@ -33,6 +33,13 @@ self.addEventListener("fetch", (e) => {
         }
         return res;
       })
-      .catch(() => caches.match(req).then((r) => r || (req.mode === "navigate" ? caches.match("/pt") : Response.error()))),
+      .catch(() => caches.match(req).then((r) => {
+        if (r) return r;
+        if (req.mode !== "navigate") return Response.error();
+        const segment = url.pathname.split("/")[1];
+        const locale = ["pt", "es", "en", "ru"].includes(segment) ? segment : "pt";
+        if (url.pathname !== "/" + locale) return Response.redirect("/" + locale, 302);
+        return caches.match("/" + locale);
+      })),
   );
 });
