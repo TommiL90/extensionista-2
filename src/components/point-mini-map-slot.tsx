@@ -3,6 +3,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import type { PointMiniMapMarker } from "./point-mini-map";
 import type { Condition } from "@/lib/types";
+import type { WindFlow } from "@/lib/conditions";
 import type { Locale, Messages } from "@/messages";
 import { IslandMiniMap } from "./island-mini-map";
 
@@ -14,6 +15,7 @@ const PointMiniMap = dynamic(() => import("./point-mini-map").then((m) => m.Poin
 export function PointMiniMapSlot(props: {
   point: PointMiniMapMarker;
   siblings: PointMiniMapMarker[];
+  windFlow?: WindFlow[];
   locale: Locale;
   labels: {
     openFullMap: string;

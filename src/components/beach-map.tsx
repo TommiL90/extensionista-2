@@ -1,5 +1,5 @@
 "use client";
-import { ChevronRight, Navigation, X } from "lucide-react";
+import { ChevronRight, Navigation, Wind, X } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { Map, MapMarker, MarkerContent, useMap } from "@/components/ui/map";
 import { distanceKm, formatDistance, type Coords } from "@/lib/geo";
@@ -10,6 +10,9 @@ import { gmapsUrl, wazeUrl } from "@/lib/links";
 import { cn } from "@/lib/utils";
 import type { Locale } from "@/messages";
 import type { ExplorerLabels, ExplorerPoint } from "./beach-explorer";
+import { WindLayer } from "./wind-layer";
+import { Conditions } from "./conditions";
+import type { WindFlow } from "@/lib/conditions";
 import { ShorelineBead, StatusBadge } from "./status-badge";
 
 function Pin({ p, active }: { p: ExplorerPoint; active: boolean }) {
@@ -73,6 +76,7 @@ export function BeachMap({
   userLocation = null,
   onLocate,
   onShowList,
+  windFlow,
 }: {
   points: ExplorerPoint[];
   labels: ExplorerLabels;
@@ -83,9 +87,11 @@ export function BeachMap({
   userLocation?: Coords | null;
   onLocate?: (coords: Coords) => void;
   onShowList?: () => void;
+  windFlow?: WindFlow[];
 }) {
   const [selectedId, setSelectedId] = useState<number | null>(initialSelectedId);
   const [attempt, setAttempt] = useState(0);
+  const [showWind, setShowWind] = useState(true);
   const [activeMarker, setActiveMarker] = useState<number | null>(initialSelectedId);
   const rootRef = useRef<HTMLDivElement>(null);
   const helpId = useId();
@@ -147,6 +153,7 @@ export function BeachMap({
       <Map theme="light" center={initialCenter} zoom={initialZoom} cooperativeGestures={cooperative} locale={mapLibreLocale(ux)}>
         <LocalizedMapControls ux={ux} onLocate={onLocate ?? (() => {})} />
         <MapStatus ux={ux} action={action} onRetry={retry} />
+        {windFlow && <WindLayer flow={windFlow} enabled={showWind} />}
         <UserMarker location={userLocation} label={ux.mapLocate} />
         {points.map((p) => (
           <MapMarker
@@ -197,6 +204,19 @@ export function BeachMap({
           {labels.statusShort.SUSPENSO}
         </li>
       </ul>
+
+      {windFlow && windFlow.length > 0 && labels.tourist && !selected && (
+        <button
+          type="button"
+          aria-pressed={showWind}
+          onClick={() => setShowWind((v) => !v)}
+          className="absolute bottom-7 left-2.5 z-[15] inline-flex min-h-11 items-center gap-2 rounded-xl bg-card/95 px-3 text-xs font-semibold text-foreground shadow-sm"
+        >
+          <Wind className="size-4 text-primary" aria-hidden="true" />
+          {labels.tourist.mapToggle}
+          <span aria-hidden="true" className={cn("inline-flex size-4 items-center justify-center rounded border", showWind ? "border-primary bg-primary text-primary-foreground" : "border-border")}>{showWind ? "✓" : ""}</span>
+        </button>
+      )}
 
       {/* Interactive Bottom Peek Card */}
       {selected && (
@@ -249,6 +269,8 @@ export function BeachMap({
               <X className="size-4" aria-hidden="true" />
             </button>
           </div>
+
+          {selected.conditions && <div className="mt-3 text-foreground"><Conditions c={selected.conditions} /></div>}
 
           {siblings.length > 1 && (
             <div className="mt-2 flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">

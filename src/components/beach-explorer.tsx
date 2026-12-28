@@ -13,6 +13,9 @@ import type { SportKey } from "@/server/marine";
 import { IslandMiniMap } from "./island-mini-map";
 import { ShorelineBead, StatusBadge } from "./status-badge";
 import { useGeolocation } from "./use-geolocation";
+import { Conditions, WindMapLegend } from "./conditions";
+import type { ConditionsView, WindFlow } from "@/lib/conditions";
+import type { TouristMessages } from "@/messages/tourist";
 
 export interface ExplorerPoint {
   id: number;
@@ -34,6 +37,7 @@ export interface ExplorerPoint {
   precipProb?: number | null;
   waveMax?: number | null;
   sports?: SportKey[];
+  conditions?: ConditionsView | null;
 }
 
 export interface ExplorerLabels {
@@ -73,6 +77,7 @@ export interface ExplorerLabels {
   plurals: Messages["plurals"];
   locationNote: string;
   notAvailable: string;
+  tourist?: TouristMessages;
 }
 
 type SortKey = "score" | "name" | "wind" | "distance";
@@ -121,12 +126,14 @@ export function BeachExplorer({
   locale,
   defaultView = "list",
   desktopSplit = true,
+  windFlow,
 }: {
   points: ExplorerPoint[];
   labels: ExplorerLabels;
   locale: Locale;
   defaultView?: "list" | "map";
   desktopSplit?: boolean;
+  windFlow?: WindFlow[];
 }) {
   const searchInputRef = useRef<HTMLInputElement>(null);
   const dockRef = useRef<HTMLDivElement>(null);
@@ -557,7 +564,7 @@ export function BeachExplorer({
                       onMouseEnter={() => setHover(p.id)}
                       onMouseLeave={() => setHover(null)}
                       className={cn(
-                        "group relative flex min-w-0 items-center gap-3 rounded-2xl bg-card p-3 card-elevated tap-press",
+                        "group relative flex min-w-0 flex-wrap items-center gap-3 rounded-2xl bg-card p-3 card-elevated tap-press",
                         hover === p.id && "ring-2 ring-primary/40",
                       )}
                     >
@@ -591,9 +598,6 @@ export function BeachExplorer({
                         </p>
                         <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground tabular-nums">
                           <StatusBadge condition={p.condition} label={labels.statusShort[p.condition]} size="sm" />
-                          {p.tempMax != null && <span>{p.tempMax}°</span>}
-                          {p.windMean != null && <span>{p.windMean} km/h</span>}
-                          {p.waveMax != null && <span>{p.waveMax}m</span>}
                           <span className="w-full">{collectionText(p)}</span>
                           {geo.coords && <span className="w-full font-semibold text-foreground">{distanceText(distanceKm(geo.coords, p))}</span>}
                         </div>
@@ -606,6 +610,7 @@ export function BeachExplorer({
                         )}
                         <ChevronRight className="size-4 text-muted-foreground" aria-hidden="true" />
                       </div>
+                      {p.conditions && <div className="w-full min-w-0 text-foreground"><Conditions c={p.conditions} /></div>}
                     </li>
                   );
                 }
@@ -675,6 +680,7 @@ export function BeachExplorer({
                               {g.bestClean.reference ? " · " + g.bestClean.reference : ""}
                             </span>
                             <span className="font-normal">{collectionText(g.bestClean)}</span>
+                            {g.bestClean.conditions && <span className="text-sm font-bold">{g.bestClean.conditions.why}</span>}
                           </span>
                           <span className="inline-flex shrink-0 items-center gap-1 font-bold">
                             {g.bestClean.score != null && <span className="font-display text-sm tabular-nums">{g.bestClean.score}</span>}
@@ -716,6 +722,7 @@ export function BeachExplorer({
                                 <span>{collectionText(p)}</span>
                                 {geo.coords && <span>{distanceText(distanceKm(geo.coords, p))}</span>}
                               </div>
+                              {p.conditions && <div className="mt-2 text-foreground"><Conditions c={p.conditions} /></div>}
                             </div>
                             <div className="flex shrink-0 items-center gap-1">
                               {p.condition === "PROPRIA" && p.score != null ? (
@@ -743,6 +750,7 @@ export function BeachExplorer({
               <BeachMap
                 key={mapFocusPoint ?? "default"}
                 points={filtered}
+                windFlow={windFlow}
                 labels={labels}
                 locale={locale}
                 highlight={hover}
@@ -765,6 +773,7 @@ export function BeachExplorer({
               </div>
             )}
           </div>
+          {labels.tourist && <WindMapLegend t={labels.tourist} locale={locale} />}
         </div>
       </div>
       <Suspense fallback={null}>

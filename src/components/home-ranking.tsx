@@ -1,5 +1,6 @@
 "use client";
-import { ChevronRight, CloudRain, LocateFixed, Navigation, Thermometer, Waves, Wind } from "lucide-react";
+import { ChevronRight, LocateFixed, Navigation } from "lucide-react";
+import { Conditions } from "./conditions";
 import { useMemo, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { gmapsUrl } from "@/lib/links";
@@ -223,37 +224,16 @@ export function HomeRanking({
             </div>
 
             {/* Core Telemetry Strip */}
-            <div className="mt-3.5 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-xs font-semibold text-primary-foreground/95 tabular-nums sm:text-sm">
-              {hero.tempMax != null && (
-                <span className="inline-flex items-center gap-1">
-                  <Thermometer className="size-3.5 opacity-80" aria-hidden="true" />
-                  {hero.tempMax}°C
-                </span>
-              )}
-              {hero.windMean != null && (
-                <span className="inline-flex items-center gap-1">
-                  <Wind className="size-3.5 opacity-80" aria-hidden="true" />
-                  {hero.windMean} km/h
-                </span>
-              )}
-              {hero.precipProb != null && (
-                <span className="inline-flex items-center gap-1">
-                  <CloudRain className="size-3.5 opacity-80" aria-hidden="true" />
-                  {hero.precipProb}%
-                </span>
-              )}
-              {hero.waveMax != null && (
-                <span className="inline-flex items-center gap-1">
-                  <Waves className="size-3.5 opacity-80" aria-hidden="true" />
-                  {hero.waveMax} m
-                </span>
-              )}
-              {hero.sports.slice(0, 2).map((sp) => (
-                <span key={sp} className="rounded-full bg-white/15 px-2 py-0.5 text-[11px] font-bold">
-                  {labels.sports[sp].split("/")[0]}
-                </span>
-              ))}
-            </div>
+            {hero.conditions && <div className="mt-3.5"><Conditions c={hero.conditions} dark /></div>}
+            {hero.sports.length > 0 && (
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {hero.sports.slice(0, 2).map((sp) => (
+                  <span key={sp} className="rounded-full bg-white/15 px-2 py-0.5 text-[11px] font-bold">
+                    {labels.sports[sp].split("/")[0]}
+                  </span>
+                ))}
+              </div>
+            )}
 
             <div className="mt-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-t border-white/15 pt-2.5 text-xs">
               <span className="min-w-0 flex-1 text-primary-foreground/85">
@@ -286,7 +266,7 @@ export function HomeRanking({
                   <li
                     key={r.id}
                     data-point={r.id}
-                    className="group relative flex min-w-0 items-center gap-3 rounded-2xl bg-card p-3 card-elevated tap-press"
+                    className="group relative flex min-w-0 flex-wrap items-center gap-3 rounded-2xl bg-card p-3 card-elevated tap-press"
                   >
                     <Link
                       href={`/praias?view=map&point=${r.id}`}
@@ -324,9 +304,6 @@ export function HomeRanking({
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground tabular-nums">
                         <StatusBadge condition={r.condition} label={labels.statusShort[r.condition]} size="sm" />
                         {r.gustWarning && <GustBadge label={labels.gust} size="sm" />}
-                        {r.tempMax != null && <span>{r.tempMax}°</span>}
-                        {r.windMean != null && <span>{r.windMean} km/h</span>}
-                        {r.waveMax != null && <span>{r.waveMax}m</span>}
                         <span className="w-full font-medium text-foreground">
                           {labels.collection}: {r.collection ? <time dateTime={r.collection}>{r.collectionLabel}</time> : labels.notAvailable}
                         </span>
@@ -340,6 +317,7 @@ export function HomeRanking({
                       )}
                       <ChevronRight className="size-4 text-muted-foreground" aria-hidden="true" />
                     </div>
+                    {r.conditions && <div className="w-full min-w-0 text-foreground"><Conditions c={r.conditions} /></div>}
                   </li>
                 ))}
               </ol>

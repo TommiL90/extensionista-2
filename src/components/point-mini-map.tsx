@@ -1,10 +1,12 @@
 "use client";
 import { MapPin } from "lucide-react";
+import { WindLayer } from "./wind-layer";
 import { useState } from "react";
 import { Map, MapMarker, MarkerContent } from "@/components/ui/map";
 import { LocalizedMapControls, MapBoundary, MapStatus, mapLibreLocale } from "./map-support";
 import { Link } from "@/i18n/navigation";
 import type { Condition } from "@/lib/types";
+import type { WindFlow } from "@/lib/conditions";
 import { cn } from "@/lib/utils";
 import type { Locale, Messages } from "@/messages";
 
@@ -63,12 +65,14 @@ function StreetPin({
 
 export function PointMiniMap({
   point,
+  windFlow,
   siblings,
   locale,
   labels,
 }: {
   point: PointMiniMapMarker;
   siblings: PointMiniMapMarker[];
+  windFlow?: WindFlow[];
   locale: Locale;
   labels: {
     openFullMap: string;
@@ -86,6 +90,7 @@ export function PointMiniMap({
       <MapBoundary key={attempt} ux={labels.ux} onRetry={retry}>
       <Map theme="light" center={[point.lng, point.lat]} zoom={14} cooperativeGestures locale={mapLibreLocale(labels.ux)}>
         <LocalizedMapControls ux={labels.ux} />
+        {windFlow && <WindLayer flow={windFlow} />}
         <MapStatus ux={labels.ux} onRetry={retry} />
         {allMarkers.map((m) => {
           const isCurrent = m.id === point.id;

@@ -1,4 +1,6 @@
 import "server-only";
+import type { ConditionsView } from "@/lib/conditions";
+import { conditionsFor } from "./explain";
 import type { Condition, Zone } from "@/lib/types";
 import { htmlLang, type Locale } from "@/messages";
 import { formatDate, usableMarine } from "./data";
@@ -30,6 +32,7 @@ export interface HomePointItem {
   wavePeriod: number | null;
   seaTemp: number | null;
   sports: SportKey[];
+  conditions: ConditionsView | null;
 }
 
 export interface ZoneSummary {
@@ -62,7 +65,7 @@ export function marineForPointDay(pointId: number, date: string) {
   return usableMarine(pointId, date);
 }
 
-function toHomePointItem(r: RankedPoint, date: string, rank: number | null, lang: string): HomePointItem {
+function toHomePointItem(r: RankedPoint, date: string, rank: number | null, lang: string, locale: Locale): HomePointItem {
   const sea = marineForPointDay(r.point.point_id, date);
   const sports = sea && r.day ? classifySports(sea, r.day.wind_mean) : [];
   return {
@@ -89,17 +92,18 @@ function toHomePointItem(r: RankedPoint, date: string, rank: number | null, lang
     wavePeriod: sea ? sea.wave_period_max : null,
     seaTemp: sea?.sea_temp ?? null,
     sports,
+    conditions: conditionsFor(r, date, locale),
   };
 }
 
 export function buildHomeData(rank: RankingResult, locale: Locale): HomeData {
   const lang = htmlLang[locale];
   const topRankMap = new Map(rank.top.map((t, idx) => [t.point.point_id, idx + 1]));
-  const top5 = rank.top.map((t, idx) => toHomePointItem(t, rank.date, idx + 1, lang));
+  const top5 = rank.top.map((t, idx) => toHomePointItem(t, rank.date, idx + 1, lang, locale));
   const eligible = rank.all
     .filter((r) => r.sanitary.condition === "PROPRIA" && r.score != null)
     .sort(compareRanked)
-    .map((r) => toHomePointItem(r, rank.date, topRankMap.get(r.point.point_id) ?? null, lang));
+    .map((r) => toHomePointItem(r, rank.date, topRankMap.get(r.point.point_id) ?? null, lang, locale));
 
   const zoneOrder: Zone[] = ["norte", "leste", "sul", "centro"];
   const zones: ZoneSummary[] = zoneOrder.map((zone) => {

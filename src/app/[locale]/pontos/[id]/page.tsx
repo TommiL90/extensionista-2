@@ -16,6 +16,8 @@ import { Directions } from "@/components/directions";
 import { formatDistance } from "@/lib/geo";
 import { fill, plural } from "@/lib/format";
 import { FreshnessBar } from "@/components/freshness-bar";
+import { Conditions, HowToRead, WindMapLegend } from "@/components/conditions";
+import { conditionsFor, windFlow } from "@/server/explain";
 import { JsonLd } from "@/components/json-ld";
 import { PointMiniMapSlot } from "@/components/point-mini-map-slot";
 import { PointStickyBar } from "@/components/point-sticky-bar";
@@ -69,6 +71,7 @@ export default async function PointPage({ params }: P) {
   const cleanAlt = findCleanAlternative(rank, r);
   const url = SITE_URL + "/" + locale + "/pontos/" + id;
 
+  const conditions = conditionsFor(r, rank.date, locale);
   const isPropria = r.sanitary.condition === "PROPRIA";
   const isImpropria = r.sanitary.condition === "IMPROPRIA";
 
@@ -218,6 +221,14 @@ export default async function PointPage({ params }: P) {
             </div>
           </section>
 
+          {conditions && (
+            <section aria-labelledby="today-conditions" className="space-y-3 rounded-2xl bg-card p-4 card-elevated">
+              <h2 id="today-conditions" className="text-lg font-extrabold">{m.tourist.why}</h2>
+              <Conditions c={conditions} variant="full" />
+              <HowToRead t={m.tourist} locale={locale} />
+            </section>
+          )}
+
           {/* B. Clean-Alternative Rescue Banner */}
           {cleanAlt && (
             <Link
@@ -300,6 +311,7 @@ export default async function PointPage({ params }: P) {
               reference: s.point.reference,
             }))}
             locale={locale}
+            windFlow={windFlow([r.point, ...siblings.filter((s) => s.point.point_id !== r.point.point_id).map((s) => s.point)], rank.date)}
             labels={{
               openFullMap: m.openFullMap,
               point: m.point,
@@ -307,6 +319,7 @@ export default async function PointPage({ params }: P) {
               ux: m.ux,
             }}
           />
+          <WindMapLegend t={m.tourist} locale={locale} />
 
           <section aria-labelledby="go" className="space-y-3 rounded-2xl bg-card p-4 card-elevated">
             <h2 id="go" className="text-lg font-extrabold">

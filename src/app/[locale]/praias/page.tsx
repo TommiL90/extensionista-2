@@ -4,6 +4,8 @@ import { pageMetadata, resolveLocale, type LocaleParams } from "@/lib/page";
 import { plural } from "@/lib/format";
 import { getRanking } from "@/server/data";
 import { explorerData } from "@/server/explorer";
+import { windFlow } from "@/server/explain";
+import { HowToRead } from "@/components/conditions";
 
 export async function generateMetadata({ params }: LocaleParams) {
   const { locale, m } = await resolveLocale(params);
@@ -26,7 +28,8 @@ export default async function Praias({ params }: LocaleParams) {
         <FreshnessBar locale={locale} m={m} />
       </header>
 
-      <BeachExplorer points={points} labels={labels} locale={locale} />
+      <HowToRead t={m.tourist} locale={locale} />
+      <BeachExplorer points={points} labels={labels} locale={locale} windFlow={windFlow(rank.all.map((r) => r.point), rank.date)} />
 
       <p className="text-xs text-muted-foreground sm:text-sm">{m.praiasIntro}</p>
     </div>

@@ -1,3 +1,4 @@
+import { tourist } from "./tourist";
 import { familyMethod } from "./family";
 
 export const locales = ["pt", "es", "en", "ru"] as const;
@@ -142,6 +143,7 @@ const pt = {
   },
   plurals: {"beach":{"one":"{n} praia","few":"{n} praias","many":"{n} praias"},"point":{"one":"{n} ponto","few":"{n} pontos","many":"{n} pontos"},"proper":{"one":"{n} próprio","few":"{n} próprios","many":"{n} próprios"},"improper":{"one":"{n} impróprio","few":"{n} impróprios","many":"{n} impróprios"},"suspended":{"one":"{n} suspenso","few":"{n} suspensos","many":"{n} suspensos"},"see":{"one":"Ver {n} ponto","few":"Ver {n} pontos","many":"Ver {n} pontos"},"rescue":{"one":"Há {n} trecho próprio nesta praia","few":"Há {n} trechos próprios nesta praia","many":"Há {n} trechos próprios nesta praia"},"ratio":{"one":"{p}/{n} próprio","few":"{p}/{n} próprios","many":"{p}/{n} próprios"}},
   family: familyMethod.pt,
+  tourist: tourist.pt,
 };
 export type Messages = typeof pt;
 
@@ -280,6 +282,7 @@ const es: Messages = {
   },
   plurals: {"beach":{"one":"{n} playa","few":"{n} playas","many":"{n} playas"},"point":{"one":"{n} punto","few":"{n} puntos","many":"{n} puntos"},"proper":{"one":"{n} apto","few":"{n} aptos","many":"{n} aptos"},"improper":{"one":"{n} no apto","few":"{n} no aptos","many":"{n} no aptos"},"suspended":{"one":"{n} suspendido","few":"{n} suspendidos","many":"{n} suspendidos"},"see":{"one":"Ver {n} punto","few":"Ver {n} puntos","many":"Ver {n} puntos"},"rescue":{"one":"Hay {n} tramo apto en esta playa","few":"Hay {n} tramos aptos en esta playa","many":"Hay {n} tramos aptos en esta playa"},"ratio":{"one":"{p}/{n} apto","few":"{p}/{n} aptos","many":"{p}/{n} aptos"}},
   family: familyMethod.es,
+  tourist: tourist.es,
 };
 
 const en: Messages = {
@@ -417,6 +420,7 @@ const en: Messages = {
   },
   plurals: {"beach":{"one":"{n} beach","few":"{n} beaches","many":"{n} beaches"},"point":{"one":"{n} point","few":"{n} points","many":"{n} points"},"proper":{"one":"{n} suitable","few":"{n} suitable","many":"{n} suitable"},"improper":{"one":"{n} not suitable","few":"{n} not suitable","many":"{n} not suitable"},"suspended":{"one":"{n} suspended","few":"{n} suspended","many":"{n} suspended"},"see":{"one":"See {n} point","few":"See {n} points","many":"See {n} points"},"rescue":{"one":"{n} suitable stretch on this beach","few":"{n} suitable stretches on this beach","many":"{n} suitable stretches on this beach"},"ratio":{"one":"{p}/{n} suitable","few":"{p}/{n} suitable","many":"{p}/{n} suitable"}},
   family: familyMethod.en,
+  tourist: tourist.en,
 };
 
 const ru: Messages = {
@@ -554,6 +558,7 @@ const ru: Messages = {
   },
   plurals: {"beach":{"one":"{n} пляж","few":"{n} пляжа","many":"{n} пляжей"},"point":{"one":"{n} точка","few":"{n} точки","many":"{n} точек"},"proper":{"one":"{n} пригодная","few":"{n} пригодные","many":"{n} пригодных"},"improper":{"one":"{n} непригодная","few":"{n} непригодные","many":"{n} непригодных"},"suspended":{"one":"{n} приостановленная","few":"{n} приостановленные","many":"{n} приостановленных"},"see":{"one":"Показать {n} точку","few":"Показать {n} точки","many":"Показать {n} точек"},"rescue":{"one":"На этом пляже есть {n} чистый участок","few":"На этом пляже есть {n} чистых участка","many":"На этом пляже есть {n} чистых участков"},"ratio":{"one":"Пригодных: {p}/{n}","few":"Пригодных: {p}/{n}","many":"Пригодных: {p}/{n}"}},
   family: familyMethod.ru,
+  tourist: tourist.ru,
 };
 
 export const messages: Record<Locale, Messages> = { pt, es, en, ru };

@@ -4,6 +4,7 @@ import type { RankingResult } from "./ranking";
 import { htmlLang, type Locale, type Messages } from "@/messages";
 import { formatDate } from "./data";
 import { classifySports } from "./marine";
+import { conditionsFor } from "./explain";
 import { marineForPointDay } from "./view-models";
 
 export function explorerData(rank: RankingResult, m: Messages, locale: Locale = "pt"): { points: ExplorerPoint[]; labels: ExplorerLabels } {
@@ -35,6 +36,7 @@ export function explorerData(rank: RankingResult, m: Messages, locale: Locale = 
         precipProb: r.day ? r.day.precip_prob_max : null,
         waveMax: sea ? sea.wave_max : null,
         sports,
+        conditions: conditionsFor(r, rank.date, locale),
       };
     });
 
@@ -75,6 +77,7 @@ export function explorerData(rank: RankingResult, m: Messages, locale: Locale = 
     plurals: m.plurals,
     locationNote: m.locationNote,
     notAvailable: m.notAvailable,
+    tourist: m.tourist,
   };
   return { points, labels };
 }

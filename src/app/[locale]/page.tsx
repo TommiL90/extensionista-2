@@ -12,6 +12,10 @@ import { fmt, htmlLang } from "@/messages";
 import { plural } from "@/lib/format";
 import { SITE_URL, collectionDates, formatDate, getRanking, ima, weather } from "@/server/data";
 import { buildHomeData } from "@/server/view-models";
+import { islandWind, windFlow } from "@/server/explain";
+import { explorerData } from "@/server/explorer";
+import { HowToRead, WindArrow, WindMapLegend } from "@/components/conditions";
+import { HomeWindMap } from "@/components/home-wind-map";
 
 export async function generateMetadata({ params }: LocaleParams) {
   const { locale, m } = await resolveLocale(params);
@@ -23,6 +27,8 @@ export default async function Home({ params }: LocaleParams) {
   const lang = htmlLang[locale];
   const rank = getRanking();
   const homeData = buildHomeData(rank, locale);
+  const wind = islandWind(rank.date, locale);
+  const explorer = explorerData(rank, m, locale);
   const c = collectionDates();
   const coverage = c ? (c.from === c.to ? c.from : c.from + "/" + c.to) : ima.report_date;
   const answer = fmt(m.answer, { date: formatDate(rank.date, lang), list: rank.top.map((t) => t.point.beach_name).join(", ") });
@@ -160,6 +166,7 @@ export default async function Home({ params }: LocaleParams) {
             notAvailable: m.notAvailable,
           }}
         />
+        <HowToRead t={m.tourist} locale={locale} />
         <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
           {answer} {m.grid}{" "}
           <Link className="inline-flex min-h-11 items-center underline" href="/metodologia" locale={locale}>
@@ -182,6 +189,22 @@ export default async function Home({ params }: LocaleParams) {
           <ArrowRight className="size-5 shrink-0" aria-hidden="true" />
         </Link>
       </section>
+
+      {wind && (
+        <section aria-labelledby="home-wind" className="space-y-3">
+          <h2 id="home-wind" className="text-lg font-extrabold sm:text-xl">{m.tourist.homeWind}</h2>
+          <div className="flex items-center gap-3 rounded-2xl bg-card p-4 card-elevated">
+            {wind.arrow != null && <WindArrow to={wind.arrow} className="size-12 text-primary" />}
+            <div className="min-w-0">
+              <p className="text-base font-bold sm:text-lg">{wind.direction} <span className="whitespace-nowrap">· {wind.speed}</span></p>
+              <p className="text-xs text-muted-foreground">{m.tourist.homeWindNote}</p>
+              {wind.compass && <p className="text-[11px] text-muted-foreground">{wind.compass}</p>}
+            </div>
+          </div>
+          <HomeWindMap points={explorer.points} labels={explorer.labels} locale={locale} windFlow={windFlow(rank.all.map((r) => r.point), rank.date)} showLabel={m.ux.mapShow} />
+          <WindMapLegend t={m.tourist} locale={locale} />
+        </section>
+      )}
 
       {/* 4-Zone Island Pulse — unified surface, zero KPI box grid */}
       <section aria-labelledby="zones-pulse" className="space-y-2.5">
@@ -227,6 +250,7 @@ export default async function Home({ params }: LocaleParams) {
             <EditorialCard key={p.slug} post={p} locale={locale} m={m} />
           ))}
         </div>
+        <Link href="/blog" locale={locale} className="inline-flex min-h-11 items-center font-semibold text-primary underline">{m.tourist.allGuides}</Link>
       </section>
 
       <p>
