@@ -11,12 +11,14 @@ export function WindLayer({ flow, enabled = true }: { flow: WindFlow[]; enabled?
 
   useEffect(() => {
     if (!map || !enabled || flow.length === 0) return;
-    const container = map.getCanvasContainer();
+    const container = map.getContainer();
     const canvas = document.createElement("canvas");
     canvas.dataset.windLayer = "animated";
     canvas.setAttribute("aria-hidden", "true");
     canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;pointer-events:none;";
-    container.appendChild(canvas);
+    // Acima do mapa base e abaixo dos marcadores das praias.
+    const base = map.getCanvas();
+    map.getCanvasContainer().insertBefore(canvas, base.nextSibling);
     const ctx = canvas.getContext("2d");
     if (!ctx) {
       canvas.remove();
@@ -103,6 +105,11 @@ export function WindLayer({ flow, enabled = true }: { flow: WindFlow[]; enabled?
       build();
       draw(performance.now());
     };
+    const ro = new ResizeObserver(() => {
+      refresh();
+      start();
+    });
+    ro.observe(container);
     const onMove = () => {
       // Redesenha nas posições geográficas durante o movimento; reconstrói a grade ao terminar.
       draw(performance.now());
@@ -134,6 +141,7 @@ export function WindLayer({ flow, enabled = true }: { flow: WindFlow[]; enabled?
     return () => {
       if (frame) cancelAnimationFrame(frame);
       io.disconnect();
+      ro.disconnect();
       map.off("move", onMove);
       map.off("moveend", refresh);
       map.off("resize", refresh);
