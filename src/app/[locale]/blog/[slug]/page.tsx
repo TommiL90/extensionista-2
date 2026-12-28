@@ -176,7 +176,7 @@ export default async function PostPage({ params }: P) {
           <ul className="list-disc space-y-1 pl-5">
             {p.sources.map((s) => (
               <li key={s.url} className="break-words">
-                <a href={s.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center py-2 underline underline-offset-2">{s.name}</a>
+                <a href={s.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center py-2 underline underline-offset-2">{s.names?.[locale] ?? s.name}</a>
               </li>
             ))}
           </ul>

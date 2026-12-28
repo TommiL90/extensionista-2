@@ -5,23 +5,48 @@
   "sources": [
    {
     "name": "G1 SC — recomendações da Prefeitura de Florianópolis sobre vento (23/01/2026)",
-    "url": "https://g1.globo.com/sc/santa-catarina/noticia/2026/01/23/praias-florianopolis-direcao-vento.ghtml"
+    "url": "https://g1.globo.com/sc/santa-catarina/noticia/2026/01/23/praias-florianopolis-direcao-vento.ghtml",
+    "names": {
+     "es": "G1 SC — recomendaciones de la Municipalidad de Florianópolis sobre el viento (23/01/2026)",
+     "en": "G1 SC — Florianópolis city recommendations on wind (23/01/2026)",
+     "ru": "G1 SC — рекомендации мэрии Флорианополиса о ветре (23.01.2026)"
+    }
    },
    {
     "name": "NSC Total — como escolher a praia de acordo com o vento",
-    "url": "https://www.nsctotal.com.br/noticias/como-escolher-a-praia-ideal-em-florianopolis-de-acordo-com-a-direcao-do-vento"
+    "url": "https://www.nsctotal.com.br/noticias/como-escolher-a-praia-ideal-em-florianopolis-de-acordo-com-a-direcao-do-vento",
+    "names": {
+     "es": "NSC Total — cómo elegir la playa según el viento",
+     "en": "NSC Total — how to choose a beach based on the wind",
+     "ru": "NSC Total — как выбрать пляж в зависимости от ветра"
+    }
    },
    {
     "name": "GEA/Fpolis — Meteorologia da Ilha: os ventos",
-    "url": "https://www.gea.org.br/personagens/avelino-alves/outros-trabalhos/metereologia-da-ilha-os-ventos/"
+    "url": "https://www.gea.org.br/personagens/avelino-alves/outros-trabalhos/metereologia-da-ilha-os-ventos/",
+    "names": {
+     "es": "GEA/Fpolis — Meteorología de la isla: los vientos",
+     "en": "GEA/Fpolis — Weather of the island: the winds",
+     "ru": "GEA/Fpolis — метеорология острова: ветры"
+    }
    },
    {
     "name": "Open-Meteo — documentação da previsão do tempo",
-    "url": "https://open-meteo.com/en/docs"
+    "url": "https://open-meteo.com/en/docs",
+    "names": {
+     "es": "Open-Meteo — documentación del pronóstico del tiempo",
+     "en": "Open-Meteo — weather forecast documentation",
+     "ru": "Open-Meteo — документация по прогнозу погоды"
+    }
    },
    {
     "name": "RNLI — offshore winds warning (09/07/2026)",
-    "url": "https://rnli.org/news-and-media/2026/july/09/rnli-issue-warning-as-forecast-of-hot-weather-and-offshore-winds-in-wales"
+    "url": "https://rnli.org/news-and-media/2026/july/09/rnli-issue-warning-as-forecast-of-hot-weather-and-offshore-winds-in-wales",
+    "names": {
+     "es": "RNLI — advertencia sobre vientos desde tierra (09/07/2026)",
+     "en": "RNLI — offshore winds warning (09/07/2026)",
+     "ru": "RNLI — предупреждение о ветре с суши (09.07.2026)"
+    }
    }
   ],
   "related": [
@@ -214,15 +239,30 @@
   "sources": [
    {
     "name": "G1 SC — recomendações da Prefeitura de Florianópolis sobre vento (23/01/2026)",
-    "url": "https://g1.globo.com/sc/santa-catarina/noticia/2026/01/23/praias-florianopolis-direcao-vento.ghtml"
+    "url": "https://g1.globo.com/sc/santa-catarina/noticia/2026/01/23/praias-florianopolis-direcao-vento.ghtml",
+    "names": {
+     "es": "G1 SC — recomendaciones de la Municipalidad de Florianópolis sobre el viento (23/01/2026)",
+     "en": "G1 SC — Florianópolis city recommendations on wind (23/01/2026)",
+     "ru": "G1 SC — рекомендации мэрии Флорианополиса о ветре (23.01.2026)"
+    }
    },
    {
     "name": "NSC Total — como escolher a praia de acordo com o vento",
-    "url": "https://www.nsctotal.com.br/noticias/como-escolher-a-praia-ideal-em-florianopolis-de-acordo-com-a-direcao-do-vento"
+    "url": "https://www.nsctotal.com.br/noticias/como-escolher-a-praia-ideal-em-florianopolis-de-acordo-com-a-direcao-do-vento",
+    "names": {
+     "es": "NSC Total — cómo elegir la playa según el viento",
+     "en": "NSC Total — how to choose a beach based on the wind",
+     "ru": "NSC Total — как выбрать пляж в зависимости от ветра"
+    }
    },
    {
     "name": "RNLI — offshore winds warning (09/07/2026)",
-    "url": "https://rnli.org/news-and-media/2026/july/09/rnli-issue-warning-as-forecast-of-hot-weather-and-offshore-winds-in-wales"
+    "url": "https://rnli.org/news-and-media/2026/july/09/rnli-issue-warning-as-forecast-of-hot-weather-and-offshore-winds-in-wales",
+    "names": {
+     "es": "RNLI — advertencia sobre vientos desde tierra (09/07/2026)",
+     "en": "RNLI — offshore winds warning (09/07/2026)",
+     "ru": "RNLI — предупреждение о ветре с суши (09.07.2026)"
+    }
    }
   ],
   "related": [
@@ -415,19 +455,39 @@
   "sources": [
    {
     "name": "IMA/SC — relatório de balneabilidade da temporada 2026-2027 (04/12/2026)",
-    "url": "https://www.ima.sc.gov.br/ima-divulga-primeiro-relatorio-de-balneabilidade-da-temporada-2026-2027/"
+    "url": "https://www.ima.sc.gov.br/ima-divulga-primeiro-relatorio-de-balneabilidade-da-temporada-2026-2027/",
+    "names": {
+     "es": "IMA/SC — informe de calidad del agua de baño, temporada 2026-2027 (04/12/2026)",
+     "en": "IMA/SC — bathing water quality report, 2026–2027 season (04/12/2026)",
+     "ru": "IMA/SC — отчёт о качестве воды для купания, сезон 2026–2027 (04.12.2026)"
+    }
    },
    {
     "name": "CDC — How to Safely Visit Oceans, Lakes, and Rivers",
-    "url": "https://www.cdc.gov/healthy-swimming/safety/how-to-safely-visit-oceans-lakes-and-rivers.html"
+    "url": "https://www.cdc.gov/healthy-swimming/safety/how-to-safely-visit-oceans-lakes-and-rivers.html",
+    "names": {
+     "es": "CDC — cómo visitar océanos, lagos y ríos de forma segura",
+     "en": "CDC — How to Safely Visit Oceans, Lakes, and Rivers",
+     "ru": "CDC — как безопасно отдыхать у океана, озёр и рек"
+    }
    },
    {
     "name": "CDC — Skin Cancer Prevention",
-    "url": "https://www.cdc.gov/skin-cancer/prevention/index.html"
+    "url": "https://www.cdc.gov/skin-cancer/prevention/index.html",
+    "names": {
+     "es": "CDC — prevención del cáncer de piel",
+     "en": "CDC — Skin Cancer Prevention",
+     "ru": "CDC — профилактика рака кожи"
+    }
    },
    {
     "name": "Fundação Catarinense de Cultura — Museu Histórico de Santa Catarina",
-    "url": "https://cultura.sc.gov.br/1474-mhsc/institucional"
+    "url": "https://cultura.sc.gov.br/1474-mhsc/institucional",
+    "names": {
+     "es": "Fundación Catarinense de Cultura — Museo Histórico de Santa Catarina",
+     "en": "Santa Catarina Culture Foundation — Historical Museum of Santa Catarina",
+     "ru": "Фонд культуры Санта-Катарины — Исторический музей Санта-Катарины"
+    }
    }
   ],
   "related": [
@@ -620,31 +680,66 @@
   "sources": [
    {
     "name": "Barra Floripa Surf School",
-    "url": "https://barrafloripasurfschool.com.br/"
+    "url": "https://barrafloripasurfschool.com.br/",
+    "names": {
+     "es": "Barra Floripa Surf School — escuela de surf",
+     "en": "Barra Floripa Surf School",
+     "ru": "Barra Floripa Surf School — школа сёрфинга"
+    }
    },
    {
     "name": "Surf-Meteo — Offshore vs. Onshore Wind",
-    "url": "https://www.surfmeteo.com/blog/vent-onshore-vs-offshore-quelles-differences-pour-le-surf"
+    "url": "https://www.surfmeteo.com/blog/vent-onshore-vs-offshore-quelles-differences-pour-le-surf",
+    "names": {
+     "es": "Surf-Meteo — viento desde tierra frente a viento desde el mar",
+     "en": "Surf-Meteo — Offshore vs. Onshore Wind",
+     "ru": "Surf-Meteo — ветер с суши и ветер с моря"
+    }
    },
    {
     "name": "Kiteclass — aulas de kitesurf em Florianópolis",
-    "url": "https://aulasdekitesurffloripa.com.br/"
+    "url": "https://aulasdekitesurffloripa.com.br/",
+    "names": {
+     "es": "Kiteclass — clases de kitesurf en Florianópolis",
+     "en": "Kiteclass — kitesurfing lessons in Florianópolis",
+     "ru": "Kiteclass — уроки кайтсёрфинга во Флорианополисе"
+    }
    },
    {
     "name": "Floripa Stand Up Paddle — Canal da Barra",
-    "url": "https://floripastanduppaddle.com.br/passeio/passeio-no-canal-da-barra"
+    "url": "https://floripastanduppaddle.com.br/passeio/passeio-no-canal-da-barra",
+    "names": {
+     "es": "Floripa Stand Up Paddle — Canal da Barra",
+     "en": "Floripa Stand Up Paddle — Barra Channel",
+     "ru": "Floripa Stand Up Paddle — канал Барра"
+    }
    },
    {
     "name": "RNLI — offshore winds warning (09/07/2026)",
-    "url": "https://rnli.org/news-and-media/2026/july/09/rnli-issue-warning-as-forecast-of-hot-weather-and-offshore-winds-in-wales"
+    "url": "https://rnli.org/news-and-media/2026/july/09/rnli-issue-warning-as-forecast-of-hot-weather-and-offshore-winds-in-wales",
+    "names": {
+     "es": "RNLI — advertencia sobre vientos desde tierra (09/07/2026)",
+     "en": "RNLI — offshore winds warning (09/07/2026)",
+     "ru": "RNLI — предупреждение о ветре с суши (09.07.2026)"
+    }
    },
    {
     "name": "IMA/SC — relatório de balneabilidade da temporada 2026-2027 (04/12/2026)",
-    "url": "https://www.ima.sc.gov.br/ima-divulga-primeiro-relatorio-de-balneabilidade-da-temporada-2026-2027/"
+    "url": "https://www.ima.sc.gov.br/ima-divulga-primeiro-relatorio-de-balneabilidade-da-temporada-2026-2027/",
+    "names": {
+     "es": "IMA/SC — informe de calidad del agua de baño, temporada 2026-2027 (04/12/2026)",
+     "en": "IMA/SC — bathing water quality report, 2026–2027 season (04/12/2026)",
+     "ru": "IMA/SC — отчёт о качестве воды для купания, сезон 2026–2027 (04.12.2026)"
+    }
    },
    {
     "name": "Corpo de Bombeiros Militar de Santa Catarina — dicas de prevenção: praia",
-    "url": "https://www.cbm.sc.gov.br/index.php/dicas-de-prevencao/praia"
+    "url": "https://www.cbm.sc.gov.br/index.php/dicas-de-prevencao/praia",
+    "names": {
+     "es": "Cuerpo de Bomberos Militar de Santa Catarina — consejos de prevención en la playa",
+     "en": "Santa Catarina Military Fire Department — beach safety tips",
+     "ru": "Пожарная служба Санта-Катарины — советы по безопасности на пляже"
+    }
    }
   ],
   "related": [
@@ -837,19 +932,39 @@
   "sources": [
    {
     "name": "Open-Meteo Marine — dados históricos de temperatura do mar, 2023–2025",
-    "url": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.69&longitude=-48.45&daily=sea_surface_temperature_mean&start_date=2023-01-01&end_date=2025-12-31&timezone=America/Sao_Paulo&cell_selection=sea"
+    "url": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.69&longitude=-48.45&daily=sea_surface_temperature_mean&start_date=2023-01-01&end_date=2025-12-31&timezone=America/Sao_Paulo&cell_selection=sea",
+    "names": {
+     "es": "Open-Meteo Marine — datos históricos de temperatura del mar, 2023–2025",
+     "en": "Open-Meteo Marine — historical sea temperature data, 2023–2025",
+     "ru": "Open-Meteo Marine — исторические данные о температуре моря, 2023–2025"
+    }
    },
    {
     "name": "Open-Meteo — dados históricos de temperatura do ar, 2023–2025",
-    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.6&longitude=-48.52&daily=temperature_2m_max,temperature_2m_min&start_date=2023-01-01&end_date=2025-12-31&timezone=America/Sao_Paulo"
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.6&longitude=-48.52&daily=temperature_2m_max,temperature_2m_min&start_date=2023-01-01&end_date=2025-12-31&timezone=America/Sao_Paulo",
+    "names": {
+     "es": "Open-Meteo — datos históricos de temperatura del aire, 2023–2025",
+     "en": "Open-Meteo — historical air temperature data, 2023–2025",
+     "ru": "Open-Meteo — исторические данные о температуре воздуха, 2023–2025"
+    }
    },
    {
     "name": "NSC Total — medições do IMA sobre águas mais quentes (25/12/2026)",
-    "url": "https://www.nsctotal.com.br/turismo/com-poucos-banhistas-conheca-as-duas-praias-mais-quentes-de-sc"
+    "url": "https://www.nsctotal.com.br/turismo/com-poucos-banhistas-conheca-as-duas-praias-mais-quentes-de-sc",
+    "names": {
+     "es": "NSC Total — mediciones del IMA sobre aguas más cálidas (25/12/2026)",
+     "en": "NSC Total — IMA measurements of warmer waters (25/12/2026)",
+     "ru": "NSC Total — измерения IMA более тёплой воды (25.12.2026)"
+    }
    },
    {
     "name": "G1 SC — recomendações da Prefeitura de Florianópolis sobre vento (23/01/2026)",
-    "url": "https://g1.globo.com/sc/santa-catarina/noticia/2026/01/23/praias-florianopolis-direcao-vento.ghtml"
+    "url": "https://g1.globo.com/sc/santa-catarina/noticia/2026/01/23/praias-florianopolis-direcao-vento.ghtml",
+    "names": {
+     "es": "G1 SC — recomendaciones de la Municipalidad de Florianópolis sobre el viento (23/01/2026)",
+     "en": "G1 SC — Florianópolis city recommendations on wind (23/01/2026)",
+     "ru": "G1 SC — рекомендации мэрии Флорианополиса о ветре (23.01.2026)"
+    }
    }
   ],
   "related": [
@@ -1042,11 +1157,21 @@
   "sources": [
    {
     "name": "IMA/SC — relatório de balneabilidade da temporada 2026-2027 (04/12/2026)",
-    "url": "https://www.ima.sc.gov.br/ima-divulga-primeiro-relatorio-de-balneabilidade-da-temporada-2026-2027/"
+    "url": "https://www.ima.sc.gov.br/ima-divulga-primeiro-relatorio-de-balneabilidade-da-temporada-2026-2027/",
+    "names": {
+     "es": "IMA/SC — informe de calidad del agua de baño, temporada 2026-2027 (04/12/2026)",
+     "en": "IMA/SC — bathing water quality report, 2026–2027 season (04/12/2026)",
+     "ru": "IMA/SC — отчёт о качестве воды для купания, сезон 2026–2027 (04.12.2026)"
+    }
    },
    {
     "name": "IMA/SC — mapa de balneabilidade",
-    "url": "https://balneabilidade.ima.sc.gov.br/"
+    "url": "https://balneabilidade.ima.sc.gov.br/",
+    "names": {
+     "es": "IMA/SC — mapa de calidad del agua de baño",
+     "en": "IMA/SC — bathing water quality map",
+     "ru": "IMA/SC — карта качества воды для купания"
+    }
    }
   ],
   "related": [
@@ -1239,15 +1364,30 @@
   "sources": [
    {
     "name": "Corpo de Bombeiros Militar de Santa Catarina — dicas de prevenção: praia",
-    "url": "https://www.cbm.sc.gov.br/index.php/dicas-de-prevencao/praia"
+    "url": "https://www.cbm.sc.gov.br/index.php/dicas-de-prevencao/praia",
+    "names": {
+     "es": "Cuerpo de Bomberos Militar de Santa Catarina — consejos de prevención en la playa",
+     "en": "Santa Catarina Military Fire Department — beach safety tips",
+     "ru": "Пожарная служба Санта-Катарины — советы по безопасности на пляже"
+    }
    },
    {
     "name": "SCTODODIA — significado das bandeiras segundo o CBMSC (22/12/2025)",
-    "url": "https://sctd.com.br/geral/saiba-o-que-significam-as-bandeiras-nas-praias/"
+    "url": "https://sctd.com.br/geral/saiba-o-que-significam-as-bandeiras-nas-praias/",
+    "names": {
+     "es": "SCTODODIA — significado de las banderas según el CBMSC (22/12/2025)",
+     "en": "SCTODODIA — meaning of beach flags according to CBMSC (22/12/2025)",
+     "ru": "SCTODODIA — значение флагов по данным CBMSC (22.12.2025)"
+    }
    },
    {
     "name": "IMA/SC — relatório de balneabilidade da temporada 2026-2027 (04/12/2026)",
-    "url": "https://www.ima.sc.gov.br/ima-divulga-primeiro-relatorio-de-balneabilidade-da-temporada-2026-2027/"
+    "url": "https://www.ima.sc.gov.br/ima-divulga-primeiro-relatorio-de-balneabilidade-da-temporada-2026-2027/",
+    "names": {
+     "es": "IMA/SC — informe de calidad del agua de baño, temporada 2026-2027 (04/12/2026)",
+     "en": "IMA/SC — bathing water quality report, 2026–2027 season (04/12/2026)",
+     "ru": "IMA/SC — отчёт о качестве воды для купания, сезон 2026–2027 (04.12.2026)"
+    }
    }
   ],
   "related": [

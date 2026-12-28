@@ -19,7 +19,7 @@ export interface InlinePostImage extends PostImage {
 /** Coleção de conteúdo editorial simples (sem banco). Itens marcados sample=true são exemplos. */
 export interface Post {
   updated?: string;
-  sources?: { name: string; url: string }[];
+  sources?: { name: string; url: string; names?: Partial<Record<Locale, string>> }[];
   related?: string[];
   guide?: Record<Locale, { sections: { heading: string; paragraphs: string[] }[]; faq: string[][] }>;
   slug: string;
