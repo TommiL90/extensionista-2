@@ -1,10 +1,12 @@
 "use client";
 import { MapPin } from "lucide-react";
-import { Map, MapControls, MapMarker, MarkerContent } from "@/components/ui/map";
+import { useState } from "react";
+import { Map, MapMarker, MarkerContent } from "@/components/ui/map";
+import { LocalizedMapControls, MapBoundary, MapStatus, mapLibreLocale } from "./map-support";
 import { Link } from "@/i18n/navigation";
 import type { Condition } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import type { Locale } from "@/messages";
+import type { Locale, Messages } from "@/messages";
 
 export interface PointMiniMapMarker {
   id: number;
@@ -72,14 +74,19 @@ export function PointMiniMap({
     openFullMap: string;
     point: string;
     statusShort: Record<Condition, string>;
+    ux: Messages["ux"];
   };
 }) {
   const allMarkers = [point, ...siblings.filter((s) => s.id !== point.id)];
+  const [attempt, setAttempt] = useState(0);
+  const retry = () => setAttempt((a) => a + 1);
 
   return (
     <div className="relative aspect-square max-h-72 w-full overflow-hidden rounded-2xl border bg-muted">
-      <Map theme="light" center={[point.lng, point.lat]} zoom={14} cooperativeGestures>
-        <MapControls showZoom showLocate={false} />
+      <MapBoundary key={attempt} ux={labels.ux} onRetry={retry}>
+      <Map theme="light" center={[point.lng, point.lat]} zoom={14} cooperativeGestures locale={mapLibreLocale(labels.ux)}>
+        <LocalizedMapControls ux={labels.ux} />
+        <MapStatus ux={labels.ux} onRetry={retry} />
         {allMarkers.map((m) => {
           const isCurrent = m.id === point.id;
           const aria = `${m.beach} · ${labels.point} ${m.id} · ${labels.statusShort[m.condition]}`;
@@ -87,7 +94,7 @@ export function PointMiniMap({
             <MapMarker key={m.id} longitude={m.lng} latitude={m.lat}>
               <MarkerContent>
                 {isCurrent ? (
-                  <span aria-label={aria}>
+                  <span role="img" aria-label={aria} className="flex size-11 items-center justify-center">
                     <StreetPin condition={m.condition} active />
                   </span>
                 ) : (
@@ -95,7 +102,7 @@ export function PointMiniMap({
                     href={"/pontos/" + m.id}
                     locale={locale}
                     aria-label={aria}
-                    className="block focus-visible:outline-none"
+                    className="flex size-11 items-center justify-center rounded-full"
                   >
                     <StreetPin condition={m.condition} active={false} />
                   </Link>
@@ -105,11 +112,12 @@ export function PointMiniMap({
           );
         })}
       </Map>
+      </MapBoundary>
 
       <Link
         href={`/praias?view=map&point=${point.id}`}
         locale={locale}
-        className="absolute left-2.5 top-2.5 z-10 inline-flex min-h-9 items-center gap-1.5 rounded-full border bg-card/95 px-3 text-xs font-bold text-foreground shadow-sm backdrop-blur-sm hover:bg-accent"
+        className="absolute left-2.5 top-2.5 z-10 inline-flex min-h-11 items-center gap-1.5 rounded-full border bg-card/95 px-3 text-xs font-bold text-foreground shadow-sm backdrop-blur-sm hover:bg-accent"
       >
         <MapPin className="size-3.5 text-primary" aria-hidden="true" />
         {labels.openFullMap}

@@ -363,6 +363,13 @@ const Map = forwardRef<MapRef, MapProps>(function Map(
 
         // Track load state
         instance.on("load", () => setIsLoaded(true));
+        // Registra erros anteriores à montagem dos componentes filhos.
+        instance.on("error", () => {
+          instance.getContainer().dataset.mapError = "true";
+        });
+        instance.on("load", () => {
+          delete instance.getContainer().dataset.mapError;
+        });
         instance.on("style.load", () => {
           styleSwapInFlightRef.current = false;
           setIsStyleLoaded(true);

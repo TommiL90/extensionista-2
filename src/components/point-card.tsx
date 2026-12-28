@@ -11,7 +11,7 @@ export function TopCard({ r, rank, locale, m }: { r: RankedPoint; rank: number; 
       <span className={"font-display flex size-12 shrink-0 items-center justify-center rounded-full text-xl " + (rank === 1 ? "bg-sun text-sun-foreground" : "bg-primary text-primary-foreground")} aria-label={"#" + rank}>{rank}</span>
       <div className="min-w-0 flex-1 space-y-1.5">
         <h3 className="text-lg font-bold leading-tight">
-          <Link href={"/pontos/" + r.point.point_id} locale={locale} className="after:absolute after:inset-0 focus-visible:outline-none">{r.point.beach_name}</Link>
+          <Link href={"/pontos/" + r.point.point_id} locale={locale} className="card-link after:absolute after:inset-0">{r.point.beach_name}</Link>
         </h3>
         <p className="text-sm text-muted-foreground">{m.point} {r.point.point_id} · {m.zones[r.point.zone]}</p>
         <p className="text-sm text-muted-foreground">{m.collection}: {r.sanitary.collection_date ? <time dateTime={r.sanitary.collection_date}>{formatDate(r.sanitary.collection_date, htmlLang[locale])}</time> : m.notAvailable}</p>

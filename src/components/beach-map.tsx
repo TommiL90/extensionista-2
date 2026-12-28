@@ -1,7 +1,10 @@
 "use client";
 import { ChevronRight, Navigation, X } from "lucide-react";
-import { useMemo, useState } from "react";
-import { Map, MapControls, MapMarker, MarkerContent } from "@/components/ui/map";
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { Map, MapMarker, MarkerContent, useMap } from "@/components/ui/map";
+import { distanceKm, formatDistance, type Coords } from "@/lib/geo";
+import { fill } from "@/lib/format";
+import { LocalizedMapControls, MapBoundary, MapStatus, mapLibreLocale } from "./map-support";
 import { Link } from "@/i18n/navigation";
 import { gmapsUrl, wazeUrl } from "@/lib/links";
 import { cn } from "@/lib/utils";
@@ -67,6 +70,9 @@ export function BeachMap({
   highlight,
   initialSelectedId = null,
   cooperative = true,
+  userLocation = null,
+  onLocate,
+  onShowList,
 }: {
   points: ExplorerPoint[];
   labels: ExplorerLabels;
@@ -74,8 +80,16 @@ export function BeachMap({
   highlight: number | null;
   initialSelectedId?: number | null;
   cooperative?: boolean;
+  userLocation?: Coords | null;
+  onLocate?: (coords: Coords) => void;
+  onShowList?: () => void;
 }) {
   const [selectedId, setSelectedId] = useState<number | null>(initialSelectedId);
+  const [attempt, setAttempt] = useState(0);
+  const [activeMarker, setActiveMarker] = useState<number | null>(initialSelectedId);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const helpId = useId();
+  const ux = labels.ux;
 
   const selected = useMemo(
     () => (selectedId != null ? points.find((p) => p.id === selectedId) ?? null : null),
@@ -96,11 +110,44 @@ export function BeachMap({
   }, [initialSelectedId, points]);
 
   const initialZoom = initialSelectedId != null ? 13 : 10;
+  const tabMarker =
+    activeMarker != null && points.some((p) => p.id === activeMarker) ? activeMarker : points[0]?.id ?? null;
+
+  const focusMarker = (id: number) => {
+    setActiveMarker(id);
+    rootRef.current?.querySelector<HTMLButtonElement>('[data-marker="' + id + '"]')?.focus({ preventScroll: true });
+  };
+
+  const onMarkerKey = (e: KeyboardEvent<HTMLButtonElement>, id: number) => {
+    const index = points.findIndex((p) => p.id === id);
+    let next = -1;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (index + 1) % points.length;
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (index - 1 + points.length) % points.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = points.length - 1;
+    if (next >= 0) {
+      e.preventDefault();
+      e.stopPropagation();
+      focusMarker(points[next].id);
+    }
+  };
+
+  const retry = () => setAttempt((a) => a + 1);
+  const actionClass = "inline-flex min-h-11 items-center rounded-lg border bg-background px-3 text-sm font-semibold hover:bg-accent";
+  const action = onShowList ? (
+    <button type="button" onClick={onShowList} className={actionClass}>{ux.mapList}</button>
+  ) : (
+    <Link href="/praias" locale={locale} className={actionClass}>{ux.mapList}</Link>
+  );
 
   return (
-    <div className="relative h-full overflow-hidden rounded-2xl border bg-muted">
-      <Map theme="light" center={initialCenter} zoom={initialZoom} cooperativeGestures={cooperative}>
-        <MapControls />
+    <div ref={rootRef} data-beach-map className="relative h-full overflow-hidden rounded-2xl border bg-muted">
+      <p id={helpId} className="sr-only">{ux.mapKeyboard}</p>
+      <MapBoundary key={attempt} ux={ux} action={action} onRetry={retry}>
+      <Map theme="light" center={initialCenter} zoom={initialZoom} cooperativeGestures={cooperative} locale={mapLibreLocale(ux)}>
+        <LocalizedMapControls ux={ux} onLocate={onLocate ?? (() => {})} />
+        <MapStatus ux={ux} action={action} onRetry={retry} />
+        <UserMarker location={userLocation} label={ux.mapLocate} />
         {points.map((p) => (
           <MapMarker
             key={p.id}
@@ -114,12 +161,18 @@ export function BeachMap({
             <MarkerContent>
               <button
                 type="button"
+                data-marker={p.id}
+                tabIndex={p.id === tabMarker ? 0 : -1}
+                aria-describedby={helpId}
+                aria-pressed={selectedId === p.id}
+                onFocus={() => setActiveMarker(p.id)}
+                onKeyDown={(e) => onMarkerKey(e, p.id)}
                 onClick={(e) => {
                   e.stopPropagation();
                   setSelectedId(p.id);
                 }}
                 aria-label={`${p.beach} · ${labels.point} ${p.id} · ${labels.statusShort[p.condition]}`}
-                className="cursor-pointer focus-visible:outline-none"
+                className="flex size-11 cursor-pointer items-center justify-center rounded-full"
               >
                 <Pin p={p} active={highlight === p.id || selectedId === p.id} />
               </button>
@@ -127,9 +180,10 @@ export function BeachMap({
           </MapMarker>
         ))}
       </Map>
+      </MapBoundary>
 
       {/* Compact Top-Left Legend */}
-      <ul className="pointer-events-none absolute left-2.5 top-2.5 z-10 flex flex-wrap gap-2 rounded-xl bg-card/95 px-2.5 py-1.5 text-[11px] font-semibold shadow-sm backdrop-blur-sm">
+      <ul className="pointer-events-none absolute left-2.5 right-16 top-2.5 z-[15] flex w-fit flex-wrap gap-2 rounded-xl bg-card/95 px-2.5 py-1.5 text-[11px] font-semibold shadow-sm backdrop-blur-sm">
         <li className="inline-flex items-center gap-1">
           <ShorelineBead condition="PROPRIA" size="xs" />
           {labels.statusShort.PROPRIA}
@@ -147,9 +201,17 @@ export function BeachMap({
       {/* Interactive Bottom Peek Card */}
       {selected && (
         <div
-          role="dialog"
+          role="region"
+          data-selected-card
           aria-label={selected.beach}
-          className="absolute inset-x-2.5 bottom-2.5 z-20 rounded-2xl border bg-card p-3.5 shadow-xl sm:left-auto sm:right-3 sm:w-96"
+          onKeyDown={(e) => {
+            if (e.key === "Escape") {
+              const id = selected.id;
+              setSelectedId(null);
+              focusMarker(id);
+            }
+          }}
+          className="absolute inset-x-2.5 bottom-2.5 z-20 max-h-[calc(100%-1.25rem)] overflow-y-auto rounded-2xl border bg-card p-3 shadow-xl sm:left-auto sm:right-3 sm:w-96"
         >
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0 flex-1">
@@ -161,22 +223,27 @@ export function BeachMap({
                   </span>
                 )}
               </div>
-              <h3 className="mt-1.5 truncate text-base font-extrabold text-foreground">
+              <h3 className="mt-1 text-base font-extrabold leading-snug break-words text-foreground">
                 {selected.beach}
               </h3>
-              <p className="truncate text-xs text-muted-foreground">
+              <p className="break-words text-xs text-muted-foreground">
                 {labels.point} {selected.id} · {labels.zones[selected.zone]}
-                {selected.collectionLabel ? ` · ${selected.collectionLabel}` : ""}
+                {" · " + labels.collection + ": " + (selected.collectionLabel ?? labels.notAvailable)}
               </p>
               {selected.reference && (
-                <p className="mt-0.5 line-clamp-1 text-xs text-muted-foreground">{selected.reference}</p>
+                <p className="mt-0.5 break-words text-xs text-muted-foreground">{selected.reference}</p>
               )}
+              {userLocation && <p className="mt-0.5 text-xs font-semibold text-foreground">{fill(ux.distance, { d: formatDistance(distanceKm(userLocation, selected), locale) })}</p>}
             </div>
 
             <button
               type="button"
-              onClick={() => setSelectedId(null)}
-              aria-label="Close"
+              onClick={() => {
+                const id = selected.id;
+                setSelectedId(null);
+                focusMarker(id);
+              }}
+              aria-label={ux.close}
               className="-mr-1 -mt-1 inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-accent hover:text-foreground"
             >
               <X className="size-4" aria-hidden="true" />
@@ -189,9 +256,11 @@ export function BeachMap({
                 <button
                   key={sib.id}
                   type="button"
+                  aria-pressed={sib.id === selected.id}
+                  aria-label={labels.point + " " + sib.id + " · " + labels.statusShort[sib.condition]}
                   onClick={() => setSelectedId(sib.id)}
                   className={cn(
-                    "inline-flex min-h-8 shrink-0 items-center gap-1 rounded-full border px-2 text-xs font-semibold",
+                    "inline-flex min-h-11 min-w-11 shrink-0 justify-center items-center gap-1 rounded-full border px-2 text-xs font-semibold",
                     sib.id === selected.id ? "border-primary bg-secondary text-secondary-foreground" : "border-border bg-background",
                   )}
                 >
@@ -232,5 +301,21 @@ export function BeachMap({
         </div>
       )}
     </div>
+  );
+}
+
+function UserMarker({ location, label }: { location: Coords | null; label: string }) {
+  const { map } = useMap();
+  useEffect(() => {
+    if (!map || !location) return;
+    map.easeTo({ center: [location.lng, location.lat], zoom: Math.max(map.getZoom(), 11), duration: 600 });
+  }, [map, location]);
+  if (!location) return null;
+  return (
+    <MapMarker longitude={location.lng} latitude={location.lat}>
+      <MarkerContent>
+        <span role="img" aria-label={label} className="block size-5 rounded-full border-4 border-background bg-primary shadow-md ring-2 ring-primary" />
+      </MarkerContent>
+    </MapMarker>
   );
 }
