@@ -30,7 +30,8 @@ import { cn } from "@/lib/utils";
 import { fmt, htmlLang, locales } from "@/messages";
 import { SITE_URL, scoreContext, usableMarine, formatDate, getRanking, points, traffic, weather, weekday } from "@/server/data";
 import { classifySports } from "@/server/marine";
-import { comfortScore, WEIGHTS } from "@/server/score";
+import { comfortScore, weatherComplete, WEIGHTS } from "@/server/score";
+import { weatherText } from "@/lib/weather-values";
 import { findCleanAlternative, normalizeImaCondition } from "@/server/view-models";
 
 type P = { params: Promise<{ locale: string; id: string }> };
@@ -387,7 +388,7 @@ export default async function PointPage({ params }: P) {
                         {m.temp}
                       </span>
                       <span className="font-display text-2xl tabular-nums text-foreground">
-                        {Math.round(r.day.temp_max)}°C
+                        {weatherText(r.day.temp_max, "°C", m.notAvailable)}
                       </span>
                     </div>
                     <dl className="divide-y divide-border/60 border-t border-border/60 text-sm tabular-nums">
@@ -397,8 +398,8 @@ export default async function PointPage({ params }: P) {
                           {m.wind}
                         </dt>
                         <dd className="font-bold">
-                          {Math.round(r.day.wind_mean)} km/h{" "}
-                          <span className="font-normal text-muted-foreground">({m.gusts} {Math.round(r.day.gust_max)})</span>
+                          {weatherText(r.day.wind_mean, " km/h", m.notAvailable)}{" "}
+                          <span className="font-normal text-muted-foreground">({m.gusts} {weatherText(r.day.gust_max, "", m.notAvailable)})</span>
                         </dd>
                       </div>
                       <div className="flex items-center justify-between py-2">
@@ -580,7 +581,7 @@ export default async function PointPage({ params }: P) {
 
               <div className="space-y-2">
                 {wx.days.map((d, idx) => {
-                  const dayScore = isPropria
+                  const dayScore = isPropria && weatherComplete(d)
                     ? comfortScore(
                         d,
                         r.sanitary.e_coli,
@@ -604,7 +605,7 @@ export default async function PointPage({ params }: P) {
                           <span className="inline-flex items-center gap-1" title={m.temp}>
                             <Thermometer className="size-3.5" aria-hidden="true" />
                             <span className="sr-only">{m.temp}: </span>
-                            {Math.round(d.apparent_mean)}°C
+                            {weatherText(d.apparent_mean, "°C", m.notAvailable)}
                           </span>
                           <span className="inline-flex items-center gap-1" title={m.ux.rainChance}>
                             <CloudRain className="size-3.5" aria-hidden="true" />
@@ -614,7 +615,7 @@ export default async function PointPage({ params }: P) {
                           <span className="inline-flex items-center gap-1" title={m.wind}>
                             <Wind className="size-3.5" aria-hidden="true" />
                             <span className="sr-only">{m.wind}: </span>
-                            {Math.round(d.wind_mean)} km/h
+                            {weatherText(d.wind_mean, " km/h", m.notAvailable)}
                           </span>
                         </span>
                         <span className="flex items-center gap-1.5">
@@ -631,7 +632,7 @@ export default async function PointPage({ params }: P) {
                       <dl className="grid grid-cols-2 gap-2 border-t border-border/60 bg-background/50 px-3.5 py-3 text-xs tabular-nums sm:grid-cols-4">
                         <div>
                           <dt className="text-muted-foreground">{m.gusts}</dt>
-                          <dd className="font-bold">{Math.round(d.gust_max)} km/h</dd>
+                          <dd className="font-bold">{weatherText(d.gust_max, " km/h", m.notAvailable)}</dd>
                         </div>
                         <div>
                           <dt className="text-muted-foreground">{m.rain} · {m.ux.rainChance}</dt>

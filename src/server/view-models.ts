@@ -1,4 +1,5 @@
 import "server-only";
+import { roundedWeather } from "@/lib/weather-values";
 import type { ConditionsView } from "@/lib/conditions";
 import { conditionsFor } from "./explain";
 import type { Condition, Zone } from "@/lib/types";
@@ -82,10 +83,10 @@ function toHomePointItem(r: RankedPoint, date: string, rank: number | null, lang
     score: r.score?.total ?? null,
     rank,
     gustWarning: r.gustWarning,
-    tempMax: r.day ? Math.round(r.day.temp_max) : null,
-    apparentMean: r.day ? Math.round(r.day.apparent_mean) : null,
-    windMean: r.day ? Math.round(r.day.wind_mean) : null,
-    gustMax: r.day ? Math.round(r.day.gust_max) : null,
+    tempMax: r.day ? roundedWeather(r.day.temp_max) : null,
+    apparentMean: r.day ? roundedWeather(r.day.apparent_mean) : null,
+    windMean: r.day ? roundedWeather(r.day.wind_mean) : null,
+    gustMax: r.day ? roundedWeather(r.day.gust_max) : null,
     precipSum: r.day ? r.day.precip_sum : null,
     precipProb: r.day ? r.day.precip_prob_max : null,
     waveMax: sea ? sea.wave_max : null,

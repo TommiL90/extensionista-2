@@ -1,4 +1,5 @@
 import "server-only";
+import { roundedWeather } from "@/lib/weather-values";
 import type { ExplorerLabels, ExplorerPoint } from "@/components/beach-explorer";
 import type { RankingResult } from "./ranking";
 import { htmlLang, type Locale, type Messages } from "@/messages";
@@ -30,9 +31,9 @@ export function explorerData(rank: RankingResult, m: Messages, locale: Locale = 
         score: r.score?.total ?? null,
         rank: topIds.includes(r.point.point_id) ? topIds.indexOf(r.point.point_id) + 1 : null,
         gustWarning: r.gustWarning,
-        tempMax: r.day ? Math.round(r.day.temp_max) : null,
-        windMean: r.day ? Math.round(r.day.wind_mean) : null,
-        gustMax: r.day ? Math.round(r.day.gust_max) : null,
+        tempMax: r.day ? roundedWeather(r.day.temp_max) : null,
+        windMean: r.day ? roundedWeather(r.day.wind_mean) : null,
+        gustMax: r.day ? roundedWeather(r.day.gust_max) : null,
         precipProb: r.day ? r.day.precip_prob_max : null,
         waveMax: sea ? sea.wave_max : null,
         sports,

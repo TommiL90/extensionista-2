@@ -110,3 +110,9 @@ export function comfortScore(day: DayWeather, eColi: number | null, history: (nu
 }
 
 export const GUST_WARNING_KMH = 40;
+
+/** Snapshot antigo ou incompleto: sem os valores essenciais, o ponto não recebe nota. */
+export function weatherComplete(d: DayWeather): boolean {
+  return [d.temp_max, d.apparent_mean, d.wind_mean, d.gust_max, d.precip_sum, d.precip_prob_max, d.cloud_mean, d.uv_max]
+    .every((v) => typeof v === "number" && Number.isFinite(v));
+}

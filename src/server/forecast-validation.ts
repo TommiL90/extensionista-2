@@ -20,6 +20,31 @@ export function validateWeather<T extends Hourly>(h: T): void {
     wind_direction_10m: series(0, 360),
     wind_gusts_10m: series(0, 500),
   }, "Open-Meteo");
+
+  // Cada dia precisa de ao menos um valor entre 9h e 17h para cada variável usada na nota.
+  // A direção do vento pode faltar: nesse caso a nota considera apenas a força.
+  const extra = {
+    precipitation: series(0, 1000),
+    precipitation_probability: series(0, 100),
+    cloud_cover: series(0, 100),
+    uv_index: series(0, 100),
+  };
+  check(h, extra, "Open-Meteo");
+  const days = new Map<string, number[]>();
+  h.time.forEach((t, i) => {
+    const d = t.slice(0, 10);
+    const list = days.get(d) ?? [];
+    const hr = Number(t.slice(11, 13));
+    if (hr >= 9 && hr <= 17) list.push(i);
+    days.set(d, list);
+  });
+  if (!days.size) throw new Error("Open-Meteo: previsão vazia");
+  const data = h as unknown as Record<string, (number | null)[]>;
+  for (const [d, idx] of days) {
+    for (const k of ["temperature_2m", "apparent_temperature", "wind_speed_10m", "wind_gusts_10m", ...Object.keys(extra)]) {
+      if (!idx.some((i) => data[k][i] != null)) throw new Error("Open-Meteo: sem dados de " + k + " em " + d + " entre 9h e 17h");
+    }
+  }
 }
 
 export function validateMarine<T extends Hourly>(h: T): void {

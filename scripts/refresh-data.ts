@@ -172,6 +172,10 @@ function aggregateMarine(h: Record<string, (number | null)[]> & { time: string[]
 
 const mean = (a: number[]) => (a.length ? a.reduce((s, v) => s + v, 0) / a.length : 0);
 const r1 = (n: number) => Math.round(n * 10) / 10;
+const requiredMax = (a: number[]) => {
+  if (!a.length) throw new Error("Open-Meteo: previsão incompleta");
+  return Math.max(...a);
+};
 function aggregate(h: Record<string, (number | null)[]> & { time: string[] }): DayWeather[] {
   const days = new Map<string, number[]>();
   h.time.forEach((t, i) => { const hr = Number(t.slice(11, 13)); if (hr >= 9 && hr <= 17) { const d = t.slice(0, 10); days.set(d, [...(days.get(d) ?? []), i]); } });
@@ -180,9 +184,9 @@ function aggregate(h: Record<string, (number | null)[]> & { time: string[] }): D
     const codes = v("weather_code", idx);
     const windDir = circularWind(idx.map((i) => h.wind_direction_10m[i]), idx.map((i) => h.wind_speed_10m[i]));
     return {
-      date, temp_max: r1(Math.max(...v("temperature_2m", idx))), apparent_mean: r1(mean(v("apparent_temperature", idx))),
+      date, temp_max: r1(requiredMax(v("temperature_2m", idx))), apparent_mean: r1(mean(v("apparent_temperature", idx))),
       wind_mean: r1(mean(v("wind_speed_10m", idx))), wind_dir: windDir ?? 0, wind_dir_available: windDir != null,
-      gust_max: r1(Math.max(...v("wind_gusts_10m", idx))), precip_sum: r1(v("precipitation", idx).reduce((s, x) => s + x, 0)),
+      gust_max: r1(requiredMax(v("wind_gusts_10m", idx))), precip_sum: r1(v("precipitation", idx).reduce((s, x) => s + x, 0)),
       precip_prob_max: Math.max(0, ...v("precipitation_probability", idx)), cloud_mean: Math.round(mean(v("cloud_cover", idx))),
       uv_max: r1(Math.max(0, ...v("uv_index", idx))), weather_code: codes.length ? Math.max(...codes) : 0,
     };

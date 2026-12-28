@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import type { RankedPoint } from "@/server/ranking";
 import { htmlLang, type Locale, type Messages } from "@/messages";
 import { formatDate } from "@/server/data";
+import { weatherText } from "@/lib/weather-values";
 import { GustBadge, StatusBadge } from "./status-badge";
 
 export function TopCard({ r, rank, locale, m }: { r: RankedPoint; rank: number; locale: Locale; m: Messages }) {
@@ -18,7 +19,7 @@ export function TopCard({ r, rank, locale, m }: { r: RankedPoint; rank: number; 
         <div className="flex flex-wrap gap-1.5"><StatusBadge condition={r.sanitary.condition} label={m.status[r.sanitary.condition]} />{r.gustWarning && <GustBadge label={m.gust} />}</div>
         {r.day && (
           <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-            <span className="inline-flex items-center gap-1"><Wind className="size-4" aria-hidden="true" />{m.wind}: {Math.round(r.day.wind_mean)} km/h ({m.gusts} {Math.round(r.day.gust_max)})</span>
+            <span className="inline-flex items-center gap-1"><Wind className="size-4" aria-hidden="true" />{m.wind}: {weatherText(r.day.wind_mean, " km/h", m.notAvailable)} ({m.gusts} {weatherText(r.day.gust_max, "", m.notAvailable)})</span>
             <span className="inline-flex items-center gap-1"><CloudRain className="size-4" aria-hidden="true" />{m.rain}: {r.day.precip_sum} mm · {r.day.precip_prob_max}%</span>
           </p>
         )}

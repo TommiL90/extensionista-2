@@ -4,7 +4,8 @@ import type { DayWeather, Point } from "@/lib/types";
 import { fmt, htmlLang, messages, type Locale } from "@/messages";
 import { scoreContext, weather } from "./data";
 import type { RankedPoint } from "./ranking";
-import { GUST_WARNING_KMH, waveKnown, windComponents, type ScoreContext } from "./score";
+import { isWeatherValue, weatherText } from "@/lib/weather-values";
+import { GUST_WARNING_KMH, weatherComplete, waveKnown, windComponents, type ScoreContext } from "./score";
 
 const sector = (deg: number) => Math.floor(((((deg % 360) + 360) % 360) + 22.5) / 45) % 8;
 const knownDir = (d: DayWeather) => d.wind_dir_available !== false && Number.isFinite(d.wind_dir);
@@ -14,6 +15,7 @@ export function whyToday(condition: string, d: DayWeather, ctx: ScoreContext, lo
   const t = messages[locale].tourist;
   if (condition === "IMPROPRIA") return t.unsuitable;
   if (condition !== "PROPRIA") return t.suspended;
+  if (!weatherComplete(d)) return t.generic;
   const sea = !ctx.lagoon && waveKnown(ctx.sea) ? ctx.sea : null;
   const w = sea ? new Intl.NumberFormat(htmlLang[locale], { maximumFractionDigits: 1 }).format(sea.wave_max) : "";
   const rel = windComponents(d, ctx.shoreBearing).relation;
@@ -52,16 +54,16 @@ export function conditionsFor(r: RankedPoint, date: string, locale: Locale): Con
   const dir = knownDir(d) ? directionText(d.wind_dir, locale) : null;
   return {
     why: whyToday(r.sanitary.condition, d, ctx, locale),
-    wind: Math.round(d.wind_mean) + " " + t.kmh,
+    wind: weatherText(d.wind_mean, " " + t.kmh, messages[locale].notAvailable),
     waves: ctx.lagoon ? t.lagoonShort : waveKnown(ctx.sea) ? num(ctx.sea.wave_max) + " m" : t.noWaveShort,
-    temp: Math.round(d.temp_max) + "°C",
+    temp: weatherText(d.temp_max, "°C", messages[locale].notAvailable),
     windLabel: t.wind,
     waveLabel: t.waves,
     tempLabel: t.temp,
     relation: t[rel],
     direction: dir?.direction ?? null,
     compass: dir?.compass ?? null,
-    gusts: fmt(t.gusts, { g: Math.round(d.gust_max) }),
+    gusts: isWeatherValue(d.gust_max) ? fmt(t.gusts, { g: Math.round(d.gust_max) }) : messages[locale].notAvailable,
     arrow: dir?.arrow ?? null,
   };
 }
@@ -70,7 +72,7 @@ export function windFlow(points: Point[], date: string): WindFlow[] {
   const byId = new Map(weather.points.map((w) => [w.point_id, w]));
   return points.flatMap((p) => {
     const d = byId.get(p.point_id)?.days.find((x) => x.date === date);
-    if (!d || !knownDir(d)) return [];
+    if (!d || !knownDir(d) || !isWeatherValue(d.wind_mean)) return [];
     return [{ lat: p.latitude, lng: p.longitude, to: Math.round((d.wind_dir + 180) % 360), speed: Math.round(d.wind_mean) }];
   });
 }
@@ -78,7 +80,7 @@ export function windFlow(points: Point[], date: string): WindFlow[] {
 /** Vento predominante da ilha para o resumo da página inicial. */
 export function islandWind(date: string, locale: Locale) {
   const t = messages[locale].tourist;
-  const days = weather.points.flatMap((w) => w.days.filter((d) => d.date === date));
+  const days = weather.points.flatMap((w) => w.days.filter((d) => d.date === date && isWeatherValue(d.wind_mean)));
   if (!days.length) return null;
   let x = 0, y = 0, speed = 0, n = 0;
   for (const d of days) {

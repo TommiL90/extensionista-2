@@ -1,5 +1,5 @@
 import "server-only";
-import { comfortScore, GUST_WARNING_KMH, type ScoreBreakdown, type ScoreContext } from "./score";
+import { comfortScore, GUST_WARNING_KMH, weatherComplete, type ScoreBreakdown, type ScoreContext } from "./score";
 import type { DayWeather, Point, PointWeather, SanitaryEntry, Zone } from "@/lib/types";
 
 export interface RankedPoint {
@@ -23,7 +23,7 @@ export function scorePoints(points: Point[], sanitary: SanitaryEntry[], weather:
     .map((p) => {
       const s = san.get(p.point_id)!;
       const day = wx.get(p.point_id)?.days.find((d) => d.date === date) ?? null;
-      const score = day && s.condition === "PROPRIA" ? comfortScore(day, s.e_coli, s.history.map((h) => h.e_coli), context?.(p, date)) : null;
+      const score = day && weatherComplete(day) && s.condition === "PROPRIA" ? comfortScore(day, s.e_coli, s.history.map((h) => h.e_coli), context?.(p, date)) : null;
       return { point: p, sanitary: s, day, score, gustWarning: !!day && day.gust_max >= GUST_WARNING_KMH };
     });
 }
