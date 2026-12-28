@@ -1,7 +1,7 @@
 import "server-only";
 import type { Condition, Zone } from "@/lib/types";
 import { htmlLang, type Locale } from "@/messages";
-import { formatDate, marine } from "./data";
+import { formatDate, usableMarine } from "./data";
 import { classifySports, type SportKey } from "./marine";
 import { compareRanked, type RankedPoint, type RankingResult } from "./ranking";
 import { distanceKm } from "@/lib/geo";
@@ -58,10 +58,8 @@ export interface CleanAlternative {
   score: number | null;
 }
 
-const marineByPoint = new Map(marine.points.map((m) => [m.point_id, m]));
-
 export function marineForPointDay(pointId: number, date: string) {
-  return marineByPoint.get(pointId)?.days.find((d) => d.date === date) ?? null;
+  return usableMarine(pointId, date);
 }
 
 function toHomePointItem(r: RankedPoint, date: string, rank: number | null, lang: string): HomePointItem {

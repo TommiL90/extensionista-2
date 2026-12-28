@@ -1,5 +1,5 @@
 import "server-only";
-import { comfortScore, GUST_WARNING_KMH, type ScoreBreakdown } from "./score";
+import { comfortScore, GUST_WARNING_KMH, type ScoreBreakdown, type ScoreContext } from "./score";
 import type { DayWeather, Point, PointWeather, SanitaryEntry, Zone } from "@/lib/types";
 
 export interface RankedPoint {
@@ -13,7 +13,9 @@ export interface RankedPoint {
 export interface RankingResult { date: string; top: RankedPoint[]; all: RankedPoint[]; incomplete: boolean }
 
 /** Junta pontos + snapshot sanitário + clima de um dia e calcula o score de cada ponto. */
-export function scorePoints(points: Point[], sanitary: SanitaryEntry[], weather: PointWeather[], date: string): RankedPoint[] {
+export type ContextFor = (point: Point, date: string) => ScoreContext;
+
+export function scorePoints(points: Point[], sanitary: SanitaryEntry[], weather: PointWeather[], date: string, context?: ContextFor): RankedPoint[] {
   const san = new Map(sanitary.map((s) => [s.point_id, s]));
   const wx = new Map(weather.map((w) => [w.point_id, w]));
   return points
@@ -21,7 +23,7 @@ export function scorePoints(points: Point[], sanitary: SanitaryEntry[], weather:
     .map((p) => {
       const s = san.get(p.point_id)!;
       const day = wx.get(p.point_id)?.days.find((d) => d.date === date) ?? null;
-      const score = day && s.condition === "PROPRIA" ? comfortScore(day, s.e_coli, s.history.map((h) => h.e_coli)) : null;
+      const score = day && s.condition === "PROPRIA" ? comfortScore(day, s.e_coli, s.history.map((h) => h.e_coli), context?.(p, date)) : null;
       return { point: p, sanitary: s, day, score, gustWarning: !!day && day.gust_max >= GUST_WARNING_KMH };
     });
 }
@@ -63,8 +65,8 @@ function compareTie(a: RankedPoint, b: RankedPoint) {
   return a.score?.total === b.score?.total && a.sanitary.e_coli === b.sanitary.e_coli && a.sanitary.collection_date === b.sanitary.collection_date;
 }
 
-export function rankDay(points: Point[], sanitary: SanitaryEntry[], weather: PointWeather[], date: string): RankingResult {
-  const all = scorePoints(points, sanitary, weather, date);
+export function rankDay(points: Point[], sanitary: SanitaryEntry[], weather: PointWeather[], date: string, context?: ContextFor): RankingResult {
+  const all = scorePoints(points, sanitary, weather, date, context);
   const top = buildTop5(all);
   return { date, top, all, incomplete: top.length < 5 };
 }

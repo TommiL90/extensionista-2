@@ -1,3 +1,5 @@
+import { familyMethod } from "./family";
+
 export const locales = ["pt", "es", "en", "ru"] as const;
 export type Locale = (typeof locales)[number];
 export const htmlLang: Record<Locale, string> = { pt: "pt-BR", es: "es", en: "en", ru: "ru" };
@@ -38,7 +40,7 @@ const pt = {
   trafficTitle: "Horários de trânsito intenso (estimativa)", trafficNote: "Orientação geral de horários típicos de pico no verão, não é trânsito em tempo real.",
   methodTitle: "Metodologia, fontes e limites",
   methodText: "Cada ponto de coleta do IMA/SC é cruzado com a previsão do tempo consultada nas coordenadas do próprio ponto, sem média por praia ou por região. A condição de balneabilidade é a da coleta oficial mais recente, sempre exibida com sua data. A previsão meteorológica, fornecida pela Open-Meteo, é calculada em uma grade de aproximadamente 9 a 11 km; por isso, pontos próximos da mesma praia podem apresentar a mesma previsão de vento, chuva e temperatura. O ranking recomenda apenas pontos classificados como próprios e ordena esses pontos pelo conforto previsto para o dia.",
-  weightsTitle: "Pesos do score (versão {v})", weights: { water: "Qualidade da água (E. coli da última coleta e histórico)", wind: "Vento e rajadas", rain: "Chuva (quantidade e probabilidade)", temp: "Temperatura / sensação térmica", sky: "Nuvens e UV" },
+  weightsTitle: "Pesos do score (versão {v})", weights: { water: "Qualidade da água (E. coli da última coleta e histórico)", waves: "Ondas (altura e período)", wind: "Vento, direção e rajadas", rain: "Chuva (quantidade e probabilidade)", temp: "Temperatura / sensação térmica", sky: "Nuvens e UV" },
   tiesTitle: "Desempates", ties: "Nota inteira → menor E. coli → coleta mais recente → zona ainda não representada → número do ponto. Máximo 1 ponto por praia.",
   sourcesTitle: "Fontes", sourceIma: "IMA/SC — Balneabilidade (relatório oficial e mapa público)", sourceMeteo: "Previsão: Open-Meteo.com (licença CC BY 4.0)", sourceCoords: "Coordenadas lidas do mapa público do IMA; não são coordenadas oficiais publicadas no PDF.",
   faqTitle: "Perguntas frequentes",
@@ -139,6 +141,7 @@ const pt = {
     "rainChance": "Chance de chuva"
   },
   plurals: {"beach":{"one":"{n} praia","few":"{n} praias","many":"{n} praias"},"point":{"one":"{n} ponto","few":"{n} pontos","many":"{n} pontos"},"proper":{"one":"{n} próprio","few":"{n} próprios","many":"{n} próprios"},"improper":{"one":"{n} impróprio","few":"{n} impróprios","many":"{n} impróprios"},"suspended":{"one":"{n} suspenso","few":"{n} suspensos","many":"{n} suspensos"},"see":{"one":"Ver {n} ponto","few":"Ver {n} pontos","many":"Ver {n} pontos"},"rescue":{"one":"Há {n} trecho próprio nesta praia","few":"Há {n} trechos próprios nesta praia","many":"Há {n} trechos próprios nesta praia"},"ratio":{"one":"{p}/{n} próprio","few":"{p}/{n} próprios","many":"{p}/{n} próprios"}},
+  family: familyMethod.pt,
 };
 export type Messages = typeof pt;
 
@@ -175,7 +178,7 @@ const es: Messages = {
   trafficTitle: "Horarios de tránsito intenso (estimación)", trafficNote: "Orientación general de horarios típicos de punta en verano, no es tránsito en tiempo real.",
   methodTitle: "Metodología, fuentes y límites",
   methodText: "Cada punto de muestreo del IMA/SC se cruza con el pronóstico del tiempo consultado en las coordenadas del propio punto, sin promedios por playa ni por región. La condición de balneabilidad es la de la muestra oficial más reciente, siempre mostrada con su fecha. El pronóstico, de Open-Meteo, se calcula en una grilla de aproximadamente 9 a 11 km; por eso, puntos cercanos de la misma playa pueden tener el mismo pronóstico de viento, lluvia y temperatura. El ranking recomienda solo puntos aptos y los ordena por el confort previsto para el día.",
-  weightsTitle: "Pesos del puntaje (versión {v})", weights: { water: "Calidad del agua (E. coli de la última muestra e historial)", wind: "Viento y ráfagas", rain: "Lluvia (cantidad y probabilidad)", temp: "Temperatura / sensación térmica", sky: "Nubes y UV" },
+  weightsTitle: "Pesos del puntaje (versión {v})", weights: { water: "Calidad del agua (E. coli de la última muestra e historial)", waves: "Olas (altura y período)", wind: "Viento, dirección y ráfagas", rain: "Lluvia (cantidad y probabilidad)", temp: "Temperatura / sensación térmica", sky: "Nubes y UV" },
   tiesTitle: "Desempates", ties: "Nota entera → menor E. coli → muestra más reciente → zona aún no representada → número de punto. Máximo 1 punto por playa.",
   sourcesTitle: "Fuentes", sourceIma: "IMA/SC — Balneabilidad (informe oficial y mapa público)", sourceMeteo: "Pronóstico: Open-Meteo.com (licencia CC BY 4.0)", sourceCoords: "Coordenadas leídas del mapa público del IMA; no son coordenadas oficiales publicadas en el PDF.",
   faqTitle: "Preguntas frecuentes",
@@ -276,6 +279,7 @@ const es: Messages = {
     "rainChance": "Probabilidad de lluvia"
   },
   plurals: {"beach":{"one":"{n} playa","few":"{n} playas","many":"{n} playas"},"point":{"one":"{n} punto","few":"{n} puntos","many":"{n} puntos"},"proper":{"one":"{n} apto","few":"{n} aptos","many":"{n} aptos"},"improper":{"one":"{n} no apto","few":"{n} no aptos","many":"{n} no aptos"},"suspended":{"one":"{n} suspendido","few":"{n} suspendidos","many":"{n} suspendidos"},"see":{"one":"Ver {n} punto","few":"Ver {n} puntos","many":"Ver {n} puntos"},"rescue":{"one":"Hay {n} tramo apto en esta playa","few":"Hay {n} tramos aptos en esta playa","many":"Hay {n} tramos aptos en esta playa"},"ratio":{"one":"{p}/{n} apto","few":"{p}/{n} aptos","many":"{p}/{n} aptos"}},
+  family: familyMethod.es,
 };
 
 const en: Messages = {
@@ -311,7 +315,7 @@ const en: Messages = {
   trafficTitle: "Heavy traffic hours (estimate)", trafficNote: "General guidance on typical summer peak hours, not real-time traffic.",
   methodTitle: "Methodology, sources and limits",
   methodText: "Each IMA/SC sampling point is matched with the weather forecast queried at that point's own coordinates, with no averaging by beach or region. Water status is the one from the latest official sample, always shown with its date. The forecast, provided by Open-Meteo, is computed on a grid of roughly 9 to 11 km, so nearby points on the same beach can share the same wind, rain and temperature forecast. The ranking only recommends suitable points and orders them by the comfort expected for the day.",
-  weightsTitle: "Score weights (version {v})", weights: { water: "Water quality (latest E. coli and history)", wind: "Wind and gusts", rain: "Rain (amount and probability)", temp: "Temperature / feels like", sky: "Clouds and UV" },
+  weightsTitle: "Score weights (version {v})", weights: { water: "Water quality (latest E. coli and history)", waves: "Waves (height and period)", wind: "Wind, direction and gusts", rain: "Rain (amount and probability)", temp: "Temperature / feels like", sky: "Clouds and UV" },
   tiesTitle: "Tie-breakers", ties: "Integer score → lower E. coli → more recent sample → zone not yet represented → point number. At most 1 point per beach.",
   sourcesTitle: "Sources", sourceIma: "IMA/SC — Bathing water quality (official report and public map)", sourceMeteo: "Forecast: Open-Meteo.com (CC BY 4.0 license)", sourceCoords: "Coordinates read from IMA's public map; they are not official coordinates published in the PDF.",
   faqTitle: "FAQ",
@@ -412,6 +416,7 @@ const en: Messages = {
     "rainChance": "Chance of rain"
   },
   plurals: {"beach":{"one":"{n} beach","few":"{n} beaches","many":"{n} beaches"},"point":{"one":"{n} point","few":"{n} points","many":"{n} points"},"proper":{"one":"{n} suitable","few":"{n} suitable","many":"{n} suitable"},"improper":{"one":"{n} not suitable","few":"{n} not suitable","many":"{n} not suitable"},"suspended":{"one":"{n} suspended","few":"{n} suspended","many":"{n} suspended"},"see":{"one":"See {n} point","few":"See {n} points","many":"See {n} points"},"rescue":{"one":"{n} suitable stretch on this beach","few":"{n} suitable stretches on this beach","many":"{n} suitable stretches on this beach"},"ratio":{"one":"{p}/{n} suitable","few":"{p}/{n} suitable","many":"{p}/{n} suitable"}},
+  family: familyMethod.en,
 };
 
 const ru: Messages = {
@@ -447,7 +452,7 @@ const ru: Messages = {
   trafficTitle: "Часы пробок (оценка)", trafficNote: "Общий ориентир по типичным часам пик летом, не данные о пробках в реальном времени.",
   methodTitle: "Методология, источники и ограничения",
   methodText: "Каждая точка отбора проб IMA/SC сопоставляется с прогнозом погоды по координатам самой точки, без усреднения по пляжу или району. Состояние воды — по последнему официальному отбору проб, всегда с датой. Прогноз Open-Meteo рассчитывается по сетке примерно 9–11 км, поэтому соседние точки одного пляжа могут иметь одинаковый прогноз ветра, дождя и температуры. Рейтинг рекомендует только пригодные точки и упорядочивает их по ожидаемому комфорту дня.",
-  weightsTitle: "Веса оценки (версия {v})", weights: { water: "Качество воды (E. coli последней пробы и история)", wind: "Ветер и порывы", rain: "Дождь (количество и вероятность)", temp: "Температура / ощущается как", sky: "Облачность и УФ" },
+  weightsTitle: "Веса оценки (версия {v})", weights: { water: "Качество воды (E. coli последней пробы и история)", waves: "Волны (высота и период)", wind: "Ветер, направление и порывы", rain: "Дождь (количество и вероятность)", temp: "Температура / ощущается как", sky: "Облачность и УФ" },
   tiesTitle: "При равенстве", ties: "Целая оценка → меньше E. coli → более свежая проба → ещё не представленная зона → номер точки. Не более 1 точки на пляж.",
   sourcesTitle: "Источники", sourceIma: "IMA/SC — качество воды на пляжах (официальный отчёт и публичная карта)", sourceMeteo: "Прогноз: Open-Meteo.com (лицензия CC BY 4.0)", sourceCoords: "Координаты взяты с публичной карты IMA; это не официальные координаты из PDF.",
   faqTitle: "Частые вопросы",
@@ -548,6 +553,7 @@ const ru: Messages = {
     "rainChance": "Вероятность дождя"
   },
   plurals: {"beach":{"one":"{n} пляж","few":"{n} пляжа","many":"{n} пляжей"},"point":{"one":"{n} точка","few":"{n} точки","many":"{n} точек"},"proper":{"one":"{n} пригодная","few":"{n} пригодные","many":"{n} пригодных"},"improper":{"one":"{n} непригодная","few":"{n} непригодные","many":"{n} непригодных"},"suspended":{"one":"{n} приостановленная","few":"{n} приостановленные","many":"{n} приостановленных"},"see":{"one":"Показать {n} точку","few":"Показать {n} точки","many":"Показать {n} точек"},"rescue":{"one":"На этом пляже есть {n} чистый участок","few":"На этом пляже есть {n} чистых участка","many":"На этом пляже есть {n} чистых участков"},"ratio":{"one":"Пригодных: {p}/{n}","few":"Пригодных: {p}/{n}","many":"Пригодных: {p}/{n}"}},
+  family: familyMethod.ru,
 };
 
 export const messages: Record<Locale, Messages> = { pt, es, en, ru };

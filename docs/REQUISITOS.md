@@ -80,6 +80,8 @@ Florianópolis es una ciudad turística y la información oficial de balneabilid
 
 ## 5. Score de confort y ranking
 
+> **Actualización 28/12/2026 (score 2.0.0):** pesos vigentes para baño en familia: agua 30%, olas 25%, viento y dirección 20%, lluvia 15%, temperatura 7%, nubosidad/UV 3%. Ver [SCORE-FAMILIA.md](SCORE-FAMILIA.md). Lo siguiente registra la versión inicial.
+
 - Filtro duro: solo puntos **próprios** en la última colecta entran al Top 5. Los impropios se muestran en la lista completa, marcados, nunca recomendados.
 - Score 0–100 por función pura, versionada y testeada. Pesos definidos por Tomi (2026-12-13): la temperatura pesa poco y ese peso se reparte entre calidad del agua y viento:
   - **Calidad del agua: 35%** — dentro de los puntos próprios, mejor puntaje para menor E. coli en la última colecta y mejor histórico de 5 semanas (criterio Conama 274/2000: propio = ≥80% de muestras ≤800 E. coli/100 mL; impropio si >20% supera 800 o la última colecta supera 2.000). Si el valor numérico de E. coli no está disponible en la fuente, todos los propios reciben el mismo subscore de calidad y decide el viento; nunca inventar el valor.

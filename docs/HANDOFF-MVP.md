@@ -24,6 +24,8 @@ Web pública para Florianópolis que cruza la balneabilidad oficial del IMA/SC *
 
 ## 3. Score (definido por Tomi)
 
+> **Actualización 28/12/2026 (score 2.0.0):** pesos vigentes para baño en familia: agua 30%, olas 25%, viento y dirección 20%, lluvia 15%, temperatura 7%, nubosidad/UV 3%. Ver [SCORE-FAMILIA.md](SCORE-FAMILIA.md). Lo siguiente registra la versión inicial.
+
 | Componente | Peso |
 |---|---|
 | Calidad del agua | 35% |

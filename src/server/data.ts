@@ -6,7 +6,9 @@ import marineJson from "../../data/marine.json";
 import statusJson from "../../data/status.json";
 import trafficJson from "../../data/traffic-peaks.json";
 import { rankDay } from "./ranking";
-import { computeFreshness, todayInFloripa } from "./freshness";
+import { computeFreshness, marineIsStale, todayInFloripa } from "./freshness";
+import { isLagoon, shoreBearing } from "./shore";
+import type { ScoreContext } from "./score";
 import { collectionRange, isSingleDate, type CollectionRange } from "./collection";
 import type { ImaSnapshot, MarineSnapshot, PipelineStatus, Point, WeatherSnapshot } from "@/lib/types";
 import { fmt, type Messages } from "@/messages";
@@ -27,8 +29,27 @@ export function rankingDate(now = new Date()): string {
   return days.includes(today) ? today : days[0] ?? today;
 }
 
+export function marineStale(now = new Date()) {
+  return marineIsStale(status, marine.fetched_at, now);
+}
+
+const marineIndex = new Map(marine.points.map((m) => [m.point_id, m]));
+
+/** Ondas utilizáveis: falha ou dado velho ⇒ null (fail-closed). Lagoas não usam ondas oceânicas. */
+export function usableMarine(pointId: number, date: string) {
+  if (marineStale()) return null;
+  const p = points.find((x) => x.point_id === pointId);
+  if (p && isLagoon(p)) return null;
+  const d = marineIndex.get(pointId)?.days.find((x) => x.date === date) ?? null;
+  return d && d.wave_available !== false ? d : null;
+}
+
+export function scoreContext(p: Point, date: string): ScoreContext {
+  return { shoreBearing: shoreBearing(p), sea: usableMarine(p.point_id, date), lagoon: isLagoon(p) };
+}
+
 export function getRanking(date = rankingDate()) {
-  return rankDay(points, ima.entries, weather.points, date);
+  return rankDay(points, ima.entries, weather.points, date, scoreContext);
 }
 
 export function getFreshness(now = new Date()) {

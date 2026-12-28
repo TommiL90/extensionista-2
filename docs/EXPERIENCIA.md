@@ -65,3 +65,7 @@
 2. Criar a conta de Instagram (`@qualpraia.floripa`, kit em `docs/INSTAGRAM-CONTA.md`) e commitar `.github/workflows/instagram-post.yml` (existe só local: a app de Muse não tem permissão de workflows no GitHub).
 3. Divulgação e aplicação na comunidade: LinkedIn, Instagram e feedback real, com prints por dia.
 4. Vídeo de apresentação de até 5 minutos, PDF de evidências no template, campos do AVA (inclui RU e nº de pessoas impactadas) e subida com margem.
+
+## 28/12/2026 — Score 2.0.0 para famílias
+
+- Pesos rebalanceados para turistas e famílias, incluindo ondas e direção do vento em relação à praia. Orientação aproximada derivada do OpenStreetMap. Ver docs/SCORE-FAMILIA.md.

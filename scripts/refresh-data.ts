@@ -12,6 +12,7 @@ import { z } from "zod";
 import { parseEcoliResult, parseImaReportText } from "../src/server/ima-parser";
 import { slugify, zoneForBeach } from "../src/server/zones";
 import { tideExtremes } from "../src/server/marine";
+import { circularWind, validateMarine, validateWeather } from "../src/server/forecast-validation";
 import type { DayMarine, DayWeather, ImaSnapshot, MarineSnapshot, PipelineStatus, Point, PointMarine, PointWeather, SanitaryEntry, WeatherSnapshot } from "../src/lib/types";
 
 const IMA = "https://balneabilidade.ima.sc.gov.br/";
@@ -114,7 +115,7 @@ async function refreshWeather(): Promise<void> {
     const json: OpenMeteoResponse | OpenMeteoResponse[] = OpenMeteoBatch.parse(await r.json());
     const arr: OpenMeteoResponse[] = Array.isArray(json) ? json : [json];
     if (arr.length !== batch.length) throw new Error("Open-Meteo devolveu " + arr.length + " de " + batch.length);
-    arr.forEach((res, k) => out.push({ point_id: batch[k].point_id, grid_latitude: res.latitude, grid_longitude: res.longitude, days: aggregate(res.hourly) }));
+    arr.forEach((res, k) => { validateWeather(res.hourly); out.push({ point_id: batch[k].point_id, grid_latitude: res.latitude, grid_longitude: res.longitude, days: aggregate(res.hourly) }); });
   }
   const snap: WeatherSnapshot = { fetched_at: now, cell_selection: "sea", model_note: "Open-Meteo best_match; grade de ~9–11 km; agregação 9h–17h (America/Sao_Paulo).", points: out };
   write("weather.json", snap);
@@ -140,8 +141,9 @@ async function refreshMarine(): Promise<void> {
     const json: OpenMeteoResponse | OpenMeteoResponse[] = OpenMeteoBatch.parse(await r.json());
     const arr: OpenMeteoResponse[] = Array.isArray(json) ? json : [json];
     if (arr.length !== batch.length) throw new Error("Marine devolveu " + arr.length + " de " + batch.length);
-    arr.forEach((res, k) => out.push({ point_id: batch[k].point_id, grid_latitude: res.latitude, grid_longitude: res.longitude, days: aggregateMarine(res.hourly) }));
+    arr.forEach((res, k) => { validateMarine(res.hourly); out.push({ point_id: batch[k].point_id, grid_latitude: res.latitude, grid_longitude: res.longitude, days: aggregateMarine(res.hourly) }); });
   }
+  if (!out.some((p) => p.days.some((d) => d.wave_available))) throw new Error("Open-Meteo Marine sem alturas de onda");
   const snap: MarineSnapshot = { fetched_at: now, model_note: "Open-Meteo Marine; ondas/swell/temperatura do mar e nível do mar com maré (modelo ~8 km, referência, não é tábua oficial da Marinha).", points: out };
   write("marine.json", snap);
   log("mar ok", out.length, "pontos");
@@ -158,6 +160,7 @@ function aggregateMarine(h: Record<string, (number | null)[]> & { time: string[]
     return {
       date,
       wave_max: r1(Math.max(0, ...v("wave_height", dayIdx))),
+      wave_available: v("wave_height", dayIdx).length > 0,
       wave_period_max: r1(Math.max(0, ...v("wave_period", dayIdx))),
       swell_max: r1(Math.max(0, ...v("swell_wave_height", dayIdx))),
       swell_dir: Math.round(mean(v("swell_wave_direction", dayIdx))),
@@ -175,9 +178,10 @@ function aggregate(h: Record<string, (number | null)[]> & { time: string[] }): D
   const v = (k: string, idx: number[]) => idx.map((i) => h[k][i]).filter((x): x is number => x != null);
   return [...days.entries()].map(([date, idx]) => {
     const codes = v("weather_code", idx);
+    const windDir = circularWind(idx.map((i) => h.wind_direction_10m[i]), idx.map((i) => h.wind_speed_10m[i]));
     return {
       date, temp_max: r1(Math.max(...v("temperature_2m", idx))), apparent_mean: r1(mean(v("apparent_temperature", idx))),
-      wind_mean: r1(mean(v("wind_speed_10m", idx))), wind_dir: Math.round(mean(v("wind_direction_10m", idx))),
+      wind_mean: r1(mean(v("wind_speed_10m", idx))), wind_dir: windDir ?? 0, wind_dir_available: windDir != null,
       gust_max: r1(Math.max(...v("wind_gusts_10m", idx))), precip_sum: r1(v("precipitation", idx).reduce((s, x) => s + x, 0)),
       precip_prob_max: Math.max(0, ...v("precipitation_probability", idx)), cloud_mean: Math.round(mean(v("cloud_cover", idx))),
       uv_max: r1(Math.max(0, ...v("uv_index", idx))), weather_code: codes.length ? Math.max(...codes) : 0,

@@ -1,5 +1,5 @@
 import { Clock } from "lucide-react";
-import { collectionRangeText, formatDateTime, getFreshness, ima, weather } from "@/server/data";
+import { collectionRangeText, formatDateTime, getFreshness, ima, marineStale, weather } from "@/server/data";
 import { fmt, htmlLang, type Locale, type Messages } from "@/messages";
 
 export function FreshnessBar({ locale, m }: { locale: Locale; m: Messages }) {
@@ -24,6 +24,11 @@ export function FreshnessBar({ locale, m }: { locale: Locale; m: Messages }) {
       {f.weatherStale && (
         <p role="status" className="rounded-xl border border-stale-border bg-stale p-3 text-sm font-medium text-stale-foreground">
           {fmt(m.staleWeather, { time: formatDateTime(weather.fetched_at, lang) })}
+        </p>
+      )}
+      {marineStale() && (
+        <p role="status" className="rounded-xl border border-stale-border bg-stale p-3 text-sm font-medium text-stale-foreground">
+          {m.family.stale}
         </p>
       )}
     </div>

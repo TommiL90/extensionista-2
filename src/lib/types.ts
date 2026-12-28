@@ -42,6 +42,7 @@ export interface DayWeather {
   apparent_mean: number;
   wind_mean: number;
   wind_dir: number;
+  wind_dir_available?: boolean;
   gust_max: number;
   precip_sum: number;
   precip_prob_max: number;
@@ -57,6 +58,8 @@ export interface WeatherSnapshot { fetched_at: string; model_note: string; cell_
 export interface DayMarine {
   date: string;
   wave_max: number;
+  /** false quando a API não trouxe altura de onda; ausente nos snapshots antigos. */
+  wave_available?: boolean;
   wave_period_max: number;
   swell_max: number;
   swell_dir: number;

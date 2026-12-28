@@ -16,6 +16,11 @@ export function computeFreshness(status: PipelineStatus, reportDate: string, wea
 }
 
 /** Data de hoje (yyyy-mm-dd) no fuso de Florianópolis. */
+export function marineIsStale(status: PipelineStatus, fetchedAt: string, now = new Date()): boolean {
+  const age = (now.getTime() - new Date(fetchedAt).getTime()) / 3600000;
+  return !status.marine?.ok || !Number.isFinite(age) || age > WEATHER_MAX_AGE_HOURS;
+}
+
 export function todayInFloripa(now = new Date()): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(now);
 }

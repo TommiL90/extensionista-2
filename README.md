@@ -26,14 +26,17 @@ Projeto da **Atividade Extensionista II** (Uninter — Escola Superior Politécn
 4. Fail-closed: se o parser do IMA falhar, mantém o último snapshot válido e mostra aviso de dados desatualizados.
 5. Grade de ~9–11 km declarada na metodologia, no rodapé e na legenda.
 
-## Score (versão 1.1.0, `src/server/score.ts`)
+## Score (versão 2.0.0, `src/server/score.ts`)
+Perfil de banho em família. Detalhes, orientação das praias e falhas: [docs/SCORE-FAMILIA.md](docs/SCORE-FAMILIA.md).
+
 | Componente | Peso |
 |---|---|
-| Qualidade da água (E. coli da última coleta 70% + % das últimas 5 coletas ≤ 800 NMP 30%) | 35% |
-| Vento médio (60%) e rajada máxima (40%), 9h–17h | 35% |
-| Chuva (mm e probabilidade) | 20% |
-| Sensação térmica (ideal 24–30 °C) | 5% |
-| Nuvens e UV | 5% |
+| Qualidade da água (E. coli da última coleta 70% + % das últimas 5 coletas ≤ 800 NMP 30%) | 30% |
+| Ondas (altura e período, Open-Meteo Marine, grade ~8–9 km) | 25% |
+| Vento médio (60%) e rajada máxima (40%), considerando a direção em relação à praia, 9h–17h | 20% |
+| Chuva (mm e probabilidade) | 15% |
+| Sensação térmica (ideal 24–30 °C) | 7% |
+| Nuvens e UV | 3% |
 
 Resultados censurados do IMA ("<10", "<20", ">24196") entram pelo limite, com o texto original preservado em `e_coli_raw` e exibido no detalhe do ponto. Componente de água sem valor numérico vale 50 (regra neutra), nunca nota máxima.
 

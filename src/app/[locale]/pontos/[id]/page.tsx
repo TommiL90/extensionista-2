@@ -24,7 +24,7 @@ import { Link } from "@/i18n/navigation";
 import { pageMetadata, resolveLocale } from "@/lib/page";
 import { cn } from "@/lib/utils";
 import { fmt, htmlLang, locales } from "@/messages";
-import { SITE_URL, formatDate, getRanking, marine, points, traffic, weather, weekday } from "@/server/data";
+import { SITE_URL, scoreContext, usableMarine, formatDate, getRanking, points, traffic, weather, weekday } from "@/server/data";
 import { classifySports } from "@/server/marine";
 import { comfortScore, WEIGHTS } from "@/server/score";
 import { findCleanAlternative, normalizeImaCondition } from "@/server/view-models";
@@ -62,8 +62,7 @@ export default async function PointPage({ params }: P) {
 
   const pos = rank.top.findIndex((t) => t.point.point_id === r.point.point_id);
   const wx = weather.points.find((w) => w.point_id === r.point.point_id);
-  const marinePt = marine.points.find((w) => w.point_id === r.point.point_id);
-  const sea = marinePt?.days.find((d) => d.date === rank.date);
+  const sea = usableMarine(r.point.point_id, rank.date);
   const sports = sea && r.day ? classifySports(sea, r.day.wind_mean) : [];
   const corridors = traffic.corridors.filter((c) => c.zones.includes(r.point.zone));
   const siblings = rank.all.filter((x) => x.point.beach_id === r.point.beach_id);
@@ -556,9 +555,10 @@ export default async function PointPage({ params }: P) {
                         d,
                         r.sanitary.e_coli,
                         r.sanitary.history.map((h) => h.e_coli),
+                        scoreContext(r.point, d.date),
                       ).total
                     : null;
-                  const daySea = marinePt?.days.find((ms) => ms.date === d.date);
+                  const daySea = usableMarine(r.point.point_id, d.date);
 
                   return (
                     <details

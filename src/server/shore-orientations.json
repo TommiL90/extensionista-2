@@ -1,0 +1,517 @@
+{
+ "approximate": true,
+ "source": "OpenStreetMap contributors (ODbL), coastline and lagoon shorelines, 2026-12-28",
+ "method": "docs/SCORE-FAMILIA.md",
+ "points": {
+  "1": {
+   "beach_id": "praia-do-jardim-atlantico",
+   "bearing": 21,
+   "latitude": -27.5739648,
+   "longitude": -48.5974106
+  },
+  "2": {
+   "beach_id": "praia-do-balneario",
+   "bearing": 38,
+   "latitude": -27.5778913,
+   "longitude": -48.5786527
+  },
+  "3": {
+   "beach_id": "praia-do-matadouro",
+   "bearing": 68,
+   "latitude": -27.586032,
+   "longitude": -48.5772233
+  },
+  "4": {
+   "beach_id": "praia-da-saudade",
+   "bearing": 144,
+   "latitude": -27.6107708,
+   "longitude": -48.5793685
+  },
+  "5": {
+   "beach_id": "praia-do-meio",
+   "bearing": 147,
+   "latitude": -27.6136025,
+   "longitude": -48.5854263
+  },
+  "6": {
+   "beach_id": "praia-do-itaguacu",
+   "bearing": 186,
+   "latitude": -27.6166011,
+   "longitude": -48.5910994
+  },
+  "7": {
+   "beach_id": "praia-das-palmeiras",
+   "bearing": 214,
+   "latitude": -27.61601,
+   "longitude": -48.5947428
+  },
+  "8": {
+   "beach_id": "praia-do-bom-abrigo",
+   "bearing": 252,
+   "latitude": -27.6121472,
+   "longitude": -48.596807
+  },
+  "9": {
+   "beach_id": "praia-do-cacupe",
+   "bearing": 284,
+   "latitude": -27.5325607,
+   "longitude": -48.5252399
+  },
+  "10": {
+   "beach_id": "praia-do-cacupe",
+   "bearing": 214,
+   "latitude": -27.5428031,
+   "longitude": -48.5241159
+  },
+  "11": {
+   "beach_id": "beira-mar-norte",
+   "bearing": 326,
+   "latitude": -27.584685,
+   "longitude": -48.5489775
+  },
+  "12": {
+   "beach_id": "praia-de-santo-antonio-de-lisboa",
+   "bearing": 235,
+   "latitude": -27.5075802,
+   "longitude": -48.5200527
+  },
+  "13": {
+   "beach_id": "praia-de-santo-antonio-de-lisboa",
+   "bearing": 242,
+   "latitude": -27.5052721,
+   "longitude": -48.5226246
+  },
+  "14": {
+   "beach_id": "praia-do-sambaqui",
+   "bearing": 235,
+   "latitude": -27.4944366,
+   "longitude": -48.5253454
+  },
+  "15": {
+   "beach_id": "praia-do-sambaqui",
+   "bearing": 234,
+   "latitude": -27.4892714,
+   "longitude": -48.5378492
+  },
+  "16": {
+   "beach_id": "praia-da-daniela",
+   "bearing": 312,
+   "latitude": -27.4445991,
+   "longitude": -48.5240579
+  },
+  "17": {
+   "beach_id": "praia-do-forte",
+   "bearing": 307,
+   "latitude": -27.4342578,
+   "longitude": -48.5196849
+  },
+  "18": {
+   "beach_id": "praia-de-jurere",
+   "bearing": 2,
+   "latitude": -27.437989,
+   "longitude": -48.4910669
+  },
+  "19": {
+   "beach_id": "praia-de-jurere",
+   "bearing": 347,
+   "latitude": -27.4381747,
+   "longitude": -48.4863825
+  },
+  "20": {
+   "beach_id": "praia-de-canasvieiras",
+   "bearing": 0,
+   "latitude": -27.4277109,
+   "longitude": -48.4651065
+  },
+  "21": {
+   "beach_id": "praia-de-canasvieiras",
+   "bearing": 355,
+   "latitude": -27.4273642,
+   "longitude": -48.4583903
+  },
+  "22": {
+   "beach_id": "praia-de-canasvieiras",
+   "bearing": 348,
+   "latitude": -27.4263172,
+   "longitude": -48.4500519
+  },
+  "23": {
+   "beach_id": "praia-de-ponta-das-canas",
+   "bearing": 254,
+   "latitude": -27.3953059,
+   "longitude": -48.4334595
+  },
+  "24": {
+   "beach_id": "praia-brava",
+   "bearing": 47,
+   "latitude": -27.4050356,
+   "longitude": -48.4119853
+  },
+  "25": {
+   "beach_id": "praia-brava",
+   "bearing": 83,
+   "latitude": -27.3977424,
+   "longitude": -48.4142833
+  },
+  "26": {
+   "beach_id": "praia-da-lagoinha-do-norte",
+   "bearing": 334,
+   "latitude": -27.3897164,
+   "longitude": -48.4209797
+  },
+  "27": {
+   "beach_id": "praia-dos-ingleses",
+   "bearing": 62,
+   "latitude": -27.4250663,
+   "longitude": -48.3999077
+  },
+  "28": {
+   "beach_id": "praia-dos-ingleses",
+   "bearing": 45,
+   "latitude": -27.4365077,
+   "longitude": -48.3904063
+  },
+  "29": {
+   "beach_id": "praia-dos-ingleses",
+   "bearing": 9,
+   "latitude": -27.4435824,
+   "longitude": -48.3768117
+  },
+  "31": {
+   "beach_id": "praia-do-santinho",
+   "bearing": 94,
+   "latitude": -27.4629981,
+   "longitude": -48.376851
+  },
+  "32": {
+   "beach_id": "praia-da-barra-da-lagoa",
+   "bearing": 22,
+   "latitude": -27.5742388,
+   "longitude": -48.4235078
+  },
+  "33": {
+   "beach_id": "praia-da-joaquina",
+   "bearing": 136,
+   "latitude": -27.6286305,
+   "longitude": -48.4482998
+  },
+  "35": {
+   "beach_id": "praia-do-campeche",
+   "bearing": 114,
+   "latitude": -27.6898635,
+   "longitude": -48.4818292
+  },
+  "37": {
+   "beach_id": "lagoa-da-conceicao",
+   "bearing": 335,
+   "latitude": -27.6093828,
+   "longitude": -48.4443871
+  },
+  "38": {
+   "beach_id": "lagoa-da-conceicao",
+   "bearing": 82,
+   "latitude": -27.6046216,
+   "longitude": -48.4629515
+  },
+  "39": {
+   "beach_id": "lagoa-da-conceicao",
+   "bearing": 321,
+   "latitude": -27.6088745,
+   "longitude": -48.4421261
+  },
+  "41": {
+   "beach_id": "lagoa-da-conceicao",
+   "bearing": 71,
+   "latitude": -27.6159144,
+   "longitude": -48.4839737
+  },
+  "43": {
+   "beach_id": "lagoa-da-conceicao",
+   "bearing": 30,
+   "latitude": -27.6067365,
+   "longitude": -48.4619899
+  },
+  "44": {
+   "beach_id": "praia-da-armacao-do-pantano-do-sul",
+   "bearing": 47,
+   "latitude": -27.7501458,
+   "longitude": -48.5028229
+  },
+  "45": {
+   "beach_id": "praia-do-pantano-do-sul",
+   "bearing": 226,
+   "latitude": -27.7819668,
+   "longitude": -48.5080568
+  },
+  "47": {
+   "beach_id": "praia-do-ribeirao-da-ilha",
+   "bearing": 278,
+   "latitude": -27.7193935,
+   "longitude": -48.5642308
+  },
+  "48": {
+   "beach_id": "praia-da-tapera",
+   "bearing": 245,
+   "latitude": -27.6886181,
+   "longitude": -48.5682742
+  },
+  "49": {
+   "beach_id": "praia-da-base-aerea",
+   "bearing": 275,
+   "latitude": -27.676627,
+   "longitude": -48.5680442
+  },
+  "52": {
+   "beach_id": "praia-do-jose-mendes",
+   "bearing": 213,
+   "latitude": -27.6130814,
+   "longitude": -48.5469877
+  },
+  "53": {
+   "beach_id": "praia-de-jurere-internacional",
+   "bearing": 13,
+   "latitude": -27.4368042,
+   "longitude": -48.501953
+  },
+  "54": {
+   "beach_id": "praia-de-jurere",
+   "bearing": 327,
+   "latitude": -27.437422,
+   "longitude": -48.4827705
+  },
+  "55": {
+   "beach_id": "praia-de-canasvieiras",
+   "bearing": 359,
+   "latitude": -27.4274907,
+   "longitude": -48.4688435
+  },
+  "56": {
+   "beach_id": "praia-do-cachoeira-do-bom-jesus",
+   "bearing": 323,
+   "latitude": -27.4205655,
+   "longitude": -48.4347702
+  },
+  "57": {
+   "beach_id": "praia-dos-ingleses",
+   "bearing": 36,
+   "latitude": -27.4394396,
+   "longitude": -48.3864365
+  },
+  "58": {
+   "beach_id": "praia-dos-ingleses",
+   "bearing": 50,
+   "latitude": -27.4336727,
+   "longitude": -48.3931816
+  },
+  "59": {
+   "beach_id": "praia-de-canasvieiras",
+   "bearing": 0,
+   "latitude": -27.4277555,
+   "longitude": -48.4672706
+  },
+  "60": {
+   "beach_id": "praia-de-canasvieiras",
+   "bearing": 350,
+   "latitude": -27.4268005,
+   "longitude": -48.4723144
+  },
+  "61": {
+   "beach_id": "lagoa-da-conceicao",
+   "bearing": 1,
+   "latitude": -27.6091209,
+   "longitude": -48.4494922
+  },
+  "63": {
+   "beach_id": "praia-da-caiacangacu",
+   "bearing": 322,
+   "latitude": -27.7600322,
+   "longitude": -48.572674
+  },
+  "64": {
+   "beach_id": "praia-da-armacao-do-pantano-do-sul",
+   "bearing": 47,
+   "latitude": -27.7512962,
+   "longitude": -48.5017933
+  },
+  "65": {
+   "beach_id": "praia-da-solidao",
+   "bearing": 111,
+   "latitude": -27.7949416,
+   "longitude": -48.534708
+  },
+  "68": {
+   "beach_id": "praia-de-canajure",
+   "bearing": 306,
+   "latitude": -27.4316912,
+   "longitude": -48.4789046
+  },
+  "69": {
+   "beach_id": "praia-brava",
+   "bearing": 44,
+   "latitude": -27.4059031,
+   "longitude": -48.4116518
+  },
+  "70": {
+   "beach_id": "praia-de-ponta-das-canas",
+   "bearing": 286,
+   "latitude": -27.4136577,
+   "longitude": -48.4281449
+  },
+  "71": {
+   "beach_id": "praia-mole",
+   "bearing": 120,
+   "latitude": -27.6020862,
+   "longitude": -48.4328442
+  },
+  "72": {
+   "beach_id": "lagoa-da-conceicao",
+   "bearing": 44,
+   "latitude": -27.6259911,
+   "longitude": -48.476899
+  },
+  "74": {
+   "beach_id": "lagoa-do-peri",
+   "bearing": 293,
+   "latitude": -27.7265273,
+   "longitude": -48.5089763
+  },
+  "75": {
+   "beach_id": "praia-do-campeche",
+   "bearing": 103,
+   "latitude": -27.686247,
+   "longitude": -48.480933
+  },
+  "76": {
+   "beach_id": "praia-de-jurere",
+   "bearing": 13,
+   "latitude": -27.4327528,
+   "longitude": -48.5131555
+  },
+  "77": {
+   "beach_id": "praia-dos-ingleses",
+   "bearing": 70,
+   "latitude": -27.4201506,
+   "longitude": -48.402121
+  },
+  "78": {
+   "beach_id": "praia-dos-ingleses",
+   "bearing": 46,
+   "latitude": -27.4357871,
+   "longitude": -48.3911559
+  },
+  "79": {
+   "beach_id": "praia-brava",
+   "bearing": 96,
+   "latitude": -27.3931218,
+   "longitude": -48.4149547
+  },
+  "80": {
+   "beach_id": "praia-da-cachoeira-do-bom-jesus",
+   "bearing": 337,
+   "latitude": -27.4238973,
+   "longitude": -48.4418185
+  },
+  "81": {
+   "beach_id": "praia-de-canasvieiras",
+   "bearing": 353,
+   "latitude": -27.4270608,
+   "longitude": -48.4550107
+  },
+  "82": {
+   "beach_id": "praia-de-canasvieiras",
+   "bearing": 357,
+   "latitude": -27.4274593,
+   "longitude": -48.4614491
+  },
+  "84": {
+   "beach_id": "praia-da-daniela",
+   "bearing": 320,
+   "latitude": -27.447748,
+   "longitude": -48.5355778
+  },
+  "85": {
+   "beach_id": "praia-de-jurere-internacional",
+   "bearing": 22,
+   "latitude": -27.4347207,
+   "longitude": -48.508918
+  },
+  "86": {
+   "beach_id": "praia-da-lagoinha-do-norte",
+   "bearing": 351,
+   "latitude": -27.3888044,
+   "longitude": -48.4283194
+  },
+  "87": {
+   "beach_id": "praia-do-mocambique",
+   "bearing": 116,
+   "latitude": -27.5230492,
+   "longitude": -48.4170192
+  },
+  "88": {
+   "beach_id": "praia-da-barra-da-lagoa",
+   "bearing": 46,
+   "latitude": -27.5716143,
+   "longitude": -48.4269638
+  },
+  "89": {
+   "beach_id": "praia-do-campeche",
+   "bearing": 111,
+   "latitude": -27.6661915,
+   "longitude": -48.4756481
+  },
+  "90": {
+   "beach_id": "praia-do-campeche",
+   "bearing": 137,
+   "latitude": -27.6976085,
+   "longitude": -48.4898874
+  },
+  "91": {
+   "beach_id": "praia-do-morro-das-pedras",
+   "bearing": 105,
+   "latitude": -27.7178082,
+   "longitude": -48.5038093
+  },
+  "92": {
+   "beach_id": "praia-da-armacao-do-pantano-do-sul",
+   "bearing": 108,
+   "latitude": -27.7268321,
+   "longitude": -48.5068055
+  },
+  "93": {
+   "beach_id": "praia-do-pantano-do-sul",
+   "bearing": 142,
+   "latitude": -27.7847209,
+   "longitude": -48.5255377
+  },
+  "94": {
+   "beach_id": "beira-mar-norte",
+   "bearing": 336,
+   "latitude": -27.5864808,
+   "longitude": -48.553494
+  },
+  "95": {
+   "beach_id": "beira-mar-norte",
+   "bearing": 318,
+   "latitude": -27.583927,
+   "longitude": -48.5470533
+  },
+  "96": {
+   "beach_id": "lagoa-da-conceicao",
+   "bearing": 134,
+   "latitude": -27.6061674,
+   "longitude": -48.4662974
+  },
+  "97": {
+   "beach_id": "lagoa-da-conceicao",
+   "bearing": 305,
+   "latitude": -27.6234161,
+   "longitude": -48.4657276
+  },
+  "98": {
+   "beach_id": "praia-dos-ingleses",
+   "bearing": 61,
+   "latitude": -27.4261029,
+   "longitude": -48.3996518
+  }
+ }
+}

@@ -77,7 +77,7 @@ export function ShorelineBead({
   return <span title={label} aria-label={label} className={cn("inline-block shrink-0 rounded-full border-2 border-dashed border-stale-foreground bg-stale", dim, ring)} />;
 }
 
-/** Assinatura visual: barra proporcional 35/35/20/5/5 do conforto diário. */
+/** Assinatura visual: barra proporcional 30/25/20/15/7/3 do conforto diário. */
 export function ComfortBar({
   score,
   variant = "on-light",
@@ -90,11 +90,12 @@ export function ComfortBar({
   className?: string;
 }) {
   const segments: { key: keyof Omit<ScoreBreakdown, "total">; weight: number }[] = [
-    { key: "water", weight: 35 },
-    { key: "wind", weight: 35 },
-    { key: "rain", weight: 20 },
-    { key: "temp", weight: 5 },
-    { key: "sky", weight: 5 },
+    { key: "water", weight: 30 },
+    { key: "waves", weight: 25 },
+    { key: "wind", weight: 20 },
+    { key: "rain", weight: 15 },
+    { key: "temp", weight: 7 },
+    { key: "sky", weight: 3 },
   ];
   const track = variant === "on-dark" ? "bg-white/20" : "bg-muted";
   const fill = variant === "on-dark" ? "bg-sun" : "bg-primary";
