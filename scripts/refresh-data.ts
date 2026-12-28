@@ -163,7 +163,7 @@ function aggregateMarine(h: Record<string, (number | null)[]> & { time: string[]
       wave_available: v("wave_height", dayIdx).length > 0,
       wave_period_max: r1(Math.max(0, ...v("wave_period", dayIdx))),
       swell_max: r1(Math.max(0, ...v("swell_wave_height", dayIdx))),
-      swell_dir: Math.round(mean(v("swell_wave_direction", dayIdx))),
+      swell_dir: circularWind(dayIdx.map((i) => h.swell_wave_direction[i]), dayIdx.map((i) => h.swell_wave_height[i])),
       sea_temp: sst.length ? r1(mean(sst)) : null,
       tide_high: tides.high, tide_low: tides.low,
     };

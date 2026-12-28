@@ -450,7 +450,7 @@ export default async function PointPage({ params }: P) {
                       <div className="flex items-center justify-between py-2">
                         <dt className="text-muted-foreground">{m.swell}</dt>
                         <dd className="font-bold">
-                          {sea.swell_max} m · {sea.swell_dir}°
+                          {sea.swell_max} m · {sea.swell_dir != null ? sea.swell_dir + "°" : m.notAvailable}
                         </dd>
                       </div>
                       <div className="flex items-start justify-between gap-2 py-2">

@@ -63,7 +63,7 @@ export interface DayMarine {
   wave_available?: boolean;
   wave_period_max: number;
   swell_max: number;
-  swell_dir: number;
+  swell_dir: number | null;
   sea_temp: number | null;
   tide_high: { time: string; height: number }[];
   tide_low: { time: string; height: number }[];
