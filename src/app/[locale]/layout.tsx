@@ -1,8 +1,8 @@
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Viewport } from "next";
+import { preload } from "react-dom";
 import { NextIntlClientProvider } from "next-intl";
-import { Onest, Unbounded } from "next/font/google";
 import { MobileBottomNav } from "@/components/mobile-bottom-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -12,8 +12,6 @@ import { generateLocaleParams, resolveLocale, type LocaleParams } from "@/lib/pa
 import { htmlLang } from "@/messages";
 import "../globals.css";
 
-const onest = Onest({ subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"], variable: "--font-onest", display: "swap" });
-const unbounded = Unbounded({ subsets: ["latin", "cyrillic"], weight: ["600"], variable: "--font-unbounded", display: "swap" });
 
 export const generateStaticParams = generateLocaleParams;
 export const dynamicParams = false;
@@ -21,8 +19,11 @@ export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme
 
 export default async function LocaleLayout({ children, params }: LocaleParams & { children: React.ReactNode }) {
   const { locale, m } = await resolveLocale(params);
+  // Só o subconjunto latino é pré-carregado; cirílico (ru) e latin-ext são descobertos pelo CSS via unicode-range.
+  preload("/fonts/web/onest-latin.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  preload("/fonts/web/unbounded-latin.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   return (
-    <html lang={htmlLang[locale]} className={onest.variable + " " + unbounded.variable}>
+    <html lang={htmlLang[locale]}>
       <body className="min-h-dvh">
         <SvgSprite />
         <NextIntlClientProvider locale={locale} messages={{}}>
