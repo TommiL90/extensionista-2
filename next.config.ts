@@ -37,10 +37,19 @@ const securityHeaders = [
 // Cache Components desativado de propósito: o site é 100% estático (SSG) a partir de JSON versionado.
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  images: {
+    // AVIF primeiro (≈30–40% menor que WebP); navegadores sem AVIF recebem WebP.
+    formats: ["image/avif", "image/webp"],
+    // Maior largura de exibição ≈ 680 px (artigo) → 1920 cobre telas 2x; 2048/3840 só geravam o fallback gigante.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+    minimumCacheTTL: 2678400,
+  },
   turbopack: { rules: { "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" } } },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      // Arquivos de public/ sem hash no nome: 1 dia + revalidação em segundo plano (antes max-age=0).
+      { source: "/:dir(images|brand|fonts)/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=2592000" }] },
       { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }, { key: "Service-Worker-Allowed", value: "/" }] },
     ];
   },
