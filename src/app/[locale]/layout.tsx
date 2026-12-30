@@ -1,6 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import type { Viewport } from "next";
+import type { Metadata, Viewport } from "next";
+import { siteVerification } from "@/lib/safe-url";
 import { preload } from "react-dom";
 import { NextIntlClientProvider } from "next-intl";
 import { MobileBottomNav } from "@/components/mobile-bottom-nav";
@@ -16,6 +17,9 @@ import "../globals.css";
 export const generateStaticParams = generateLocaleParams;
 export const dynamicParams = false;
 export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#0A5C7D" }, { media: "(prefers-color-scheme: dark)", color: "#07161F" }] };
+
+const verification = siteVerification(process.env.GOOGLE_SITE_VERIFICATION, process.env.BING_SITE_VERIFICATION);
+export const metadata: Metadata = verification ? { verification } : {};
 
 export default async function LocaleLayout({ children, params }: LocaleParams & { children: React.ReactNode }) {
   const { locale, m } = await resolveLocale(params);

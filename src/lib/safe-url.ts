@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 /** Validação de URLs vindas de variáveis de ambiente (nunca confiar em configuração externa). */
 
 /** URL https cujo host está na lista; caso contrário null. */
@@ -29,4 +31,22 @@ export const FEEDBACK_FORM_HOSTS = ["docs.google.com", "forms.gle"] as const;
 export function safePhoneDigits(raw: string | undefined): string {
   const d = (raw ?? "").replace(/\D/g, "");
   return d.length >= 10 && d.length <= 15 ? d : "";
+}
+
+/** Código de verificação de buscador (só o valor de content); vazio ou inválido não é publicado. */
+export function safeVerificationCode(raw: string | undefined): string | null {
+  const value = raw?.trim();
+  if (!value) return null;
+  return /^[A-Za-z0-9_-]{1,256}$/.test(value) ? value : null;
+}
+
+/** Metadados de verificação do Google Search Console e do Bing Webmaster Tools; undefined se nenhum estiver definido. */
+export function siteVerification(google?: string, bing?: string): Metadata["verification"] {
+  const g = safeVerificationCode(google);
+  const b = safeVerificationCode(bing);
+  if (!g && !b) return undefined;
+  return {
+    ...(g ? { google: g } : {}),
+    ...(b ? { other: { "msvalidate.01": b } } : {}),
+  };
 }
