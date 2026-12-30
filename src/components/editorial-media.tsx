@@ -4,6 +4,10 @@ import { Link } from "@/i18n/navigation";
 import type { Locale, Messages } from "@/messages";
 import { formatEditorialDate } from "@/lib/format";
 
+// Larguras reais de exibição (o <main> tem max-w-6xl = 1152px e px-4 = 16px de cada lado).
+const CARD_SIZES_2 = "(max-width: 767px) calc(100vw - 2rem), (max-width: 1152px) calc(50vw - 1.5rem), 552px";
+const CARD_SIZES_3 = "(max-width: 767px) calc(100vw - 2rem), (max-width: 1152px) calc(33vw - 1.5rem), 363px";
+
 export function EditorialFigure({
   image,
   locale,
@@ -15,6 +19,7 @@ export function EditorialFigure({
   locale: Locale;
   photoCreditLabel: string;
   publicDomainLabel: string;
+  /** Só a imagem principal (LCP) do artigo. */
   priority?: boolean;
 }) {
   return (
@@ -25,8 +30,9 @@ export function EditorialFigure({
           alt={image.alt[locale]}
           width={image.width}
           height={image.height}
-          priority={priority}
-          sizes="(max-width: 768px) 100vw, 70ch"
+          preload={priority}
+          fetchPriority={priority ? "high" : undefined}
+          sizes="(max-width: 767px) calc(100vw - 2rem), 680px"
           className="aspect-[16/10] w-full object-cover"
         />
       </div>
@@ -54,11 +60,14 @@ export function EditorialCard({
   locale,
   m,
   headingAs: Heading = "h3",
+  columns = 2,
 }: {
   post: Post;
   locale: Locale;
   m: Messages;
   headingAs?: "h2" | "h3";
+  /** Colunas da grade de cartões a partir de md: 3 na home, 2 em /blog e /recomendacoes. */
+  columns?: 2 | 3;
 }) {
   const href = "/" + (post.kind === "blog" ? "blog" : "recomendacoes") + "/" + post.slug;
   const sectionLabel = post.kind === "blog" ? m.nav.blog : m.nav.reco;
@@ -71,7 +80,7 @@ export function EditorialCard({
           alt={post.image.alt[locale]}
           width={post.image.width}
           height={post.image.height}
-          sizes="(max-width: 768px) 100vw, 70ch"
+          sizes={columns === 3 ? CARD_SIZES_3 : CARD_SIZES_2}
           className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
         />
         <span className="sr-only">{post.image.credit}</span>

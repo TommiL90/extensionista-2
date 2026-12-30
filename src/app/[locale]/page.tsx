@@ -244,7 +244,7 @@ export default async function Home({ params }: LocaleParams) {
         </h2>
         <div className="grid gap-4 md:grid-cols-3">
           {posts.slice(0, 3).map((p) => (
-            <EditorialCard key={p.slug} post={p} locale={locale} m={m} />
+            <EditorialCard key={p.slug} post={p} locale={locale} m={m} columns={3} />
           ))}
         </div>
         <ul className="grid gap-x-4 sm:grid-cols-2">
