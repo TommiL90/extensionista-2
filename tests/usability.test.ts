@@ -4,6 +4,8 @@ import { formatEditorialDate, plural } from "@/lib/format";
 import { beachesReturnPath, preserveLocation } from "@/lib/navigation-url";
 import { messages } from "@/messages";
 import { getRanking } from "@/server/data";
+import { GET as getPoints } from "@/app/data/pontos.json/route";
+import { GET as getTop5 } from "@/app/data/top5.json/route";
 import { explorerData } from "@/server/explorer";
 import { buildHomeData, findCleanAlternative } from "@/server/view-models";
 import type { Condition } from "@/lib/types";
@@ -105,5 +107,17 @@ describe("dados enviados ao cliente", () => {
       expect(p).not.toHaveProperty("breakdown");
       expect(p).not.toHaveProperty("eColiRaw");
     }
+  });
+  it("não publica e_coli_raw nos JSON abertos", async () => {
+    const points = await getPoints().json();
+    const top = await getTop5().json();
+    expect(points.points.length).toBeGreaterThan(0);
+    expect(top.top5.length).toBeGreaterThan(0);
+    for (const p of [...points.points, ...top.top5]) {
+      expect(p).not.toHaveProperty("e_coli_raw");
+      expect(p).toHaveProperty("e_coli");
+      expect(p).toHaveProperty("collection_date");
+    }
+    expect(JSON.stringify([points, top])).not.toContain("e_coli_raw");
   });
 });
