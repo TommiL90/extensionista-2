@@ -6,6 +6,7 @@ import { Onest, Unbounded } from "next/font/google";
 import { MobileBottomNav } from "@/components/mobile-bottom-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { SvgSprite } from "@/components/svg-sprite";
 import { SwRegister } from "@/components/sw-register";
 import { generateLocaleParams, resolveLocale, type LocaleParams } from "@/lib/page";
 import { htmlLang } from "@/messages";
@@ -23,6 +24,7 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
   return (
     <html lang={htmlLang[locale]} className={onest.variable + " " + unbounded.variable}>
       <body className="min-h-dvh">
+        <SvgSprite />
         <NextIntlClientProvider locale={locale} messages={{}}>
           <SiteHeader locale={locale} m={m} />
           <main id="conteudo" className="mx-auto max-w-6xl px-4 pb-6 pt-3 sm:py-6">{children}</main>

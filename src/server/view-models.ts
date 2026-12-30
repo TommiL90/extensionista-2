@@ -1,5 +1,4 @@
 import "server-only";
-import { roundedWeather } from "@/lib/weather-values";
 import type { ConditionsView } from "@/lib/conditions";
 import { conditionsFor } from "./explain";
 import type { Condition, SportKey, Zone } from "@/lib/types";
@@ -21,17 +20,7 @@ export interface HomePointItem {
   collection: string | null;
   collectionLabel: string | null;
   score: number | null;
-  rank: number | null;
   gustWarning: boolean;
-  tempMax: number | null;
-  apparentMean: number | null;
-  windMean: number | null;
-  gustMax: number | null;
-  precipSum: number | null;
-  precipProb: number | null;
-  waveMax: number | null;
-  wavePeriod: number | null;
-  seaTemp: number | null;
   sports: SportKey[];
   conditions: ConditionsView | null;
 }
@@ -66,7 +55,7 @@ export function marineForPointDay(pointId: number, date: string) {
   return usableMarine(pointId, date);
 }
 
-function toHomePointItem(r: RankedPoint, date: string, rank: number | null, lang: string, locale: Locale): HomePointItem {
+function toHomePointItem(r: RankedPoint, date: string, lang: string, locale: Locale): HomePointItem {
   const sea = marineForPointDay(r.point.point_id, date);
   const sports = sea && r.day ? classifySports(sea, r.day.wind_mean) : [];
   return {
@@ -81,17 +70,7 @@ function toHomePointItem(r: RankedPoint, date: string, rank: number | null, lang
     collection: r.sanitary.collection_date,
     collectionLabel: r.sanitary.collection_date ? formatDate(r.sanitary.collection_date, lang) : null,
     score: r.score?.total ?? null,
-    rank,
     gustWarning: r.gustWarning,
-    tempMax: r.day ? roundedWeather(r.day.temp_max) : null,
-    apparentMean: r.day ? roundedWeather(r.day.apparent_mean) : null,
-    windMean: r.day ? roundedWeather(r.day.wind_mean) : null,
-    gustMax: r.day ? roundedWeather(r.day.gust_max) : null,
-    precipSum: r.day ? r.day.precip_sum : null,
-    precipProb: r.day ? r.day.precip_prob_max : null,
-    waveMax: sea ? sea.wave_max : null,
-    wavePeriod: sea ? sea.wave_period_max : null,
-    seaTemp: sea?.sea_temp ?? null,
     sports,
     conditions: conditionsFor(r, date, locale),
   };
@@ -99,12 +78,11 @@ function toHomePointItem(r: RankedPoint, date: string, rank: number | null, lang
 
 export function buildHomeData(rank: RankingResult, locale: Locale): HomeData {
   const lang = htmlLang[locale];
-  const topRankMap = new Map(rank.top.map((t, idx) => [t.point.point_id, idx + 1]));
-  const top5 = rank.top.map((t, idx) => toHomePointItem(t, rank.date, idx + 1, lang, locale));
+  const top5 = rank.top.map((t) => toHomePointItem(t, rank.date, lang, locale));
   const eligible = rank.all
     .filter((r) => r.sanitary.condition === "PROPRIA" && r.score != null)
     .sort(compareRanked)
-    .map((r) => toHomePointItem(r, rank.date, topRankMap.get(r.point.point_id) ?? null, lang, locale));
+    .map((r) => toHomePointItem(r, rank.date, lang, locale));
 
   const zoneOrder: Zone[] = ["norte", "leste", "sul", "centro"];
   const zones: ZoneSummary[] = zoneOrder.map((zone) => {

@@ -1,7 +1,8 @@
 "use client";
-import { ChevronRight, LocateFixed, Navigation } from "lucide-react";
+import { LocateFixed, Navigation } from "lucide-react";
+import { ChevronRight } from "./sprite-icons";
 import { Conditions } from "./conditions";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { gmapsUrl } from "@/lib/links";
 import type { SportKey, Zone } from "@/lib/types";
@@ -12,6 +13,7 @@ import { fill } from "@/lib/format";
 import { useGeolocation } from "./use-geolocation";
 import type { HomePointItem } from "@/server/view-models";
 import { IslandMiniMap } from "./island-mini-map";
+import { loadHomeDeferred } from "./home-deferred";
 import { GustBadge, StatusBadge } from "./status-badge";
 
 type LensKey = "all" | SportKey | Zone;
@@ -56,13 +58,14 @@ function pickTop5ForLens(top5: HomePointItem[], eligible: HomePointItem[], lens:
 
 export function HomeRanking({
   top5,
-  eligible,
+  eligible: eligibleProp,
   incomplete,
   locale,
   labels,
 }: {
   top5: HomePointItem[];
-  eligible: HomePointItem[];
+  /** Lista completa de pontos próprios; se omitida, é buscada sob demanda ao usar um filtro ou "perto de mim". */
+  eligible?: HomePointItem[];
   incomplete: boolean;
   locale: Locale;
   labels: HomeRankingLabels;
@@ -70,8 +73,31 @@ export function HomeRanking({
   const [lens, setLens] = useState<LensKey>("all");
   const [nearby, setNearby] = useState(false);
   const geo = useGeolocation();
+  const [loadedEligible, setLoadedEligible] = useState<HomePointItem[] | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const eligible = eligibleProp ?? loadedEligible;
+  const needsEligible = nearby || lens !== "all";
+
+  useEffect(() => {
+    if (eligibleProp || loadedEligible || !needsEligible) return;
+    let cancelled = false;
+    loadHomeDeferred(locale)
+      .then((d) => {
+        if (!cancelled) setLoadedEligible(d.eligible);
+      })
+      .catch(() => {
+        if (!cancelled) setLoadFailed(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [eligibleProp, loadedEligible, needsEligible, locale]);
+
+  // Enquanto a lista completa não chega, mantém o Top 5 padrão em vez de mostrar "sem resultados".
+  const waiting = needsEligible && !eligible && !loadFailed;
 
   const items = useMemo(() => {
+    if (!eligible) return top5;
     if (nearby && geo.coords) return nearestSuitable(eligible, geo.coords, 5);
     return pickTop5ForLens(top5, eligible, lens);
   }, [top5, eligible, lens, nearby, geo.coords]);
@@ -117,7 +143,7 @@ export function HomeRanking({
         : labels.zones[lens];
 
   return (
-    <div className="min-w-0 space-y-3">
+    <div className="min-w-0 space-y-3" aria-busy={waiting || undefined}>
       {/* Quick Lens Pill Rail */}
       <div className="-mx-4 flex items-center gap-1.5 overflow-x-auto px-4 py-0.5 no-scrollbar" role="group" aria-label={labels.ux.filters}>
         <button type="button" aria-pressed={!nearby && lens === "all"} onClick={() => chooseLens("all")} className={pillClass(!nearby && lens === "all")}>

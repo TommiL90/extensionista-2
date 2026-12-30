@@ -13,7 +13,6 @@ import { plural } from "@/lib/format";
 import { SITE_URL, collectionDates, formatDate, getRanking, ima, weather } from "@/server/data";
 import { buildHomeData } from "@/server/view-models";
 import { islandWind, windFlow } from "@/server/explain";
-import { explorerData } from "@/server/explorer";
 import { HowToRead, WindArrow, WindMapLegend } from "@/components/conditions";
 import { HomeWindMap } from "@/components/home-wind-map";
 
@@ -28,7 +27,6 @@ export default async function Home({ params }: LocaleParams) {
   const rank = getRanking();
   const homeData = buildHomeData(rank, locale);
   const wind = islandWind(rank.date, locale);
-  const explorer = explorerData(rank, m, locale);
   const c = collectionDates();
   const coverage = c ? (c.from === c.to ? c.from : c.from + "/" + c.to) : ima.report_date;
   const answer = fmt(m.answer, { date: formatDate(rank.date, lang), list: rank.top.map((t) => t.point.beach_name).join(", ") });
@@ -141,7 +139,6 @@ export default async function Home({ params }: LocaleParams) {
         </h2>
         <HomeRanking
           top5={homeData.top5}
-          eligible={homeData.eligible}
           incomplete={rank.incomplete}
           locale={locale}
           labels={{
@@ -201,7 +198,7 @@ export default async function Home({ params }: LocaleParams) {
               {wind.compass && <p className="text-[11px] text-muted-foreground">{wind.compass}</p>}
             </div>
           </div>
-          <HomeWindMap points={explorer.points} labels={explorer.labels} locale={locale} windFlow={windFlow(rank.all.map((r) => r.point), rank.date)} showLabel={m.ux.mapShow} />
+          <HomeWindMap locale={locale} windFlow={windFlow(rank.all.map((r) => r.point), rank.date)} showLabel={m.ux.mapShow} loadingLabel={m.ux.mapLoading} />
           <WindMapLegend t={m.tourist} locale={locale} />
         </section>
       )}

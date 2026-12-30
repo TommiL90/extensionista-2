@@ -30,12 +30,7 @@ export function explorerData(rank: RankingResult, m: Messages, locale: Locale = 
         collectionLabel: r.sanitary.collection_date ? formatDate(r.sanitary.collection_date, lang) : null,
         score: r.score?.total ?? null,
         rank: topIds.includes(r.point.point_id) ? topIds.indexOf(r.point.point_id) + 1 : null,
-        gustWarning: r.gustWarning,
-        tempMax: r.day ? roundedWeather(r.day.temp_max) : null,
         windMean: r.day ? roundedWeather(r.day.wind_mean) : null,
-        gustMax: r.day ? roundedWeather(r.day.gust_max) : null,
-        precipProb: r.day ? r.day.precip_prob_max : null,
-        waveMax: sea ? sea.wave_max : null,
         sports,
         conditions: conditionsFor(r, rank.date, locale),
       };

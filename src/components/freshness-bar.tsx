@@ -1,4 +1,4 @@
-import { Clock } from "lucide-react";
+import { Clock } from "./sprite-icons";
 import { collectionRangeText, formatDateTime, getFreshness, ima, marineStale, weather } from "@/server/data";
 import { fmt, htmlLang, type Locale, type Messages } from "@/messages";
 

@@ -1,4 +1,5 @@
-import { ArrowUp, BookOpen, Thermometer, Waves, Wind } from "lucide-react";
+import { BookOpen } from "lucide-react";
+import { ArrowUp, Thermometer, Waves, Wind } from "./sprite-icons";
 import { Link } from "@/i18n/navigation";
 import type { ConditionsView } from "@/lib/conditions";
 import { GUIDE } from "@/lib/guides";

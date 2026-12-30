@@ -1,10 +1,4 @@
-import {
-  ILHA_PATH,
-  LAGOA_CONCEICAO_PATH,
-  LAGOA_PERI_PATH,
-  MAINLAND_PATH,
-  projectFloripa,
-} from "@/lib/floripa-map-geometry";
+import { projectFloripa } from "@/lib/floripa-map-geometry";
 import type { Condition } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -125,14 +119,12 @@ export function IslandMiniMap({
       <svg
         viewBox="0 0 100 100"
         className="block size-full"
+        style={{ "--mm-ocean": ocean, "--mm-land": land, "--mm-stroke": stroke } as React.CSSProperties}
         role="img"
         aria-label={label}
       >
-        <rect width="100" height="100" fill={ocean} />
-        <path d={MAINLAND_PATH} fill={land} stroke={stroke} strokeWidth="0.9" strokeLinejoin="round" />
-        <path d={ILHA_PATH} fill={land} stroke={stroke} strokeWidth="0.9" strokeLinejoin="round" />
-        <path d={LAGOA_CONCEICAO_PATH} fill={ocean} stroke={stroke} strokeWidth="0.7" strokeLinejoin="round" />
-        <path d={LAGOA_PERI_PATH} fill={ocean} stroke={stroke} strokeWidth="0.7" strokeLinejoin="round" />
+        {/* Base definida uma vez em <SvgSprite> (layout) */}
+        <use href="#qp-minimap-base" />
 
         {ordered.map((p) => (
           <PinShape

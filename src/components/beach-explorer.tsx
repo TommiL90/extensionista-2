@@ -1,5 +1,6 @@
 "use client";
-import { ChevronDown, ChevronRight, List, LocateFixed, Map as MapIcon, Search, X } from "lucide-react";
+import { List, LocateFixed, Map as MapIcon, Search, X } from "lucide-react";
+import { ChevronDown, ChevronRight } from "./sprite-icons";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -29,12 +30,7 @@ export interface ExplorerPoint {
   collectionLabel?: string | null;
   score: number | null;
   rank: number | null;
-  gustWarning?: boolean;
-  tempMax?: number | null;
   windMean?: number | null;
-  gustMax?: number | null;
-  precipProb?: number | null;
-  waveMax?: number | null;
   sports?: SportKey[];
   conditions?: ConditionsView | null;
 }

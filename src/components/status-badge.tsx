@@ -1,4 +1,5 @@
-import { CircleCheck, Clock, TriangleAlert } from "lucide-react";
+import { TriangleAlert } from "lucide-react";
+import { CircleCheck, Clock } from "./sprite-icons";
 import type { Condition } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import type { ScoreBreakdown } from "@/server/score";
