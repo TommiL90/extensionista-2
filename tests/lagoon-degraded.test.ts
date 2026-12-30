@@ -4,9 +4,12 @@ import { comfortScore, MISSING_WAVE_COMPONENT } from "@/server/score";
 import { isLagoon } from "@/server/shore";
 import type { DayWeather } from "@/lib/types";
 
-const day: DayWeather = { date: "2026-12-28", temp_max: 28, apparent_mean: 27, wind_mean: 8, wind_dir: 90, gust_max: 18, precip_sum: 0, precip_prob_max: 0, cloud_mean: 0, uv_max: 8, weather_code: 0 };
 const lagoon = points.find(isLagoon)!;
 const ocean = points.find((p) => !isLagoon(p))!;
+// Usa um dia da previsão atual: uma data fixa deixa de existir a cada atualização dos dados.
+const marineDays = marine.points.find((p) => p.point_id === lagoon.point_id)?.days ?? [];
+const marineDay = marineDays.find((d) => d.wave_available !== false) ?? marineDays[0];
+const day: DayWeather = { date: marineDay?.date ?? "2026-12-28", temp_max: 28, apparent_mean: 27, wind_mean: 8, wind_dir: 90, gust_max: 18, precip_sum: 0, precip_prob_max: 0, cloud_mean: 0, uv_max: 8, weather_code: 0 };
 const initialOk = status.marine!.ok;
 const fresh = () => {
   vi.useFakeTimers();
