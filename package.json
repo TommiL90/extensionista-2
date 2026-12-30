@@ -9,6 +9,7 @@
     "lint": "eslint",
     "test": "vitest run",
     "data:refresh": "bun --conditions=react-server scripts/refresh-data.ts",
+    "indexnow": "bun scripts/indexnow.ts",
     "typecheck": "tsc --noEmit",
     "instagram:publish": "bun --conditions=react-server scripts/publish-instagram.ts"
   },

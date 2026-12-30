@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: refresh-data
@@ -17,6 +17,11 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: write
+    outputs:
+      before: ${{ steps.publish.outputs.before }}
+      after: ${{ steps.publish.outputs.after }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
@@ -27,9 +32,41 @@ jobs:
         run: bun run data:refresh
       - run: bun run test
       - name: Commit dos JSON se mudaram
+        id: publish
         run: |
           git config user.name "qualpraia-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          before=$(git rev-parse HEAD)
           git add data/
           git diff --cached --quiet || git commit -m "data: atualização automática $(date -u +%Y-%m-%dT%H:%MZ)"
           git push
+          after=$(git rev-parse HEAD)
+          if [ "$before" != "$after" ]; then
+            echo "before=$before" >> "$GITHUB_OUTPUT"
+            echo "after=$after" >> "$GITHUB_OUTPUT"
+          fi
+
+  indexnow:
+    name: Avisar IndexNow
+    needs: refresh
+    if: needs.refresh.outputs.after != '' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    continue-on-error: true
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ needs.refresh.outputs.after }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: "1.4.4"
+      - name: Esperar o deploy e enviar páginas alteradas
+        continue-on-error: true
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          BEFORE: ${{ needs.refresh.outputs.before }}
+        run: bun run indexnow --wait --since="$BEFORE" || echo "::warning::IndexNow falhou; os dados já foram publicados."
