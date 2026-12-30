@@ -38,7 +38,7 @@ Perfil de banho em família. Detalhes, orientação das praias e falhas: [docs/S
 | Sensação térmica (ideal 24–30 °C) | 7% |
 | Nuvens e UV | 3% |
 
-Resultados censurados do IMA ("<10", "<20", ">24196") entram pelo limite, com o texto original preservado em `e_coli_raw` e exibido no detalhe do ponto. Componente de água sem valor numérico vale 50 (regra neutra), nunca nota máxima.
+Resultados censurados do IMA ("<10", "<20", ">24196") entram pelo limite, com o texto original preservado no servidor em `e_coli_raw` e usado para exibir o detalhe do ponto; esse campo não é incluído nos JSON abertos `/data/top5.json` e `/data/pontos.json`. Componente de água sem valor numérico vale 50 (regra neutra), nunca nota máxima.
 
 Nota inteira 0–100. Desempates: nota → menor E. coli → coleta mais recente → zona ainda não representada → número do ponto. Testes com casos dourados em `tests/`.
 
@@ -82,7 +82,7 @@ Automático: `.github/workflows/refresh-data.yml` roda duas vezes por dia, às 0
 3. Variáveis de ambiente: `NEXT_PUBLIC_SITE_URL` (URL final) e `NEXT_PUBLIC_FEEDBACK_FORM_URL` (Google Form).
 4. **Firewall → Bot Management:** desativar o bloqueio de "AI bots" para que ChatGPT, Claude, Gemini e Perplexity possam ler o site. Testar: `curl -A "GPTBot" -I https://SEU-DOMINIO/pt` deve responder 200.
 5. **Analytics:** depois do primeiro deploy, ativar **Web Analytics** e **Speed Insights** no dashboard do projeto na Vercel (aba Analytics e aba Speed Insights, botão Enable). O código já inclui os componentes de Analytics e Speed Insights; o service worker não intercepta as rotas /_vercel/.
-6. Depois de publicar: Google Search Console e Bing Webmaster Tools com o `/sitemap.xml`.
+6. Depois de publicar: Google Search Console e Bing Webmaster Tools com o `/sitemap.xml` (veja [docs/INDEXACAO.md](docs/INDEXACAO.md)).
 
 ## Registro de acessos (evidência III)
 Não há persistência própria (sem banco, sem login). Para prints de fluxo de dados use o Vercel Web Analytics ou o painel do Google Forms; ver `docs/EXPERIENCIA.md`.
