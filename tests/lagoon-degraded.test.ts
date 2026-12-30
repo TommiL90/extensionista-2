@@ -1,12 +1,20 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { marine, points, scoreContext, status } from "@/server/data";
-import { comfortScore, MISSING_WAVE_COMPONENT } from "@/server/score";
+import { comfortScore, MISSING_WAVE_COMPONENT, waveKnown } from "@/server/score";
 import { isLagoon } from "@/server/shore";
 import type { DayWeather } from "@/lib/types";
 
-const day: DayWeather = { date: "2026-12-28", temp_max: 28, apparent_mean: 27, wind_mean: 8, wind_dir: 90, gust_max: 18, precip_sum: 0, precip_prob_max: 0, cloud_mean: 0, uv_max: 8, weather_code: 0 };
 const lagoon = points.find(isLagoon)!;
 const ocean = points.find((p) => !isLagoon(p))!;
+const oceanIds = new Set(points.filter((p) => !isLagoon(p)).map((p) => p.point_id));
+/** Dia com ondas no snapshot atual: o pipeline reescreve marine.json a cada refresh. */
+const forecastDate = marine.points
+  .filter((m) => oceanIds.has(m.point_id))
+  .flatMap((m) => m.days)
+  .find((d) => waveKnown(d))?.date;
+if (!forecastDate) throw new Error("snapshot marinho sem dia com ondas conhecidas");
+
+const day: DayWeather = { date: forecastDate, temp_max: 28, apparent_mean: 27, wind_mean: 8, wind_dir: 90, gust_max: 18, precip_sum: 0, precip_prob_max: 0, cloud_mean: 0, uv_max: 8, weather_code: 0 };
 const initialOk = status.marine!.ok;
 const fresh = () => {
   vi.useFakeTimers();
