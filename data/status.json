@@ -1,20 +1,20 @@
 {
   "ima": {
     "ok": true,
-    "last_attempt_at": "2027-01-01T17:56:37.657Z",
-    "last_success_at": "2027-01-01T17:56:37.657Z",
+    "last_attempt_at": "2027-01-01T21:30:16.804Z",
+    "last_success_at": "2027-01-01T21:30:16.804Z",
     "error": null
   },
   "weather": {
     "ok": true,
-    "last_attempt_at": "2027-01-01T17:56:37.657Z",
-    "last_success_at": "2027-01-01T17:56:37.657Z",
+    "last_attempt_at": "2027-01-01T21:30:16.804Z",
+    "last_success_at": "2027-01-01T21:30:16.804Z",
     "error": null
   },
   "marine": {
     "ok": true,
-    "last_attempt_at": "2027-01-01T17:56:37.657Z",
-    "last_success_at": "2027-01-01T17:56:37.657Z",
+    "last_attempt_at": "2027-01-01T21:30:16.804Z",
+    "last_success_at": "2027-01-01T21:30:16.804Z",
     "error": null
   }
 }
