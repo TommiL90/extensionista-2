@@ -1,5 +1,5 @@
 "use client";
-import { LocateFixed, Navigation } from "lucide-react";
+import { Kayak, ListOrdered, LocateFixed, Navigation, Waves, Wind } from "lucide-react";
 import { ChevronRight } from "./sprite-icons";
 import { Conditions } from "./conditions";
 import { useEffect, useMemo, useState } from "react";
@@ -120,87 +120,81 @@ export function HomeRanking({
   const distanceLabel = (p: HomePointItem) =>
     nearby && geo.coords ? fill(labels.ux.distance, { d: formatDistance(distanceKm(geo.coords, p), locale) }) : null;
 
-  const sportPills: { key: SportKey; label: string }[] = [
-    { key: "surf", label: labels.sports.surf.split("/")[0] },
-    { key: "kite", label: labels.sports.kite.split("/")[0] },
-    { key: "sup", label: labels.sports.sup.split("/")[0] },
-  ];
-  const zonePills: { key: Zone; label: string }[] = [
-    { key: "norte", label: labels.zones.norte },
-    { key: "leste", label: labels.zones.leste },
-    { key: "sul", label: labels.zones.sul },
-    { key: "centro", label: labels.zones.centro },
-  ];
-
-  const pillClass = (active: boolean) =>
+  const sports = [
+    { key: "surf", Icon: Waves },
+    { key: "kite", Icon: Wind },
+    { key: "sup", Icon: Kayak },
+  ] as const;
+  const regions: Zone[] = ["norte", "leste", "sul", "centro"];
+  const isActive = (key: LensKey) => !nearby && lens === key;
+  const toggleLens = (key: SportKey | Zone) => chooseLens(isActive(key) ? "all" : key);
+  const chip = (active: boolean, outlined = false) =>
     cn(
-      "inline-flex min-h-11 shrink-0 items-center rounded-full border px-3.5 text-sm font-semibold whitespace-nowrap transition-colors tap-press",
-      active ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-foreground hover:bg-accent",
+      "inline-flex min-h-11 min-w-11 flex-auto items-center justify-center gap-1.5 rounded-full border px-2 py-1 text-sm font-semibold leading-tight transition-colors tap-press sm:px-3.5 lg:flex-none",
+      active
+        ? "border-primary bg-primary text-primary-foreground"
+        : outlined ? "border-border bg-card text-foreground hover:bg-accent" : "border-transparent text-foreground hover:bg-secondary",
     );
 
   const t = labels.ranking;
   const hero = items[0];
   const rest = items.slice(1);
-  const activeLensLabel =
-    nearby && geo.coords
-      ? labels.ux.nearTitle
-      : lens === "all"
-      ? labels.bestToday
-      : lens === "surf" || lens === "kite" || lens === "sup"
-        ? labels.sports[lens].split("/")[0]
-        : labels.zones[lens];
+  const sport = sports.find(({ key }) => isActive(key));
+  const region = regions.find(isActive);
+  const activeLensLabel = nearby ? labels.ux.nearTitle
+    : sport ? labels.sports[sport.key].split("/")[0]
+    : region ? labels.zones[region]
+    : labels.bestToday;
 
-  const sport = sportPills.find((item) => !nearby && item.key === lens);
-  const region = zonePills.find((item) => !nearby && item.key === lens);
   const heroRank = top5.findIndex((point) => point.id === hero?.id) + 1;
   const emptyMessage = waiting ? t.loading : !eligible && loadFailed && needsEligible ? t.loadError : labels.noLensResults;
 
   return (
     <div className="min-w-0 space-y-3" aria-busy={waiting || undefined}>
-      {/* Quick Lens Pill Rail */}
-      <div className="flex flex-wrap items-center gap-1.5 py-0.5" role="group" aria-label={labels.ux.filters}>
-        <button type="button" aria-pressed={!nearby && lens === "all"} onClick={() => chooseLens("all")} className={pillClass(!nearby && lens === "all")}>
-          {labels.lensAll}
-        </button>
-        <button
-          type="button"
-          onClick={locate}
-          disabled={geo.state === "loading"}
-          aria-pressed={nearby && geo.coords != null}
-          aria-label={labels.ux.nearMe}
-          title={labels.locationNote}
-          className={cn(pillClass(nearby && geo.coords != null), "gap-1.5")}
-        >
-          <LocateFixed className="size-4 shrink-0" aria-hidden="true" />
-          {geo.state === "loading" ? labels.ux.locating : labels.ux.nearShort}
-        </button>
-        <div className="grid min-w-0 flex-auto grid-cols-2 gap-1.5 lg:hidden">
-          {[
-            { name: t.region, current: region, options: zonePills },
-            { name: t.activity, current: sport, options: sportPills },
-          ].map(({ name, current, options }) => (
-            <select
-              key={name}
-              aria-label={name}
-              className={cn(pillClass(!!current), "min-w-0 px-2")}
-              value={current?.key ?? "all"}
-              onChange={(e) => chooseLens(options.find((item) => item.key === e.target.value)?.key ?? "all")}
-            >
-              <option value="all">{name}</option>
-              {options.map((item) => <option key={item.key} value={item.key}>{item.label}</option>)}
-            </select>
-          ))}
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 py-0.5" role="group" aria-label={labels.ux.filters}>
+        <div className="flex flex-auto gap-1 rounded-full bg-secondary lg:flex-none">
+          <button type="button" aria-pressed={isActive("all")} onClick={() => chooseLens("all")} className={chip(isActive("all"))}>
+            <ListOrdered className="size-4 shrink-0" aria-hidden="true" />
+            {labels.lensAll}
+          </button>
+          <button
+            type="button"
+            onClick={locate}
+            disabled={geo.state === "loading"}
+            aria-pressed={nearby}
+            aria-label={labels.ux.nearMe}
+            title={labels.locationNote}
+            className={chip(nearby)}
+          >
+            <LocateFixed className="size-4 shrink-0" aria-hidden="true" />
+            {geo.state === "loading" ? labels.ux.locating : labels.ux.nearShort}
+          </button>
         </div>
-        <div className="hidden flex-wrap items-center gap-1.5 lg:flex">
-          {sportPills.map((s) => (
-            <button key={s.key} type="button" aria-pressed={!nearby && lens === s.key} onClick={() => chooseLens(s.key)} className={pillClass(!nearby && lens === s.key)}>
-              {s.label}
+        <div className="flex flex-auto gap-1.5 lg:flex-none" role="group" aria-label={t.activity}>
+          {sports.map(({ key, Icon }) => (
+            <button
+              key={key}
+              type="button"
+              aria-pressed={isActive(key)}
+              aria-label={labels.sports[key]}
+              onClick={() => toggleLens(key)}
+              className={chip(isActive(key), true)}
+            >
+              <Icon className={cn("size-4 shrink-0 max-[350px]:hidden", !isActive(key) && "text-primary")} aria-hidden="true" />
+              {labels.sports[key].split("/")[0]}
             </button>
           ))}
-          <span className="mx-0.5 h-5 w-px shrink-0 bg-border" aria-hidden="true" />
-          {zonePills.map((z) => (
-            <button key={z.key} type="button" aria-pressed={!nearby && lens === z.key} onClick={() => chooseLens(z.key)} className={pillClass(!nearby && lens === z.key)}>
-              {z.label}
+        </div>
+        <div className="flex min-w-0 flex-auto gap-0.5 lg:flex-none" role="group" aria-label={t.region}>
+          {regions.map((key) => (
+            <button
+              key={key}
+              type="button"
+              aria-pressed={isActive(key)}
+              onClick={() => toggleLens(key)}
+              className={cn(chip(isActive(key)), "px-1.5 sm:px-3")}
+            >
+              {labels.zones[key]}
             </button>
           ))}
         </div>
