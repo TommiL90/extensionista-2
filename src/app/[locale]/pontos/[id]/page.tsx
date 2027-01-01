@@ -19,7 +19,8 @@ import { FreshnessBar } from "@/components/freshness-bar";
 import { GuideLinks } from "@/components/guide-links";
 import { GUIDE } from "@/lib/guides";
 import { Conditions, HowToRead, WindMapLegend } from "@/components/conditions";
-import { conditionsFor, windFlow } from "@/server/explain";
+import { stormForecast } from "@/server/storm";
+import { conditionsFor, rankingAdvantage, windFlow } from "@/server/explain";
 import { JsonLd } from "@/components/json-ld";
 import { PointMiniMapSlot } from "@/components/point-mini-map-slot";
 import { PointStickyBar } from "@/components/point-sticky-bar";
@@ -53,7 +54,11 @@ export async function generateMetadata({ params }: P) {
     locale,
     "/pontos/" + id,
     r.point.beach_name + " (" + m.point + " " + id + ") — " + m.status[r.sanitary.condition] + " | QualPraia",
-    r.point.reference + ". " + m.disclaimer,
+    [
+      r.sanitary.collection_date && m.collection + " IMA/SC " + formatDate(r.sanitary.collection_date, htmlLang[locale]),
+      r.point.reference,
+      m.disclaimer,
+    ].filter(Boolean).join(" · "),
   );
 }
 
@@ -66,6 +71,10 @@ export default async function PointPage({ params }: P) {
   if (!r) notFound();
 
   const pos = rank.top.findIndex((t) => t.point.point_id === r.point.point_id);
+  const tied = pos >= 0 && rank.top.some((other, i) => i !== pos && other.score?.total === r.score?.total);
+  const advantage = pos === 0 && !tied ? rankingAdvantage(rank.top, locale) : null;
+  const context = scoreContext(r.point, rank.date);
+  const lagoonWind = context.lagoon && !context.marineDegraded;
   const wx = weather.points.find((w) => w.point_id === r.point.point_id);
   const sea = usableMarine(r.point.point_id, rank.date);
   const sports = sea && r.day ? classifySports(sea, r.day.wind_mean) : [];
@@ -93,14 +102,11 @@ export default async function PointPage({ params }: P) {
             "@type": "Beach",
             name: r.point.beach_name + " — " + m.point + " " + id,
             url,
-            description:
-              m.status[r.sanitary.condition] +
-              " (" +
-              m.collection +
-              ": " +
-              r.sanitary.collection_date +
-              ", IMA/SC). " +
+            description: [
+              m.status[r.sanitary.condition],
+              r.sanitary.collection_date && m.collection + " IMA/SC " + formatDate(r.sanitary.collection_date, lang),
               r.point.reference,
+            ].filter(Boolean).join(" · "),
             geo: { "@type": "GeoCoordinates", latitude: r.point.latitude, longitude: r.point.longitude },
             containedInPlace: { "@type": "City", name: "Florianópolis, SC, BR" },
           },
@@ -166,7 +172,7 @@ export default async function PointPage({ params }: P) {
               </div>
               {isPropria && pos >= 0 && (
                 <span className="font-display rounded-full bg-sun px-3 py-1 text-xs text-sun-foreground">
-                  #{pos + 1}
+                  {fmt(m.ranking.overall, { n: pos + 1 })}
                 </span>
               )}
             </div>
@@ -176,6 +182,9 @@ export default async function PointPage({ params }: P) {
                 <div className="flex items-end justify-between gap-4">
                   <div className="min-w-0 flex-1 space-y-2">
                     <p className="text-xs font-bold text-muted-foreground">{m.score}</p>
+                    <a href="#why" className="inline-flex min-h-9 items-center text-sm font-semibold text-primary underline">
+                      {fmt(m.ranking.whyScore, { n: r.score.total })}
+                    </a>
                     <ComfortBar score={r.score} variant="on-light" size="md" />
                   </div>
                   <div className="shrink-0 text-right">
@@ -186,10 +195,10 @@ export default async function PointPage({ params }: P) {
               ) : (
                 <div className="flex flex-col gap-2 text-foreground">
                   <p className="text-sm font-bold">
-                    {isImpropria ? m.notScored : m.suspendedNote}
+                    {isPropria ? m.notAvailable : isImpropria ? m.notScored : m.suspendedNote}
                   </p>
                   <p className="text-sm leading-relaxed">
-                    {isImpropria ? m.ux.improperExplain : m.ux.suspendedExplain}
+                    {isPropria ? m.tourist.generic : isImpropria ? m.ux.improperExplain : m.ux.suspendedExplain}
                   </p>
                   {isImpropria && r.sanitary.e_coli != null && r.sanitary.e_coli > 2000 && (
                     <p className="text-sm font-semibold leading-relaxed">
@@ -232,6 +241,45 @@ export default async function PointPage({ params }: P) {
             </section>
           )}
 
+          {r.score && (
+            <section aria-labelledby="why" className="space-y-3 rounded-2xl bg-card p-4 card-elevated">
+              <div className="flex items-center justify-between gap-2">
+                <h2 id="why" className="scroll-mt-24 text-lg font-extrabold">
+                  {m.why}
+                </h2>
+                <Link href="/metodologia" locale={locale} className="inline-flex min-h-11 items-center text-xs font-semibold text-primary underline">
+                  {m.understandFormula}
+                </Link>
+              </div>
+
+              <p className="text-sm text-muted-foreground">{m.ranking.scale}</p>
+              {advantage && <p className="text-sm font-semibold">{advantage}</p>}
+              {tied && <p className="text-sm"><strong>{m.ranking.tie}.</strong> {m.ties}</p>}
+              <ul className="space-y-2.5">
+                {(Object.keys(WEIGHTS) as (keyof typeof WEIGHTS)[]).map((k) => {
+                  if (lagoonWind && k === "waves") return null;
+                  const combined = lagoonWind && k === "wind";
+                  const pct = Math.round((combined ? WEIGHTS.wind + WEIGHTS.waves : WEIGHTS[k]) * 100);
+                  const val = r.score![k];
+                  return (
+                    <li key={k} className="space-y-1">
+                      <div className="flex items-baseline justify-between gap-2 text-sm">
+                        <span className="min-w-0 flex-1 font-medium text-foreground">
+                          {combined ? m.ranking.lagoonWind : m.weights[k]}{" "}
+                          <span className="text-xs font-semibold text-muted-foreground">({pct}%)</span>
+                        </span>
+                        <span className="shrink-0 font-bold tabular-nums text-foreground">{val}/100</span>
+                      </div>
+                      <div className="h-1 w-full overflow-hidden rounded-full bg-muted">
+                        <div style={{ width: `${val}%` }} className="h-full rounded-full bg-primary" />
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
+
           {/* B. Clean-Alternative Rescue Banner */}
           {cleanAlt && (
             <Link
@@ -262,10 +310,10 @@ export default async function PointPage({ params }: P) {
           {/* C. Sibling-Point Shoreline Switcher */}
           {siblings.length > 1 && (
             <section aria-labelledby="related" className="space-y-2 rounded-2xl bg-card p-4 card-elevated">
-              <h2 id="related" className="text-sm font-bold text-muted-foreground">
+              <h2 id="related" className="scroll-mt-24 text-sm font-bold text-muted-foreground">
                 {m.relatedPoints}
               </h2>
-              <ul className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 no-scrollbar">
+              <ul className="grid gap-2 sm:grid-cols-2">
                 {siblings.map((x) => {
                   const isCurrent = x.point.point_id === r.point.point_id;
                   return (
@@ -275,7 +323,7 @@ export default async function PointPage({ params }: P) {
                         locale={locale}
                         aria-current={isCurrent ? "page" : undefined}
                         className={cn(
-                          "inline-flex min-h-11 items-center gap-2 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors tap-press",
+                          "flex min-h-11 items-center gap-2 rounded-xl border px-3 py-2 text-sm font-semibold transition-colors tap-press",
                           isCurrent
                             ? "border-primary bg-secondary text-secondary-foreground"
                             : "border-border bg-background hover:bg-accent",
@@ -284,6 +332,9 @@ export default async function PointPage({ params }: P) {
                         <ShorelineBead condition={x.sanitary.condition} size="sm" />
                         <span>
                           {m.point} {x.point.point_id} · {m.statusShort[x.sanitary.condition]}
+                          <span className="block text-xs font-normal">
+                            {m.collection} · {x.sanitary.collection_date ? formatDate(x.sanitary.collection_date, lang) : m.notAvailable}
+                          </span>
                         </span>
                       </Link>
                     </li>
@@ -360,7 +411,7 @@ export default async function PointPage({ params }: P) {
           )}
         </aside>
 
-        {/* Remaining Main Content: Conditions + Score Breakdown + History + 5-Day Forecast */}
+        {/* Conditions, history and forecast */}
         <div className="min-w-0 space-y-6 lg:col-span-7">
           {/* D. Today's Conditions (clean hairline-divided cards, zero nested mini-boxes) */}
           {(r.day || sea) && (
@@ -386,13 +437,17 @@ export default async function PointPage({ params }: P) {
                     <div className="flex items-center justify-between pb-3">
                       <span className="inline-flex items-center gap-1.5 text-sm font-bold text-muted-foreground">
                         <Thermometer className="size-4 text-primary" aria-hidden="true" />
-                        {m.temp}
+                        {m.ranking.maxAir}
                       </span>
                       <span className="font-display text-2xl tabular-nums text-foreground">
                         {weatherText(r.day.temp_max, "°C", m.notAvailable)}
                       </span>
                     </div>
                     <dl className="divide-y divide-border/60 border-t border-border/60 text-sm tabular-nums">
+                      <div className="flex items-center justify-between gap-2 py-2">
+                        <dt className="text-muted-foreground">{m.ranking.meanFeels}</dt>
+                        <dd className="font-bold">{weatherText(r.day.apparent_mean, "°C", m.notAvailable)}</dd>
+                      </div>
                       <div className="flex items-center justify-between py-2">
                         <dt className="inline-flex items-center gap-1.5 text-muted-foreground">
                           <Wind className="size-3.5" aria-hidden="true" />
@@ -490,43 +545,6 @@ export default async function PointPage({ params }: P) {
             ]}
           />
 
-          {/* E. Visual Score Breakdown */}
-          <section aria-labelledby="why" className="space-y-3 rounded-2xl bg-card p-4 card-elevated">
-            <div className="flex items-center justify-between gap-2">
-              <h2 id="why" className="text-lg font-extrabold">
-                {m.why}
-              </h2>
-              <Link href="/metodologia" locale={locale} className="inline-flex min-h-11 items-center text-xs font-semibold text-primary underline">
-                {m.understandFormula}
-              </Link>
-            </div>
-
-            {r.score ? (
-              <ul className="space-y-2.5">
-                {(Object.keys(WEIGHTS) as (keyof typeof WEIGHTS)[]).map((k) => {
-                  const pct = Math.round(WEIGHTS[k] * 100);
-                  const val = r.score![k];
-                  return (
-                    <li key={k} className="space-y-1">
-                      <div className="flex items-baseline justify-between gap-2 text-sm">
-                        <span className="min-w-0 flex-1 font-medium text-foreground">
-                          {m.weights[k]}{" "}
-                          <span className="text-xs font-semibold text-muted-foreground">({pct}%)</span>
-                        </span>
-                        <span className="shrink-0 font-bold tabular-nums text-foreground">{val}/100</span>
-                      </div>
-                      <div className="h-1 w-full overflow-hidden rounded-full bg-muted">
-                        <div style={{ width: `${val}%` }} className="h-full rounded-full bg-primary" />
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            ) : (
-              <p className="text-sm text-muted-foreground">{m.whyNotRanked}</p>
-            )}
-          </section>
-
           {/* F. 5-Sample Sanitary History */}
           {historyNormalized.length > 0 && (
             <section aria-labelledby="hist" className="space-y-3 rounded-2xl bg-card p-4 card-elevated">
@@ -577,7 +595,10 @@ export default async function PointPage({ params }: P) {
                 <h2 id="fc" className="text-lg font-extrabold sm:text-xl">
                   {m.forecast}
                 </h2>
-                <p className="text-xs font-medium text-muted-foreground">{m.forecastGuardrail}</p>
+                <p className="text-sm font-medium text-muted-foreground">
+                  {m.forecastGuardrail}{" "}
+                  {isPropria && r.sanitary.collection_date && fmt(m.ranking.forecastSample, { date: formatDate(r.sanitary.collection_date, lang) })}
+                </p>
               </div>
 
               <div className="space-y-2">
@@ -590,6 +611,7 @@ export default async function PointPage({ params }: P) {
                         scoreContext(r.point, d.date),
                       ).total
                     : null;
+                  const storm = stormForecast(d, locale);
                   const daySea = usableMarine(r.point.point_id, d.date);
 
                   return (
@@ -598,14 +620,14 @@ export default async function PointPage({ params }: P) {
                       open={idx === 0}
                       className="group overflow-hidden rounded-2xl bg-card card-elevated"
                     >
-                      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 px-3.5 py-2.5 text-sm hover:bg-accent/40">
+                      <summary className="grid min-h-12 cursor-pointer list-none grid-cols-[auto_1fr_auto] items-center gap-2 px-3.5 py-2.5 text-sm hover:bg-accent/40">
                         <span className="min-w-20 font-bold capitalize text-foreground">
                           <time dateTime={d.date}>{weekday(d.date, lang)}</time>
                         </span>
                         <span className="flex flex-wrap items-center justify-end gap-x-2.5 gap-y-1 text-xs font-semibold text-muted-foreground tabular-nums">
-                          <span className="inline-flex items-center gap-1" title={m.temp}>
+                          <span className="inline-flex items-center gap-1" title={m.ranking.meanFeels}>
                             <Thermometer className="size-3.5" aria-hidden="true" />
-                            <span className="sr-only">{m.temp}: </span>
+                            <span className="sr-only">{m.ranking.meanFeels}: </span>
                             {weatherText(d.apparent_mean, "°C", m.notAvailable)}
                           </span>
                           <span className="inline-flex items-center gap-1" title={m.ux.rainChance}>
@@ -628,6 +650,12 @@ export default async function PointPage({ params }: P) {
                           )}
                           <ChevronDown className="size-4 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
                         </span>
+                        {storm && (
+                          <span className="col-span-full flex items-start gap-1.5 rounded-lg bg-warning p-2 font-bold text-warning-foreground">
+                            <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                            {storm}
+                          </span>
+                        )}
                       </summary>
 
                       <dl className="grid grid-cols-2 gap-2 border-t border-border/60 bg-background/50 px-3.5 py-3 text-xs tabular-nums sm:grid-cols-4">

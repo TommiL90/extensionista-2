@@ -26,11 +26,11 @@ export function SiteHeader({ locale, m }: { locale: Locale; m: Messages }) {
         {m.ux.skip}
       </a>
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 lg:h-16">
-        <Link href="/" locale={locale} className="flex min-h-11 shrink-0 items-center" aria-label="QualPraia">
+        <Link href="/" locale={locale} className="flex min-h-11 min-w-0 items-center" aria-label="QualPraia">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/logo-b-lockup.svg" alt="QualPraia" width={132} height={35} className="h-7 w-auto sm:h-8 dark:hidden" />
+          <img src="/brand/logo-b-lockup.svg" alt="QualPraia" width={132} height={35} className="h-7 w-auto max-w-full object-contain sm:h-8 dark:hidden" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/logo-b-lockup-dark.svg" alt="" width={132} height={35} className="hidden h-7 w-auto sm:h-8 dark:block" />
+          <img src="/brand/logo-b-lockup-dark.svg" alt="" width={132} height={35} className="hidden h-7 w-auto max-w-full object-contain sm:h-8 dark:block" />
         </Link>
 
         <nav aria-label={m.ux.mobileNav} className="hidden items-center gap-1 lg:flex">

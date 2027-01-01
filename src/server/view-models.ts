@@ -2,10 +2,11 @@ import "server-only";
 import type { ConditionsView } from "@/lib/conditions";
 import { conditionsFor } from "./explain";
 import type { Condition, SportKey, Zone } from "@/lib/types";
-import { htmlLang, type Locale } from "@/messages";
+import { htmlLang, messages, type Locale } from "@/messages";
 import { formatDate, usableMarine } from "./data";
 import { classifySports } from "./marine";
 import { compareRanked, type RankedPoint, type RankingResult } from "./ranking";
+import { plural } from "@/lib/format";
 import { distanceKm } from "@/lib/geo";
 
 export interface HomePointItem {
@@ -20,6 +21,7 @@ export interface HomePointItem {
   collection: string | null;
   collectionLabel: string | null;
   score: number | null;
+  coverage: string | null;
   gustWarning: boolean;
   sports: SportKey[];
   conditions: ConditionsView | null;
@@ -55,11 +57,28 @@ export function marineForPointDay(pointId: number, date: string) {
   return usableMarine(pointId, date);
 }
 
-function toHomePointItem(r: RankedPoint, date: string, lang: string, locale: Locale): HomePointItem {
+/** A cobertura é sempre da praia inteira, mesmo ao filtrar por trecho, esporte ou condição. */
+export function beachCoverage(rank: RankingResult, locale: Locale) {
+  const counts = new Map<string, { clean: number; total: number }>();
+  for (const { point, sanitary } of rank.all) {
+    const count = counts.get(point.beach_id) ?? { clean: 0, total: 0 };
+    count.total++;
+    if (sanitary.condition === "PROPRIA") count.clean++;
+    counts.set(point.beach_id, count);
+  }
+  return (id: string) => {
+    const count = counts.get(id);
+    if (!count || count.total < 2) return null;
+    return plural(messages[locale].plurals.ratio, count.clean, locale, { p: count.clean, n: count.total });
+  };
+}
+
+function toHomePointItem(r: RankedPoint, date: string, lang: string, locale: Locale, coverage: string | null): HomePointItem {
   const sea = marineForPointDay(r.point.point_id, date);
   const sports = sea && r.day ? classifySports(sea, r.day.wind_mean) : [];
   return {
     id: r.point.point_id,
+    coverage,
     beachId: r.point.beach_id,
     beach: r.point.beach_name,
     reference: r.point.reference,
@@ -78,11 +97,13 @@ function toHomePointItem(r: RankedPoint, date: string, lang: string, locale: Loc
 
 export function buildHomeData(rank: RankingResult, locale: Locale): HomeData {
   const lang = htmlLang[locale];
-  const top5 = rank.top.map((t) => toHomePointItem(t, rank.date, lang, locale));
+  const coverage = beachCoverage(rank, locale);
+  const toItem = (r: RankedPoint) => toHomePointItem(r, rank.date, lang, locale, coverage(r.point.beach_id));
+  const top5 = rank.top.map(toItem);
   const eligible = rank.all
     .filter((r) => r.sanitary.condition === "PROPRIA" && r.score != null)
     .sort(compareRanked)
-    .map((r) => toHomePointItem(r, rank.date, lang, locale));
+    .map(toItem);
 
   const zoneOrder: Zone[] = ["norte", "leste", "sul", "centro"];
   const zones: ZoneSummary[] = zoneOrder.map((zone) => {

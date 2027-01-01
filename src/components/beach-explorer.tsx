@@ -20,6 +20,7 @@ import type { TouristMessages } from "@/messages/tourist";
 export interface ExplorerPoint {
   id: number;
   beachId: string;
+  coverage: string | null;
   beach: string;
   reference: string;
   zone: Zone;
@@ -36,6 +37,7 @@ export interface ExplorerPoint {
 }
 
 export interface ExplorerLabels {
+  ranking: Messages["ranking"];
   list: string;
   map: string;
   all: string;
@@ -261,15 +263,22 @@ export function BeachExplorer({
     });
   }, [points, zone, statusFilter, sport, normalizedQ, labels.zones]);
 
-  const groupedBeaches = useMemo(() => {
-    const map = new Map<string, ExplorerPoint[]>();
-    for (const p of filtered) {
-      const list = map.get(p.beachId);
-      if (list) list.push(p);
-      else map.set(p.beachId, [p]);
+  const wholeBeaches = useMemo(() => {
+    const groups = new Map<string, ExplorerPoint[]>();
+    for (const point of points) {
+      const group = groups.get(point.beachId) ?? [];
+      group.push(point);
+      groups.set(point.beachId, group);
     }
-    const groups = [...map.entries()].map(([beachId, pts]) => {
-      const sortedPts = [...pts].sort((a, b) => {
+    return groups;
+  }, [points]);
+
+  const groupedBeaches = useMemo(() => {
+    const visible = new Set(filtered);
+    const groups = [...wholeBeaches.entries()].flatMap(([beachId, allPoints]) => {
+      const pts = allPoints.filter((point) => visible.has(point));
+      if (!pts.length) return [];
+      const sortedPts = pts.sort((a, b) => {
         if (sort === "wind") return (a.windMean ?? 999) - (b.windMean ?? 999) || a.id - b.id;
         return (b.score ?? -1) - (a.score ?? -1) || a.id - b.id;
       });
@@ -288,6 +297,9 @@ export function BeachExplorer({
         beach: sortedPts[0].beach,
         zone: sortedPts[0].zone,
         points: sortedPts,
+        allPoints,
+        improper: allPoints.filter((p) => p.condition === "IMPROPRIA").length,
+        suspended: allPoints.filter((p) => p.condition === "SUSPENSO").length,
         cleanCount: cleanPts.length,
         bestClean,
         topScore,
@@ -306,7 +318,7 @@ export function BeachExplorer({
       return b.topScore - a.topScore || b.cleanCount - a.cleanCount || a.beach.localeCompare(b.beach);
     });
     return groups;
-  }, [filtered, sort, normalizedQ, geo.coords]);
+  }, [wholeBeaches, filtered, sort, normalizedQ, geo.coords]);
 
   const hasActiveFilters = zone !== "all" || statusFilter !== "all" || sport !== "all" || query.trim().length > 0;
 
@@ -551,7 +563,7 @@ export function BeachExplorer({
             <ul className="space-y-3">
               {groupedBeaches.map((g) => {
                 // Single-Point Beach Card with Mini-Map Square
-                if (g.points.length === 1) {
+                if (g.allPoints.length === 1) {
                   const p = g.points[0];
                   return (
                     <li
@@ -599,7 +611,7 @@ export function BeachExplorer({
                       </div>
                       <div className="flex shrink-0 items-center gap-1">
                         {p.condition === "PROPRIA" && p.score != null ? (
-                          <span className="font-display text-xl tabular-nums text-foreground">{p.score}</span>
+                          <span className="font-display text-xl tabular-nums text-foreground"><span className="sr-only">{labels.score} </span>{p.score}</span>
                         ) : (
                           <span className="text-sm font-semibold text-muted-foreground">—</span>
                         )}
@@ -611,7 +623,8 @@ export function BeachExplorer({
                 }
 
                 // Multi-Point Beach Group Card with Mini-Map Square + Shoreline Beadline
-                const autoOpen = g.matchedReference || statusFilter === "IMPROPRIA" || statusFilter === "SUSPENSO";
+                const { allPoints } = g;
+                const autoOpen = g.points.length === 1 || g.matchedReference || statusFilter === "IMPROPRIA" || statusFilter === "SUSPENSO";
                 const focusPin = g.bestClean ?? g.points[0];
                 return (
                   <li key={g.beachId} className="min-w-0 overflow-hidden rounded-2xl bg-card card-elevated">
@@ -645,19 +658,35 @@ export function BeachExplorer({
                             <span
                               className={cn(
                                 "shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold tabular-nums",
-                                g.cleanCount > 0 ? "bg-propria text-propria-foreground" : "bg-impropria text-impropria-foreground",
+                                allPoints.length !== g.points.length ? "bg-secondary text-secondary-foreground" : g.cleanCount > 0 ? "bg-propria text-propria-foreground" : "bg-impropria text-impropria-foreground",
                               )}
                             >
-                              {plural(labels.plurals.ratio, g.cleanCount, locale, { p: g.cleanCount, n: g.points.length })}
+                              {focusPin.coverage}
                             </span>
                           </div>
 
                           {/* Signature Shoreline Beadline */}
                           <div className="flex flex-wrap items-center gap-1.5" aria-hidden="true">
-                            {g.points.map((pt) => (
+                            {allPoints.map((pt) => (
                               <ShorelineBead key={pt.id} condition={pt.condition} size="sm" />
                             ))}
                           </div>
+                          {(g.improper > 0 || g.suspended > 0) && (
+                            <p className="text-xs font-semibold">
+                              {[
+                                g.improper > 0 && plural(labels.plurals.improper, g.improper, locale),
+                                g.suspended > 0 && plural(labels.plurals.suspended, g.suspended, locale),
+                              ].filter(Boolean).join(" · ")}
+                            </p>
+                          )}
+                          {g.points.length < allPoints.length && (
+                            <div className="text-sm text-muted-foreground">
+                              {fill(labels.ranking.filtered, { n: g.points.length, total: allPoints.length })}{" "}
+                              <Link href={"/pontos/" + focusPin.id + "#related"} locale={locale} className="inline-flex min-h-10 items-center font-semibold text-primary underline">
+                                {plural(labels.plurals.see, allPoints.length, locale)}
+                              </Link>
+                            </div>
+                          )}
                           {geo.coords && <p className="text-xs font-semibold text-foreground">{distanceText(g.distance)}</p>}
                         </div>
                       </div>
@@ -675,10 +704,10 @@ export function BeachExplorer({
                               {g.bestClean.reference ? " · " + g.bestClean.reference : ""}
                             </span>
                             <span className="font-normal">{collectionText(g.bestClean)}</span>
-                            {g.bestClean.conditions && <span className="text-sm font-bold">{g.bestClean.conditions.why}</span>}
+                            {g.bestClean.conditions && <span className="text-sm font-bold">{g.bestClean.conditions.storm ?? g.bestClean.conditions.why}</span>}
                           </span>
                           <span className="inline-flex shrink-0 items-center gap-1 font-bold">
-                            {g.bestClean.score != null && <span className="font-display text-sm tabular-nums">{g.bestClean.score}</span>}
+                            {g.bestClean.score != null && <span className="font-display text-sm tabular-nums"><span className="sr-only">{labels.score} </span>{g.bestClean.score}</span>}
                             <ChevronRight className="size-3.5" aria-hidden="true" />
                           </span>
                         </Link>
@@ -721,7 +750,7 @@ export function BeachExplorer({
                             </div>
                             <div className="flex shrink-0 items-center gap-1">
                               {p.condition === "PROPRIA" && p.score != null ? (
-                                <span className="font-display text-base tabular-nums text-foreground">{p.score}</span>
+                                <span className="font-display text-base tabular-nums text-foreground"><span className="sr-only">{labels.score} </span>{p.score}</span>
                               ) : (
                                 <span className="text-xs font-semibold text-muted-foreground">—</span>
                               )}

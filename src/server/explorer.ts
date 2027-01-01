@@ -6,9 +6,10 @@ import { htmlLang, type Locale, type Messages } from "@/messages";
 import { formatDate } from "./data";
 import { classifySports } from "./marine";
 import { conditionsFor } from "./explain";
-import { marineForPointDay } from "./view-models";
+import { beachCoverage, marineForPointDay } from "./view-models";
 
 export function explorerData(rank: RankingResult, m: Messages, locale: Locale = "pt"): { points: ExplorerPoint[]; labels: ExplorerLabels } {
+  const coverage = beachCoverage(rank, locale);
   const topIds = rank.top.map((t) => t.point.point_id);
   const order = { PROPRIA: 0, IMPROPRIA: 1, SUSPENSO: 2 };
   const lang = htmlLang[locale];
@@ -20,6 +21,7 @@ export function explorerData(rank: RankingResult, m: Messages, locale: Locale = 
       return {
         id: r.point.point_id,
         beachId: r.point.beach_id,
+        coverage: coverage(r.point.beach_id),
         beach: r.point.beach_name,
         reference: r.point.reference,
         zone: r.point.zone,
@@ -37,6 +39,7 @@ export function explorerData(rank: RankingResult, m: Messages, locale: Locale = 
     });
 
   const labels: ExplorerLabels = {
+    ranking: m.ranking,
     list: m.viewList,
     map: m.viewMap,
     all: m.allZones,

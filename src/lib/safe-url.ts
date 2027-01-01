@@ -26,6 +26,7 @@ export function safeSiteUrl(raw: string | undefined, fallback: string): string {
 }
 
 export const FEEDBACK_FORM_HOSTS = ["docs.google.com", "forms.gle"] as const;
+export const feedbackUrl = safeExternalUrl(process.env.NEXT_PUBLIC_FEEDBACK_FORM_URL, FEEDBACK_FORM_HOSTS);
 
 /** Número de WhatsApp: só dígitos, 10 a 15 (E.164 com DDI); senão vazio. */
 export function safePhoneDigits(raw: string | undefined): string {

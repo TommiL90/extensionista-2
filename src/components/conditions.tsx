@@ -1,4 +1,4 @@
-import { BookOpen } from "lucide-react";
+import { BookOpen, TriangleAlert } from "lucide-react";
 import { ArrowUp, Thermometer, Waves, Wind } from "./sprite-icons";
 import { Link } from "@/i18n/navigation";
 import type { ConditionsView } from "@/lib/conditions";
@@ -19,7 +19,14 @@ export function Conditions({ c, variant = "compact", dark = false }: { c: Condit
   ];
   return (
     <div data-conditions className="w-full min-w-0 space-y-2">
+      {c.storm && (
+        <p className="flex items-start gap-2 rounded-xl bg-warning px-3 py-2 text-sm font-bold text-warning-foreground">
+          <TriangleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+          <span>{c.storm} · <a className="relative z-10 underline underline-offset-2" href="https://www.defesacivil.sc.gov.br/" target="_blank" rel="noopener noreferrer">{c.alerts}</a></span>
+        </p>
+      )}
       <p className={cn("text-sm font-bold leading-snug", variant === "full" && "text-base sm:text-lg")}>{c.why}</p>
+      {c.rainDetail && <p className="text-sm tabular-nums">{c.rainDetail}</p>}
       <dl className="flex flex-wrap gap-1.5">
         {items.map(({ key, Icon, label, value }) => (
           <div key={key} className={cn("inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold tabular-nums", dark ? "bg-white/15 text-primary-foreground" : "bg-secondary text-secondary-foreground")}>

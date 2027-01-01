@@ -50,6 +50,7 @@ export interface DayWeather {
   cloud_mean: number;
   uv_max: number;
   weather_code: number;
+  storm_hours?: string[];
 }
 
 export interface PointWeather { point_id: number; grid_latitude: number; grid_longitude: number; days: DayWeather[] }

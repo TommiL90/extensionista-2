@@ -17,6 +17,8 @@ export default async function Metodologia({ params }: LocaleParams) {
       <h1 className="text-3xl font-extrabold">{m.methodTitle}</h1>
       <p>{m.methodText}</p>
       <p className="font-semibold">{m.disclaimer}</p>
+      <p>{m.ranking.stormNote}</p>
+      <p>{m.ranking.sportOrder}</p>
       <section className="space-y-2"><h2 className="text-2xl font-extrabold">{fmt(m.weightsTitle, { v: SCORE_VERSION })}</h2>
         <ul className="list-disc pl-5">{(Object.keys(WEIGHTS) as (keyof typeof WEIGHTS)[]).map((k) => <li key={k}>{m.weights[k]}: <strong>{Math.round(WEIGHTS[k] * 100)}%</strong></li>)}</ul>
       </section>
@@ -25,7 +27,9 @@ export default async function Metodologia({ params }: LocaleParams) {
         <p>{m.family.rationale}</p>
         <h3 className="text-xl font-bold">{m.family.windTitle}</h3><p>{m.family.wind}</p>
         <h3 className="text-xl font-bold">{m.family.orientTitle}</h3><p>{m.family.orient} <a className="underline" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></p>
-        <h3 className="text-xl font-bold">{m.family.waveTitle}</h3><p>{m.family.wave}</p><p>{m.family.grid}</p>
+        <h3 className="text-xl font-bold">{m.family.waveTitle}</h3><p>{m.family.wave}</p>
+        <p>{fmt(m.ranking.lagoonNote, { n: Math.round((WEIGHTS.wind + WEIGHTS.waves) * 100) })}</p>
+        <p>{m.family.grid}</p>
         <h3 className="text-xl font-bold">{m.family.failTitle}</h3><p>{m.family.fail}</p>
       </section>
       <section className="space-y-2"><h2 className="text-2xl font-extrabold">{m.tiesTitle}</h2><p>{m.ties}</p><p>{m.grid}</p></section>

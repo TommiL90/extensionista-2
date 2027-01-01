@@ -1,7 +1,7 @@
 "use client";
 import { ChevronRight, Navigation, Wind, X } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { Map, MapMarker, MarkerContent, useMap } from "@/components/ui/map";
+import { Map, MapMarker, MarkerContent, useMap, type MapRef } from "@/components/ui/map";
 import { distanceKm, formatDistance, type Coords } from "@/lib/geo";
 import { fill } from "@/lib/format";
 import { LocalizedMapControls, MapBoundary, MapStatus, mapLibreLocale } from "./map-support";
@@ -94,6 +94,8 @@ export function BeachMap({
   const [showWind, setShowWind] = useState(true);
   const [activeMarker, setActiveMarker] = useState<number | null>(initialSelectedId);
   const rootRef = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<MapRef>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
   const helpId = useId();
   const ux = labels.ux;
 
@@ -124,6 +126,19 @@ export function BeachMap({
     rootRef.current?.querySelector<HTMLButtonElement>('[data-marker="' + id + '"]')?.focus({ preventScroll: true });
   };
 
+  const open = !!selected;
+  useEffect(() => {
+    if (!open) return;
+    closeRef.current?.focus({ preventScroll: true });
+    closeRef.current?.closest("[data-selected-card]")?.scrollIntoView({ block: "nearest" });
+  }, [open]);
+
+  const closeCard = () => {
+    if (!selected) return;
+    setSelectedId(null);
+    focusMarker(selected.id);
+  };
+
   const onMarkerKey = (e: KeyboardEvent<HTMLButtonElement>, id: number) => {
     const index = points.findIndex((p) => p.id === id);
     let next = -1;
@@ -147,10 +162,23 @@ export function BeachMap({
   );
 
   return (
-    <div ref={rootRef} data-beach-map className="relative h-full overflow-hidden rounded-2xl border bg-muted">
+    <div
+      ref={rootRef}
+      data-beach-map
+      className="relative h-full overflow-clip rounded-2xl border bg-muted"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && selected) {
+          event.preventDefault();
+          closeCard();
+        }
+      }}
+      onFocusCapture={(event) => {
+        if (selected && !event.target.closest("[data-selected-card]")) setSelectedId(null);
+      }}
+    >
       <p id={helpId} className="sr-only">{ux.mapKeyboard}</p>
       <MapBoundary key={attempt} ux={ux} action={action} onRetry={retry}>
-      <Map theme="light" center={initialCenter} zoom={initialZoom} cooperativeGestures={cooperative} locale={mapLibreLocale(ux)}>
+      <Map ref={mapRef} theme="light" center={initialCenter} zoom={initialZoom} cooperativeGestures={cooperative} locale={mapLibreLocale(ux)}>
         <LocalizedMapControls ux={ux} onLocate={onLocate ?? (() => {})} />
         <MapStatus ux={ux} action={action} onRetry={retry} />
         {windFlow && <WindLayer flow={windFlow} enabled={showWind} />}
@@ -172,14 +200,26 @@ export function BeachMap({
                 tabIndex={p.id === tabMarker ? 0 : -1}
                 aria-describedby={helpId}
                 aria-pressed={selectedId === p.id}
-                onFocus={() => setActiveMarker(p.id)}
+                onFocus={(event) => {
+                  setActiveMarker(p.id);
+                  if (!event.currentTarget.matches(":focus-visible")) return;
+                  // As setas percorrem inclusive pontos fora da área visível com zoom.
+                  mapRef.current?.jumpTo({ center: [p.lng, p.lat] });
+                  const marker = event.currentTarget;
+                  requestAnimationFrame(() => {
+                    if (marker === document.activeElement) marker.scrollIntoView({ block: "nearest" });
+                  });
+                }}
                 onKeyDown={(e) => onMarkerKey(e, p.id)}
                 onClick={(e) => {
                   e.stopPropagation();
                   setSelectedId(p.id);
                 }}
-                aria-label={`${p.beach} · ${labels.point} ${p.id} · ${labels.statusShort[p.condition]}`}
-                className="flex size-11 cursor-pointer items-center justify-center rounded-full"
+                aria-label={[
+                  p.rank && fill(labels.ranking.overall, { n: p.rank }),
+                  p.beach, labels.point + " " + p.id, labels.statusShort[p.condition],
+                ].filter(Boolean).join(" · ")}
+                className="flex size-11 scroll-my-20 cursor-pointer items-center justify-center rounded-full"
               >
                 <Pin p={p} active={highlight === p.id || selectedId === p.id} />
               </button>
@@ -224,14 +264,7 @@ export function BeachMap({
           role="region"
           data-selected-card
           aria-label={selected.beach}
-          onKeyDown={(e) => {
-            if (e.key === "Escape") {
-              const id = selected.id;
-              setSelectedId(null);
-              focusMarker(id);
-            }
-          }}
-          className="absolute inset-x-2.5 bottom-2.5 z-20 max-h-[calc(100%-1.25rem)] overflow-y-auto rounded-2xl border bg-card p-3 shadow-xl sm:left-auto sm:right-3 sm:w-96"
+          className="absolute inset-x-2.5 bottom-2.5 z-20 max-h-[min(calc(100%-1.25rem),calc(100dvh-10rem))] scroll-my-20 overflow-y-auto rounded-2xl border bg-card p-3 shadow-xl sm:left-auto sm:right-3 sm:w-96"
         >
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0 flex-1">
@@ -239,17 +272,18 @@ export function BeachMap({
                 <StatusBadge condition={selected.condition} label={labels.statusShort[selected.condition]} size="sm" />
                 {selected.score != null && selected.condition === "PROPRIA" && (
                   <span className="font-display rounded-full bg-secondary px-2 py-0.5 text-xs text-secondary-foreground tabular-nums">
-                    {selected.score}/100
+                    {labels.ranking.comfort} {selected.score}/100
                   </span>
                 )}
               </div>
-              <h3 className="mt-1 text-base font-extrabold leading-snug break-words text-foreground">
+              <h2 className="mt-1 text-base font-extrabold leading-snug break-words text-foreground">
                 {selected.beach}
-              </h3>
+              </h2>
               <p className="break-words text-xs text-muted-foreground">
                 {labels.point} {selected.id} · {labels.zones[selected.zone]}
                 {" · " + labels.collection + ": " + (selected.collectionLabel ?? labels.notAvailable)}
               </p>
+              {selected.coverage && <p className="mt-1 text-xs font-semibold">{selected.coverage}</p>}
               {selected.reference && (
                 <p className="mt-0.5 break-words text-xs text-muted-foreground">{selected.reference}</p>
               )}
@@ -258,11 +292,8 @@ export function BeachMap({
 
             <button
               type="button"
-              onClick={() => {
-                const id = selected.id;
-                setSelectedId(null);
-                focusMarker(id);
-              }}
+              ref={closeRef}
+              onClick={closeCard}
               aria-label={ux.close}
               className="-mr-1 -mt-1 inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-accent hover:text-foreground"
             >
@@ -293,7 +324,7 @@ export function BeachMap({
             </div>
           )}
 
-          <div className="mt-3 flex items-center gap-2">
+          <div className="mt-3 flex flex-wrap items-center gap-2">
             <Link
               href={"/pontos/" + selected.id}
               locale={locale}

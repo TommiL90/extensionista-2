@@ -1,3 +1,4 @@
+import { feedbackUrl } from "@/lib/safe-url";
 import { ArrowRight, Map as MapIcon } from "lucide-react";
 import { AdSlot } from "@/components/ad-slot";
 import { EditorialCard } from "@/components/editorial-media";
@@ -12,7 +13,7 @@ import { fmt, htmlLang } from "@/messages";
 import { plural } from "@/lib/format";
 import { SITE_URL, collectionDates, formatDate, getRanking, ima, weather } from "@/server/data";
 import { buildHomeData } from "@/server/view-models";
-import { islandWind, windFlow } from "@/server/explain";
+import { islandWind, rankingAdvantage, windFlow } from "@/server/explain";
 import { HowToRead, WindArrow, WindMapLegend } from "@/components/conditions";
 import { HomeWindMap } from "@/components/home-wind-map";
 
@@ -139,9 +140,12 @@ export default async function Home({ params }: LocaleParams) {
         </h2>
         <HomeRanking
           top5={homeData.top5}
+          advantage={rankingAdvantage(rank.top, locale)}
+          summary={answer}
           incomplete={rank.incomplete}
           locale={locale}
           labels={{
+            ranking: m.ranking,
             lensAll: m.lensAll,
             bestToday: m.bestToday,
             alsoGreat: m.alsoGreat,
@@ -165,7 +169,7 @@ export default async function Home({ params }: LocaleParams) {
         />
         <HowToRead t={m.tourist} locale={locale} />
         <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
-          {answer} {m.grid}{" "}
+          {m.grid}{" "}
           <Link className="inline-flex min-h-11 items-center underline" href="/metodologia" locale={locale}>
             {m.nav.method}
           </Link>
@@ -259,7 +263,7 @@ export default async function Home({ params }: LocaleParams) {
         <Link href="/blog" locale={locale} className="inline-flex min-h-11 items-center font-semibold text-primary underline">{m.tourist.allGuides}</Link>
       </section>
 
-      <p>
+      {feedbackUrl && (
         <Link
           href="/feedback"
           locale={locale}
@@ -267,7 +271,7 @@ export default async function Home({ params }: LocaleParams) {
         >
           {m.feedbackCta}
         </Link>
-      </p>
+      )}
     </div>
   );
 }

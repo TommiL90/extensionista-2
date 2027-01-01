@@ -11,6 +11,7 @@ import { extractText, getDocumentProxy } from "unpdf";
 import { z } from "zod";
 import { parseEcoliResult, parseImaReportText } from "../src/server/ima-parser";
 import { slugify, zoneForBeach } from "../src/server/zones";
+import { isStorm } from "../src/server/storm";
 import { tideExtremes } from "../src/server/marine";
 import { circularWind, validateMarine, validateWeather } from "../src/server/forecast-validation";
 import type { DayMarine, DayWeather, ImaSnapshot, MarineSnapshot, PipelineStatus, Point, PointMarine, PointWeather, SanitaryEntry, WeatherSnapshot } from "../src/lib/types";
@@ -182,8 +183,10 @@ function aggregate(h: Record<string, (number | null)[]> & { time: string[] }): D
   const v = (k: string, idx: number[]) => idx.map((i) => h[k][i]).filter((x): x is number => x != null);
   return [...days.entries()].map(([date, idx]) => {
     const codes = v("weather_code", idx);
+    const stormHours = idx.filter((i) => isStorm(h.weather_code[i])).map((i) => h.time[i].slice(11, 16));
     const windDir = circularWind(idx.map((i) => h.wind_direction_10m[i]), idx.map((i) => h.wind_speed_10m[i]));
     return {
+      ...(stormHours.length ? { storm_hours: stormHours } : {}),
       date, temp_max: r1(requiredMax(v("temperature_2m", idx))), apparent_mean: r1(mean(v("apparent_temperature", idx))),
       wind_mean: r1(mean(v("wind_speed_10m", idx))), wind_dir: windDir ?? 0, wind_dir_available: windDir != null,
       gust_max: r1(requiredMax(v("wind_gusts_10m", idx))), precip_sum: r1(v("precipitation", idx).reduce((s, x) => s + x, 0)),

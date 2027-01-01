@@ -1,3 +1,4 @@
+import { feedbackUrl } from "@/lib/safe-url";
 import { Link } from "@/i18n/navigation";
 import type { Locale, Messages } from "@/messages";
 
@@ -12,7 +13,7 @@ export function SiteFooter({ locale, m }: { locale: Locale; m: Messages }) {
           <li><Link className="inline-flex min-h-11 min-w-11 items-center underline" href="/recomendacoes" locale={locale}>{m.nav.reco}</Link></li>
           <li><Link className="inline-flex min-h-11 min-w-11 items-center underline" href="/instagram" locale={locale}>{m.nav.instagram}</Link></li>
           <li><Link className="inline-flex min-h-11 min-w-11 items-center underline" href="/instalar" locale={locale}>{m.nav.install}</Link></li>
-          <li><Link className="inline-flex min-h-11 min-w-11 items-center underline" href="/feedback" locale={locale}>{m.nav.feedback}</Link></li>
+          {feedbackUrl && <li><Link className="inline-flex min-h-11 min-w-11 items-center underline" href="/feedback" locale={locale}>{m.nav.feedback}</Link></li>}
           <li><a className="inline-flex min-h-11 min-w-11 items-center underline" href="https://github.com/TommiL90/extensionista-2">GitHub</a></li>
         </ul>
         <p>{m.footerProject}</p>

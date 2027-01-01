@@ -186,7 +186,8 @@
 .card-link-on-dark:focus-visible::after { outline-color: var(--sun); box-shadow: none; border-radius: 20px; }
 .focus-inset:focus-visible { outline-offset: -3px; }
 label:has(> select:focus-visible) { outline: 3px solid var(--ring); outline-offset: 2px; }
-.maplibregl-marker:focus-within { z-index: 1 !important; }
+/* O marcador com foco fica acima do indicador de carregamento do mapa. */
+.maplibregl-marker:focus-within { z-index: 11 !important; }
 
 .touch-inline { padding-block: 14px; white-space: nowrap; }
 

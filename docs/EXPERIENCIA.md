@@ -69,3 +69,10 @@
 ## 28/12/2026 — Score 2.0.0 para famílias
 
 - Pesos rebalanceados para turistas e famílias, incluindo ondas e direção do vento em relação à praia. Orientação aproximada derivada do OpenStreetMap. Ver docs/SCORE-FAMILIA.md.
+
+## 01/01/2027 — Leitura do ranking e acessibilidade
+
+- Com o filtro de pontos próprios, a Lagoa da Conceição passava de 6/9 para 6/6. A lista agora mantém o total da praia e permite consultar a situação e a coleta dos nove pontos.
+- O ponto 74 teve 83/100 de conforto mesmo com probabilidade máxima de chuva de 99%. A ficha passou a explicar os pesos e a estimativa pelo vento nas lagoas. As trovoadas ganharam aviso separado. Os pesos da versão 2.0.0 foram mantidos.
+- Em tela de 320 px, o seletor de idioma ficava parcialmente fora da tela. Após o ajuste, a página inicial coube nos 320 px nos quatro idiomas. No mapa, testamos a navegação com setas, Enter e Escape em navegador de desktop com emulação de tela pequena.
+- As prévias de compartilhamento passaram a identificar o ponto, a condição e a data disponível. O sitemap passou a incluir cada URL de idioma e suas alternativas.

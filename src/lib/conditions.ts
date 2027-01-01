@@ -9,6 +9,10 @@ export interface WindFlow {
 
 export interface ConditionsView {
   why: string;
+  storm: string | null;
+  alerts: string;
+  rainy: boolean;
+  rainDetail: string | null;
   wind: string;
   waves: string;
   temp: string;

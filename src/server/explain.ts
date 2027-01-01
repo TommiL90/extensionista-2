@@ -2,11 +2,33 @@ import "server-only";
 import type { ConditionsView, WindFlow } from "@/lib/conditions";
 import type { DayWeather, Point } from "@/lib/types";
 import { fmt, htmlLang, messages, type Locale } from "@/messages";
+import { stormForecast } from "./storm";
 import { scoreContext, weather } from "./data";
 import type { RankedPoint } from "./ranking";
 import { isWeatherValue, weatherText } from "@/lib/weather-values";
-import { GUST_WARNING_KMH, weatherComplete, waveKnown, windComponents, type ScoreContext } from "./score";
+import { GUST_WARNING_KMH, WEIGHTS, weatherComplete, waveKnown, windComponents, type ScoreContext } from "./score";
 
+/** Mostra a maior diferença ponderada entre os dois primeiros. A nota oficial permanece inteira. */
+export function rankingAdvantage(top: RankedPoint[], locale: Locale) {
+  const [leader, next] = top;
+  const a = leader?.score, b = next?.score;
+  if (!a || !b) return null;
+  const t = messages[locale].ranking;
+  if (a.total === b.total) return t.tie;
+  const differences = {
+    water: WEIGHTS.water * (a.water - b.water),
+    wind: WEIGHTS.waves * (a.waves - b.waves) + WEIGHTS.wind * (a.wind - b.wind),
+    rain: WEIGHTS.rain * (a.rain - b.rain),
+    temp: WEIGHTS.temp * (a.temp - b.temp),
+    sky: WEIGHTS.sky * (a.sky - b.sky),
+  };
+  const keys = Object.keys(differences) as (keyof typeof differences)[];
+  const key = keys.reduce((best, k) => differences[k] > differences[best] ? k : best);
+  if (differences[key] <= 0) return null;
+  return fmt(t.compare, { beach: next.point.beach_name, factor: t.factors[key] });
+}
+
+const rainyForecast = (d: DayWeather) => d.precip_sum >= 2 || d.precip_prob_max >= 70;
 const sector = (deg: number) => Math.floor(((((deg % 360) + 360) % 360) + 22.5) / 45) % 8;
 const knownDir = (d: DayWeather) => d.wind_dir_available !== false && Number.isFinite(d.wind_dir);
 
@@ -21,7 +43,7 @@ export function whyToday(condition: string, d: DayWeather, ctx: ScoreContext, lo
   const rel = windComponents(d, ctx.shoreBearing).relation;
   if (sea && sea.wave_max > 1.2) return fmt(t.bigWaves, { w });
   if (d.gust_max >= GUST_WARNING_KMH || d.wind_mean >= 30) return t.strongWind;
-  if (d.precip_sum >= 2 || d.precip_prob_max >= 70) return t.rain;
+  if (rainyForecast(d)) return t.rain;
   if (sea && sea.wave_max > 0.7) return fmt(t.midWaves, { w });
   if (rel === "onshore") return t.onshoreWhy;
   if (d.apparent_mean < 20) return t.cold;
@@ -59,14 +81,26 @@ export function conditionsFor(r: RankedPoint, date: string, locale: Locale): Con
   const ctx = scoreContext(r.point, date);
   const rel = windComponents(d, ctx.shoreBearing).relation;
   const dir = knownDir(d) ? directionText(d.wind_dir, locale) : null;
+  const ranking = messages[locale].ranking;
+  const rainy = rainyForecast(d);
+  const why = whyToday(r.sanitary.condition, d, ctx, locale);
+  const mm = new Intl.NumberFormat(htmlLang[locale], { maximumFractionDigits: 1 });
+  const rainDetail = rainy && weatherComplete(d)
+    ? ranking.rainData + " · " + mm.format(d.precip_sum) + " mm · " + ranking.rainMax + " " + d.precip_prob_max + "%"
+    : null;
+  const rainIsMain = why === t.rain && !!rainDetail;
   return {
-    why: whyToday(r.sanitary.condition, d, ctx, locale),
+    why: rainIsMain ? rainDetail : why,
+    storm: stormForecast(d, locale),
+    alerts: ranking.alerts,
+    rainy,
+    rainDetail: rainIsMain ? null : rainDetail,
     wind: weatherText(d.wind_mean, " " + t.kmh, messages[locale].notAvailable),
     waves: waveText(ctx, locale),
     temp: weatherText(d.temp_max, "°C", messages[locale].notAvailable),
     windLabel: t.wind,
     waveLabel: t.waves,
-    tempLabel: t.temp,
+    tempLabel: ranking.maxAir,
     relation: t[rel],
     direction: dir?.direction ?? null,
     compass: dir?.compass ?? null,

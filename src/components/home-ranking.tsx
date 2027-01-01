@@ -19,6 +19,7 @@ import { GustBadge, StatusBadge } from "./status-badge";
 type LensKey = "all" | SportKey | Zone;
 
 export interface HomeRankingLabels {
+  ranking: Messages["ranking"];
   lensAll: string;
   bestToday: string;
   alsoGreat: string;
@@ -58,12 +59,16 @@ function pickTop5ForLens(top5: HomePointItem[], eligible: HomePointItem[], lens:
 
 export function HomeRanking({
   top5,
+  advantage,
+  summary,
   eligible: eligibleProp,
   incomplete,
   locale,
   labels,
 }: {
   top5: HomePointItem[];
+  advantage: string | null;
+  summary: string;
   /** Lista completa de pontos próprios; se omitida, é buscada sob demanda ao usar um filtro ou "perto de mim". */
   eligible?: HomePointItem[];
   incomplete: boolean;
@@ -93,20 +98,22 @@ export function HomeRanking({
     };
   }, [eligibleProp, loadedEligible, needsEligible, locale]);
 
-  // Enquanto a lista completa não chega, mantém o Top 5 padrão em vez de mostrar "sem resultados".
+  // Não misturar o ranking geral com os resultados de um filtro ainda em carregamento.
   const waiting = needsEligible && !eligible && !loadFailed;
 
   const items = useMemo(() => {
-    if (!eligible) return top5;
+    if (!eligible) return needsEligible ? [] : top5;
     if (nearby && geo.coords) return nearestSuitable(eligible, geo.coords, 5);
     return pickTop5ForLens(top5, eligible, lens);
-  }, [top5, eligible, lens, nearby, geo.coords]);
+  }, [top5, eligible, lens, nearby, geo.coords, needsEligible]);
 
   const chooseLens = (next: LensKey) => {
+    setLoadFailed(false);
     setNearby(false);
     setLens(next);
   };
   const locate = () => {
+    setLoadFailed(false);
     if (geo.coords) setNearby(true);
     else geo.request(() => setNearby(true));
   };
@@ -131,6 +138,7 @@ export function HomeRanking({
       active ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-foreground hover:bg-accent",
     );
 
+  const t = labels.ranking;
   const hero = items[0];
   const rest = items.slice(1);
   const activeLensLabel =
@@ -142,10 +150,15 @@ export function HomeRanking({
         ? labels.sports[lens].split("/")[0]
         : labels.zones[lens];
 
+  const sport = sportPills.find((item) => !nearby && item.key === lens);
+  const region = zonePills.find((item) => !nearby && item.key === lens);
+  const heroRank = top5.findIndex((point) => point.id === hero?.id) + 1;
+  const emptyMessage = waiting ? t.loading : !eligible && loadFailed && needsEligible ? t.loadError : labels.noLensResults;
+
   return (
     <div className="min-w-0 space-y-3" aria-busy={waiting || undefined}>
       {/* Quick Lens Pill Rail */}
-      <div className="-mx-4 flex items-center gap-1.5 overflow-x-auto px-4 py-0.5 no-scrollbar" role="group" aria-label={labels.ux.filters}>
+      <div className="flex flex-wrap items-center gap-1.5 py-0.5" role="group" aria-label={labels.ux.filters}>
         <button type="button" aria-pressed={!nearby && lens === "all"} onClick={() => chooseLens("all")} className={pillClass(!nearby && lens === "all")}>
           {labels.lensAll}
         </button>
@@ -161,28 +174,54 @@ export function HomeRanking({
           <LocateFixed className="size-4 shrink-0" aria-hidden="true" />
           {geo.state === "loading" ? labels.ux.locating : labels.ux.nearShort}
         </button>
-        {sportPills.map((s) => (
-          <button key={s.key} type="button" aria-pressed={!nearby && lens === s.key} onClick={() => chooseLens(s.key)} className={pillClass(!nearby && lens === s.key)}>
-            {s.label}
-          </button>
-        ))}
-        <span className="mx-0.5 h-5 w-px shrink-0 bg-border" aria-hidden="true" />
-        {zonePills.map((z) => (
-          <button key={z.key} type="button" aria-pressed={!nearby && lens === z.key} onClick={() => chooseLens(z.key)} className={pillClass(!nearby && lens === z.key)}>
-            {z.label}
-          </button>
-        ))}
+        <div className="grid min-w-0 flex-auto grid-cols-2 gap-1.5 lg:hidden">
+          {[
+            { name: t.region, current: region, options: zonePills },
+            { name: t.activity, current: sport, options: sportPills },
+          ].map(({ name, current, options }) => (
+            <select
+              key={name}
+              aria-label={name}
+              className={cn(pillClass(!!current), "min-w-0 px-2")}
+              value={current?.key ?? "all"}
+              onChange={(e) => chooseLens(options.find((item) => item.key === e.target.value)?.key ?? "all")}
+            >
+              <option value="all">{name}</option>
+              {options.map((item) => <option key={item.key} value={item.key}>{item.label}</option>)}
+            </select>
+          ))}
+        </div>
+        <div className="hidden flex-wrap items-center gap-1.5 lg:flex">
+          {sportPills.map((s) => (
+            <button key={s.key} type="button" aria-pressed={!nearby && lens === s.key} onClick={() => chooseLens(s.key)} className={pillClass(!nearby && lens === s.key)}>
+              {s.label}
+            </button>
+          ))}
+          <span className="mx-0.5 h-5 w-px shrink-0 bg-border" aria-hidden="true" />
+          {zonePills.map((z) => (
+            <button key={z.key} type="button" aria-pressed={!nearby && lens === z.key} onClick={() => chooseLens(z.key)} className={pillClass(!nearby && lens === z.key)}>
+              {z.label}
+            </button>
+          ))}
+        </div>
       </div>
 
+      <p className="sr-only" role="status" aria-atomic="true">
+        {hero ? [activeLensLabel, items.length, hero.beach].join(" · ") : emptyMessage}
+      </p>
+      {hero && (sport || nearby) && <p className="text-sm text-muted-foreground">{sport ? t.sportOrder : t.distanceOrder}</p>}
+      {hero && items.every((item) => item.conditions?.rainy) && (
+        <p className="rounded-xl bg-warning px-3 py-2 text-sm font-semibold text-warning-foreground">{t.rainDay}</p>
+      )}
       <p role="status" className={cn("text-xs text-muted-foreground", !(geo.state === "error" || nearby) && "sr-only")}>
         {geo.state === "error" ? labels.ux.locationDenied : nearby ? labels.locationNote : ""}
       </p>
 
       {incomplete && !nearby && lens === "all" && <p className="text-sm font-semibold text-warning-foreground">{labels.incomplete}</p>}
 
-      {!hero ? (
+      {waiting ? <p>{t.loading}</p> : !hero ? (
         <div className="rounded-2xl bg-card p-6 text-center card-elevated space-y-3">
-          <p className="font-semibold text-foreground">{labels.noLensResults}</p>
+          <p className="font-semibold text-foreground">{emptyMessage}</p>
           <button
             type="button"
             onClick={() => chooseLens("all")}
@@ -202,6 +241,7 @@ export function HomeRanking({
               <span className="inline-flex items-center gap-1.5 rounded-full bg-sun px-3 py-1 text-xs font-bold text-sun-foreground">
                 <span className="font-display text-sm">#1</span>
                 <span>{activeLensLabel}</span>
+                {needsEligible && heroRank > 0 && <span>· {fill(t.overall, { n: heroRank })}</span>}
               </span>
               <div className="flex flex-wrap items-center gap-1.5">
                 <StatusBadge condition={hero.condition} label={labels.statusShort[hero.condition]} size="sm" />
@@ -209,6 +249,10 @@ export function HomeRanking({
               </div>
             </div>
 
+            <p className="mt-2 text-sm tabular-nums">
+              {labels.collection}: {hero.collectionLabel ?? labels.notAvailable}
+              {hero.coverage && " · " + hero.coverage}
+            </p>
             <div className="mt-3.5 flex items-start justify-between gap-3">
               <div className="min-w-0 flex-1 space-y-1">
                 <h2 className="text-xl font-extrabold leading-tight tracking-tight sm:text-2xl">
@@ -225,13 +269,7 @@ export function HomeRanking({
                 {distanceLabel(hero) && <p className="text-sm font-semibold">{distanceLabel(hero)}</p>}
               </div>
 
-              <div className="flex shrink-0 items-center gap-3">
-                {hero.score != null && (
-                  <div className="text-right">
-                    <span className="font-display block text-4xl leading-none tabular-nums sm:text-[42px]">{hero.score}</span>
-                    <span className="text-[11px] font-medium text-primary-foreground/80">{labels.score}/100</span>
-                  </div>
-                )}
+              <div className="shrink-0">
                 <Link
                   href={`/praias?view=map&point=${hero.id}`}
                   locale={locale}
@@ -248,7 +286,13 @@ export function HomeRanking({
               </div>
             </div>
 
-            {/* Core Telemetry Strip */}
+            {hero.score != null && (
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-white/25 pt-3">
+                <span className="font-semibold">{labels.score}</span>
+                <span className="font-display text-2xl">{hero.score}<span className="font-sans text-sm">/100</span></span>
+              </div>
+            )}
+            {!needsEligible && advantage && <p className="mt-1 text-sm">{advantage}</p>}
             {hero.conditions && <div className="mt-3.5"><Conditions c={hero.conditions} dark /></div>}
             {hero.sports.length > 0 && (
               <div className="mt-2 flex flex-wrap gap-1.5">
@@ -261,9 +305,9 @@ export function HomeRanking({
             )}
 
             <div className="mt-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-t border-white/15 pt-2.5 text-xs">
-              <span className="min-w-0 flex-1 text-primary-foreground/85">
-                {labels.collection}: {hero.collectionLabel ?? labels.notAvailable}
-              </span>
+              <Link href={"/pontos/" + hero.id + "#why"} locale={locale} className="focus-on-dark relative z-10 inline-flex min-h-11 items-center text-sm font-bold underline underline-offset-2">
+                {fill(t.whyScore, { n: hero.score ?? 0 })}
+              </Link>
               <div className="flex shrink-0 items-center gap-3">
                 <a
                   href={gmapsUrl(hero.lat, hero.lng)}
@@ -310,7 +354,6 @@ export function HomeRanking({
                       <div className="flex items-baseline gap-1.5">
                         <span
                           className="font-display shrink-0 text-xs text-primary"
-                          aria-label={`#${idx + 2}`}
                         >
                           #{idx + 2}
                         </span>
@@ -332,13 +375,17 @@ export function HomeRanking({
                         <span className="w-full font-medium text-foreground">
                           {labels.collection}: {r.collection ? <time dateTime={r.collection}>{r.collectionLabel}</time> : labels.notAvailable}
                         </span>
+                        {r.coverage && <span>{r.coverage}</span>}
+                        {!nearby && (items[idx].score === r.score || items[idx + 2]?.score === r.score) && <span>{t.tie}</span>}
                         {distanceLabel(r) && <span className="w-full font-semibold text-foreground">{distanceLabel(r)}</span>}
                       </div>
                     </div>
 
                     <div className="flex shrink-0 items-center gap-1">
                       {r.score != null && (
-                        <span className="font-display text-xl tabular-nums text-foreground">{r.score}</span>
+                        <span className="flex flex-col items-end text-xs font-medium text-muted-foreground">
+                          {t.comfort}<span className="font-display text-xl tabular-nums text-foreground">{r.score}</span>
+                        </span>
                       )}
                       <ChevronRight className="size-4 text-muted-foreground" aria-hidden="true" />
                     </div>
@@ -350,6 +397,7 @@ export function HomeRanking({
           )}
         </div>
       )}
+      {!needsEligible && hero && <p className="text-sm leading-relaxed text-muted-foreground">{summary}</p>}
     </div>
   );
 }

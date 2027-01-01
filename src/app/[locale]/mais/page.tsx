@@ -1,3 +1,4 @@
+import { feedbackUrl } from "@/lib/safe-url";
 import { BookOpen, Camera, ChevronRight, Compass, Download, Info, MessageSquare } from "lucide-react";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { Link } from "@/i18n/navigation";
@@ -14,7 +15,7 @@ export default async function MaisPage({ params }: LocaleParams) {
   const trustItems = [
     { href: "/metodologia", label: m.nav.method, Icon: Info },
     { href: "/instagram", label: m.nav.instagram, Icon: Camera },
-    { href: "/feedback", label: m.nav.feedback, Icon: MessageSquare },
+    ...(feedbackUrl ? [{ href: "/feedback", label: m.nav.feedback, Icon: MessageSquare }] : []),
   ] as const;
 
   const editorialItems = [
