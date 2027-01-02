@@ -57,7 +57,9 @@ export function HomeWindMap(props: { locale: Locale; windFlow: WindFlow[]; showL
   return (
     <div ref={ref} className="h-[380px] w-full sm:h-[460px]">
       {visible && data ? (
-        <BeachMap points={data.points} labels={data.labels} locale={props.locale} highlight={null} windFlow={props.windFlow} cooperative />
+        <div className="lens-enter size-full">
+          <BeachMap points={data.points} labels={data.labels} locale={props.locale} highlight={null} windFlow={props.windFlow} cooperative />
+        </div>
       ) : visible && !failed ? (
         <div role="status" className="flex size-full animate-pulse items-center justify-center rounded-2xl border bg-muted text-sm font-semibold text-foreground">
           {props.loadingLabel}

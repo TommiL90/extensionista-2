@@ -392,17 +392,24 @@ export function BeachExplorer({
 
             {desktopSplit && (
               <div
-                className="inline-flex shrink-0 rounded-xl bg-surface-inset p-1 lg:hidden"
+                className="relative inline-grid shrink-0 grid-cols-2 rounded-xl bg-surface-inset p-1 lg:hidden"
                 role="group"
                 aria-label={`${labels.list} / ${labels.map}`}
               >
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "pointer-events-none absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-lg bg-card shadow-sm transition-transform duration-220 ease-(--ease-in-out)",
+                    view === "map" && "translate-x-full",
+                  )}
+                />
                 <button
                   type="button"
                   aria-pressed={view === "list"}
                   onClick={() => setView("list")}
                   className={cn(
-                    "inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-lg px-2 text-xs font-bold transition-colors",
-                    view === "list" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground",
+                    "relative z-10 inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-lg px-2 text-xs font-bold transition-colors duration-200 ease-(--ease-in-out) tap-press",
+                    view === "list" ? "text-foreground" : "text-muted-foreground",
                   )}
                 >
                   <List className="size-3.5" aria-hidden="true" />
@@ -413,8 +420,8 @@ export function BeachExplorer({
                   aria-pressed={view === "map"}
                   onClick={() => setView("map")}
                   className={cn(
-                    "inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-lg px-2 text-xs font-bold transition-colors",
-                    view === "map" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground",
+                    "relative z-10 inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-lg px-2 text-xs font-bold transition-colors duration-200 ease-(--ease-in-out) tap-press",
+                    view === "map" ? "text-foreground" : "text-muted-foreground",
                   )}
                 >
                   <MapIcon className="size-3.5" aria-hidden="true" />
@@ -719,7 +726,7 @@ export function BeachExplorer({
                       <summary className="flex min-h-11 cursor-pointer focus-inset list-none items-center justify-between px-3.5 text-xs font-bold text-primary hover:bg-accent/40">
                         <span className="group-open:hidden">{plural(labels.plurals.see, g.points.length, locale)}</span>
                         <span className="hidden group-open:inline">{labels.hidePoints}</span>
-                        <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden="true" />
+                        <ChevronDown className="size-4 transition-transform duration-200 ease-(--ease-out) group-open:rotate-180" aria-hidden="true" />
                       </summary>
                       <ul className="divide-y divide-border/60 border-t border-border/60">
                         {g.points.map((p) => (

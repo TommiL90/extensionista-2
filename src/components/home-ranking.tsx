@@ -77,6 +77,8 @@ export function HomeRanking({
 }) {
   const [lens, setLens] = useState<LensKey>("all");
   const [nearby, setNearby] = useState(false);
+  const [lastSeg, setLastSeg] = useState<"all" | "nearby">("all");
+  const [interacted, setInteracted] = useState(false);
   const geo = useGeolocation();
   const [loadedEligible, setLoadedEligible] = useState<HomePointItem[] | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
@@ -118,14 +120,24 @@ export function HomeRanking({
   };
 
   const chooseLens = (next: LensKey) => {
+    setInteracted(true);
     setLoadFailed(false);
     setNearby(false);
+    if (next === "all") setLastSeg("all");
     setLens(next);
   };
   const locate = () => {
+    setInteracted(true);
     setLoadFailed(false);
-    if (geo.coords) setNearby(true);
-    else geo.request(() => setNearby(true));
+    if (geo.coords) {
+      setLastSeg("nearby");
+      setNearby(true);
+    } else {
+      geo.request(() => {
+        setLastSeg("nearby");
+        setNearby(true);
+      });
+    }
   };
   const distanceLabel = (p: HomePointItem) =>
     nearby && geo.coords ? fill(labels.ux.distance, { d: formatDistance(distanceKm(geo.coords, p), locale) }) : null;
@@ -163,6 +175,9 @@ export function HomeRanking({
 
   const heroRank = top5.findIndex((point) => point.id === hero?.id) + 1;
   const emptyMessage = waiting ? t.loading : !eligible && loadFailed && needsEligible ? t.loadError : labels.noLensResults;
+  const viewKey = !showingFiltered ? "all" : nearby ? "nearby" : lens;
+  const segPos = nearby ? "nearby" : isActive("all") ? "all" : lastSeg;
+  const segActive = isActive("all") || nearby;
 
   return (
     <div className="min-w-0 space-y-2 sm:space-y-3" aria-busy={waiting || undefined}>
@@ -173,8 +188,24 @@ export function HomeRanking({
         onPointerEnter={warmDeferred}
         onFocus={warmDeferred}
       >
-        <div className="flex flex-auto gap-1 rounded-full bg-secondary lg:flex-none">
-          <button type="button" aria-pressed={isActive("all")} onClick={() => chooseLens("all")} className={chip(isActive("all"))}>
+        <div className="relative grid flex-auto grid-cols-2 rounded-full bg-secondary lg:flex-none">
+          <span
+            aria-hidden="true"
+            className={cn(
+              "pointer-events-none absolute inset-y-0 left-0 w-1/2 rounded-full bg-primary transition-[transform,opacity] duration-220 ease-(--ease-in-out)",
+              segPos === "nearby" && "translate-x-full",
+              segActive ? "scale-100 opacity-100" : "scale-95 opacity-0",
+            )}
+          />
+          <button
+            type="button"
+            aria-pressed={isActive("all")}
+            onClick={() => chooseLens("all")}
+            className={cn(
+              "relative z-10 inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-full px-2.5 py-1 text-[13px] font-semibold leading-tight transition-colors duration-200 ease-(--ease-in-out) tap-press sm:gap-1.5 sm:px-3.5 sm:text-sm",
+              isActive("all") ? "text-primary-foreground" : "text-foreground hover:bg-primary/10",
+            )}
+          >
             <ListOrdered className="size-4 shrink-0" aria-hidden="true" />
             {labels.lensAll}
           </button>
@@ -185,7 +216,10 @@ export function HomeRanking({
             aria-pressed={nearby}
             aria-label={labels.ux.nearMe}
             title={labels.locationNote}
-            className={chip(nearby)}
+            className={cn(
+              "relative z-10 inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-full px-2.5 py-1 text-[13px] font-semibold leading-tight transition-colors duration-200 ease-(--ease-in-out) tap-press sm:gap-1.5 sm:px-3.5 sm:text-sm",
+              nearby ? "text-primary-foreground" : "text-foreground hover:bg-primary/10",
+            )}
           >
             <LocateFixed className="size-4 shrink-0" aria-hidden="true" />
             {geo.state === "loading" ? labels.ux.locating : labels.ux.nearShort}
@@ -237,7 +271,13 @@ export function HomeRanking({
       {incomplete && !nearby && lens === "all" && <p className="text-sm font-semibold text-warning-foreground">{labels.incomplete}</p>}
 
       {!hero ? (
-        <div className="flex min-h-[280px] flex-col items-center justify-center space-y-3 rounded-2xl bg-card p-6 text-center card-elevated sm:min-h-[320px]">
+        <div
+          key={`empty-${viewKey}`}
+          className={cn(
+            "flex min-h-[280px] flex-col items-center justify-center space-y-3 rounded-2xl bg-card p-6 text-center card-elevated sm:min-h-[320px]",
+            interacted && "lens-enter",
+          )}
+        >
           <p className="font-semibold text-foreground">{emptyMessage}</p>
           <button
             type="button"
@@ -248,11 +288,17 @@ export function HomeRanking({
           </button>
         </div>
       ) : (
-        <div className={cn("grid min-w-0 gap-4 transition-opacity duration-150 lg:grid-cols-12 lg:items-start", waiting && "pointer-events-none opacity-60")}>
+        <div
+          key={viewKey}
+          className={cn("grid min-w-0 gap-4 transition-opacity duration-150 lg:grid-cols-12 lg:items-start", waiting && "pointer-events-none opacity-60")}
+        >
           {/* #1 Focal Hero Card */}
           <article
             data-point={hero.id}
-            className="group relative min-w-0 rounded-[20px] bg-primary p-3.5 text-primary-foreground shadow-md card-press sm:p-5 lg:col-span-7"
+            className={cn(
+              "group relative min-w-0 rounded-[20px] bg-primary p-3.5 text-primary-foreground shadow-md card-press sm:p-5 lg:col-span-7",
+              interacted && !waiting && "lens-enter",
+            )}
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-sun px-3 py-1 text-xs font-bold text-sun-foreground">
@@ -345,7 +391,7 @@ export function HomeRanking({
 
           {/* #2–#5 Ranked Stack */}
           {rest.length > 0 && (
-            <div className="min-w-0 space-y-2 lg:col-span-5">
+            <div className={cn("min-w-0 space-y-2 lg:col-span-5", interacted && !waiting && "lens-enter-stagger")}>
               <h2 className="text-sm font-bold text-muted-foreground">{nearby ? labels.ux.sortDistance : labels.alsoGreat}</h2>
               <ol className="space-y-2.5">
                 {rest.map((r, idx) => (

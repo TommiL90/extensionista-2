@@ -21,7 +21,7 @@ function Pin({ p, active }: { p: ExplorerPoint; active: boolean }) {
     return (
       <span
         className={cn(
-          "font-display flex size-8 items-center justify-center rounded-full border-[3px] border-sun bg-primary text-sm text-primary-foreground shadow transition-transform",
+          "font-display flex size-8 items-center justify-center rounded-full border-[3px] border-sun bg-primary text-sm text-primary-foreground shadow transition-transform duration-200 ease-(--ease-out)",
           ring,
         )}
       >
@@ -33,7 +33,7 @@ function Pin({ p, active }: { p: ExplorerPoint; active: boolean }) {
     return (
       <span
         className={cn(
-          "flex size-6 items-center justify-center rounded-full border-[2.5px] border-white bg-propria-solid text-[11px] font-bold text-white shadow transition-transform dark:text-background",
+          "flex size-6 items-center justify-center rounded-full border-[2.5px] border-white bg-propria-solid text-[11px] font-bold text-white shadow transition-transform duration-200 ease-(--ease-out) dark:text-background",
           ring,
         )}
         aria-hidden="true"
@@ -46,7 +46,7 @@ function Pin({ p, active }: { p: ExplorerPoint; active: boolean }) {
     return (
       <span
         className={cn(
-          "flex size-5 rotate-45 items-center justify-center border-[2.5px] border-white bg-impropria-solid shadow transition-transform",
+          "flex size-5 rotate-45 items-center justify-center border-[2.5px] border-white bg-impropria-solid shadow transition-transform duration-200 ease-(--ease-out)",
           ring,
         )}
         aria-hidden="true"
@@ -58,7 +58,7 @@ function Pin({ p, active }: { p: ExplorerPoint; active: boolean }) {
   return (
     <span
       className={cn(
-        "block size-5 rounded-full border-[2.5px] border-dashed border-stale-foreground bg-white shadow transition-transform",
+        "block size-5 rounded-full border-[2.5px] border-dashed border-stale-foreground bg-white shadow transition-transform duration-200 ease-(--ease-out)",
         ring,
       )}
       aria-hidden="true"
@@ -90,6 +90,11 @@ export function BeachMap({
   windFlow?: WindFlow[];
 }) {
   const [selectedId, setSelectedId] = useState<number | null>(initialSelectedId);
+  const [lastSelectedId, setLastSelectedId] = useState<number | null>(initialSelectedId);
+  const selectPoint = (id: number | null) => {
+    setSelectedId(id);
+    if (id != null) setLastSelectedId(id);
+  };
   const [attempt, setAttempt] = useState(0);
   const [showWind, setShowWind] = useState(true);
   const [activeMarker, setActiveMarker] = useState<number | null>(initialSelectedId);
@@ -103,10 +108,14 @@ export function BeachMap({
     () => (selectedId != null ? points.find((p) => p.id === selectedId) ?? null : null),
     [points, selectedId],
   );
+  const displayed = useMemo(
+    () => selected ?? (lastSelectedId != null ? points.find((p) => p.id === lastSelectedId) ?? null : null),
+    [points, selected, lastSelectedId],
+  );
 
   const siblings = useMemo(
-    () => (selected ? points.filter((p) => p.beachId === selected.beachId) : []),
-    [points, selected],
+    () => (displayed ? points.filter((p) => p.beachId === displayed.beachId) : []),
+    [points, displayed],
   );
 
   const initialCenter: [number, number] = useMemo(() => {
@@ -135,7 +144,7 @@ export function BeachMap({
 
   const closeCard = () => {
     if (!selected) return;
-    setSelectedId(null);
+    selectPoint(null);
     focusMarker(selected.id);
   };
 
@@ -173,7 +182,7 @@ export function BeachMap({
         }
       }}
       onFocusCapture={(event) => {
-        if (selected && !event.target.closest("[data-selected-card]")) setSelectedId(null);
+        if (selected && !event.target.closest("[data-selected-card]")) selectPoint(null);
       }}
     >
       <p id={helpId} className="sr-only">{ux.mapKeyboard}</p>
@@ -190,7 +199,7 @@ export function BeachMap({
             latitude={p.lat}
             onClick={(e) => {
               e.stopPropagation();
-              setSelectedId(p.id);
+              selectPoint(p.id);
             }}
           >
             <MarkerContent>
@@ -213,7 +222,7 @@ export function BeachMap({
                 onKeyDown={(e) => onMarkerKey(e, p.id)}
                 onClick={(e) => {
                   e.stopPropagation();
-                  setSelectedId(p.id);
+                  selectPoint(p.id);
                 }}
                 aria-label={[
                   p.rank && fill(labels.ranking.overall, { n: p.rank }),
@@ -259,35 +268,38 @@ export function BeachMap({
       )}
 
       {/* Interactive Bottom Peek Card */}
-      {selected && (
+      {displayed && (
         <div
           role="region"
           data-selected-card
-          aria-label={selected.beach}
-          className="absolute inset-x-2.5 bottom-2.5 z-20 max-h-[min(calc(100%-1.25rem),calc(100dvh-10rem))] scroll-my-20 overflow-y-auto rounded-2xl border bg-card p-3 shadow-xl sm:left-auto sm:right-3 sm:w-96"
+          data-state={open ? "open" : "closed"}
+          inert={!open || undefined}
+          aria-label={displayed.beach}
+          className="map-peek-card absolute inset-x-2.5 bottom-2.5 z-20 max-h-[min(calc(100%-1.25rem),calc(100dvh-10rem))] scroll-my-20 overflow-y-auto rounded-2xl border bg-card p-3 shadow-xl sm:left-auto sm:right-3 sm:w-96"
         >
+          <div key={displayed.id} className="lens-enter">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-1.5">
-                <StatusBadge condition={selected.condition} label={labels.statusShort[selected.condition]} size="sm" />
-                {selected.score != null && selected.condition === "PROPRIA" && (
+                <StatusBadge condition={displayed.condition} label={labels.statusShort[displayed.condition]} size="sm" />
+                {displayed.score != null && displayed.condition === "PROPRIA" && (
                   <span className="font-display rounded-full bg-secondary px-2 py-0.5 text-xs text-secondary-foreground tabular-nums">
-                    {labels.ranking.comfort} {selected.score}/100
+                    {labels.ranking.comfort} {displayed.score}/100
                   </span>
                 )}
               </div>
               <h2 className="mt-1 text-base font-extrabold leading-snug break-words text-foreground">
-                {selected.beach}
+                {displayed.beach}
               </h2>
               <p className="break-words text-xs text-muted-foreground">
-                {labels.point} {selected.id} · {labels.zones[selected.zone]}
-                {" · " + labels.collection + ": " + (selected.collectionLabel ?? labels.notAvailable)}
+                {labels.point} {displayed.id} · {labels.zones[displayed.zone]}
+                {" · " + labels.collection + ": " + (displayed.collectionLabel ?? labels.notAvailable)}
               </p>
-              {selected.coverage && <p className="mt-1 text-xs font-semibold">{selected.coverage}</p>}
-              {selected.reference && (
-                <p className="mt-0.5 break-words text-xs text-muted-foreground">{selected.reference}</p>
+              {displayed.coverage && <p className="mt-1 text-xs font-semibold">{displayed.coverage}</p>}
+              {displayed.reference && (
+                <p className="mt-0.5 break-words text-xs text-muted-foreground">{displayed.reference}</p>
               )}
-              {userLocation && <p className="mt-0.5 text-xs font-semibold text-foreground">{fill(ux.distance, { d: formatDistance(distanceKm(userLocation, selected), locale) })}</p>}
+              {userLocation && <p className="mt-0.5 text-xs font-semibold text-foreground">{fill(ux.distance, { d: formatDistance(distanceKm(userLocation, displayed), locale) })}</p>}
             </div>
 
             <button
@@ -295,13 +307,13 @@ export function BeachMap({
               ref={closeRef}
               onClick={closeCard}
               aria-label={ux.close}
-              className="-mr-1 -mt-1 inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-accent hover:text-foreground"
+              className="-mr-1 -mt-1 inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground tap-press"
             >
               <X className="size-4" aria-hidden="true" />
             </button>
           </div>
 
-          {selected.conditions && <div className="mt-3 text-foreground"><Conditions c={selected.conditions} /></div>}
+          {displayed.conditions && <div className="mt-3 text-foreground"><Conditions c={displayed.conditions} /></div>}
 
           {siblings.length > 1 && (
             <div className="mt-2 flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
@@ -309,12 +321,12 @@ export function BeachMap({
                 <button
                   key={sib.id}
                   type="button"
-                  aria-pressed={sib.id === selected.id}
+                  aria-pressed={sib.id === displayed.id}
                   aria-label={labels.point + " " + sib.id + " · " + labels.statusShort[sib.condition]}
-                  onClick={() => setSelectedId(sib.id)}
+                  onClick={() => selectPoint(sib.id)}
                   className={cn(
-                    "inline-flex min-h-11 min-w-11 shrink-0 justify-center items-center gap-1 rounded-full border px-2 text-xs font-semibold",
-                    sib.id === selected.id ? "border-primary bg-secondary text-secondary-foreground" : "border-border bg-background",
+                    "inline-flex min-h-11 min-w-11 shrink-0 justify-center items-center gap-1 rounded-full border px-2 text-xs font-semibold transition-colors tap-press",
+                    sib.id === displayed.id ? "border-primary bg-secondary text-secondary-foreground" : "border-border bg-background",
                   )}
                 >
                   <ShorelineBead condition={sib.condition} size="xs" />
@@ -326,7 +338,7 @@ export function BeachMap({
 
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <Link
-              href={"/pontos/" + selected.id}
+              href={"/pontos/" + displayed.id}
               locale={locale}
               className="inline-flex min-h-11 flex-1 items-center justify-center gap-1 rounded-xl bg-primary px-3 text-sm font-semibold text-primary-foreground tap-press"
             >
@@ -334,7 +346,7 @@ export function BeachMap({
               <ChevronRight className="size-4" aria-hidden="true" />
             </Link>
             <a
-              href={wazeUrl(selected.lat, selected.lng)}
+              href={wazeUrl(displayed.lat, displayed.lng)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center justify-center gap-1 rounded-xl border bg-secondary px-3 text-xs font-semibold text-secondary-foreground tap-press"
@@ -343,13 +355,14 @@ export function BeachMap({
               Waze
             </a>
             <a
-              href={gmapsUrl(selected.lat, selected.lng)}
+              href={gmapsUrl(displayed.lat, displayed.lng)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center justify-center rounded-xl border bg-card px-3 text-xs font-semibold text-foreground tap-press"
             >
               Maps
             </a>
+          </div>
           </div>
         </div>
       )}

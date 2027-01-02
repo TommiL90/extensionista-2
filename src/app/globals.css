@@ -196,18 +196,116 @@
   .group:hover .editorial-zoom { transform: scale(1.02); }
   .hover-lift:hover { transform: scale(1.03); }
 }
+
+/* Acordeões <details> nativos: abertura 220ms e fechamento 170ms mais rápido, 100% interrompíveis */
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    overflow: clip;
+    block-size: 0;
+    opacity: 0;
+    transition:
+      block-size 170ms var(--ease-out),
+      opacity 150ms var(--ease-out),
+      content-visibility 170ms var(--ease-out) allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+    transition:
+      block-size 220ms var(--ease-out),
+      opacity 200ms var(--ease-out),
+      content-visibility 220ms var(--ease-out) allow-discrete;
+  }
+}
+
+/* Entrada suave ao trocar de filtro/aba (compositor GPU: opacity + transform, zero CLS) */
+.lens-enter {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
+  @starting-style {
+    opacity: 0;
+    transform: translateY(6px) scale(0.99);
+  }
+}
+.lens-enter-stagger {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 200ms var(--ease-out) 35ms,
+    transform 200ms var(--ease-out) 35ms;
+  @starting-style {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Cartão inferior do mapa (Bottom Peek Sheet): entrada --ease-drawer e saída simétrica mais rápida com visibility diferida */
+.map-peek-card {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  transition:
+    transform 240ms var(--ease-drawer),
+    opacity 200ms var(--ease-out),
+    visibility 0ms linear 0ms;
+  @starting-style {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+.map-peek-card[data-state="closed"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(16px) scale(0.98);
+  transition:
+    transform 180ms var(--ease-out),
+    opacity 150ms var(--ease-out),
+    visibility 0ms linear 180ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation: none !important;
     scroll-behavior: auto !important;
-    transition-duration: 120ms;
   }
   .tap-press, .tap-press:active,
   .card-press, .card-press:has(.card-link:active),
   .editorial-zoom, .hover-lift, .hover-lift:hover {
     transition: none;
     transform: none;
+  }
+  details::details-content,
+  details[open]::details-content {
+    transition: opacity 120ms ease, content-visibility 120ms ease allow-discrete;
+  }
+  .lens-enter,
+  .lens-enter-stagger {
+    transform: none;
+    transition: opacity 120ms ease;
+    @starting-style {
+      opacity: 0;
+      transform: none;
+    }
+  }
+  .map-peek-card {
+    transform: none;
+    transition: opacity 140ms ease, visibility 0ms linear 0ms;
+    @starting-style {
+      opacity: 0;
+      transform: none;
+    }
+  }
+  .map-peek-card[data-state="closed"] {
+    transform: none;
+    transition: opacity 120ms ease, visibility 0ms linear 120ms;
   }
 }
 

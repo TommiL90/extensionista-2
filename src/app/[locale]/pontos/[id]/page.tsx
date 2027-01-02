@@ -648,7 +648,7 @@ export default async function PointPage({ params }: P) {
                               {dayScore}
                             </span>
                           )}
-                          <ChevronDown className="size-4 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
+                          <ChevronDown className="size-4 text-muted-foreground transition-transform duration-200 ease-(--ease-out) group-open:rotate-180" aria-hidden="true" />
                         </span>
                         {storm && (
                           <span className="col-span-full flex items-start gap-1.5 rounded-lg bg-warning p-2 font-bold text-warning-foreground">

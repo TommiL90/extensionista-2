@@ -1,4 +1,4 @@
-import { BookOpen, TriangleAlert } from "lucide-react";
+import { BookOpen, ChevronDown, TriangleAlert } from "lucide-react";
 import { ArrowUp, Thermometer, Waves, Wind } from "./sprite-icons";
 import { Link } from "@/i18n/navigation";
 import type { ConditionsView } from "@/lib/conditions";
@@ -56,8 +56,11 @@ export function Conditions({ c, variant = "compact", dark = false }: { c: Condit
 
 export function HowToRead({ t, locale }: { t: TouristMessages; locale: Locale }) {
   return (
-    <details className="rounded-xl border bg-card px-3 text-sm">
-      <summary className="min-h-11 cursor-pointer py-3 font-semibold">{t.how}</summary>
+    <details className="group rounded-xl border bg-card px-3 text-sm">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 py-3 font-semibold [&::-webkit-details-marker]:hidden">
+        <span>{t.how}</span>
+        <ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 ease-(--ease-out) group-open:rotate-180" aria-hidden="true" />
+      </summary>
       <div className="space-y-1 pb-3 text-muted-foreground">
         <p>{t.howText}</p>
         <p>{t.arrowNote}</p>
@@ -76,9 +79,12 @@ export function WindMapLegend({ t, locale }: { t: TouristMessages; locale: Local
         <ArrowUp className="mt-0.5 size-4 shrink-0 rotate-90 text-primary" aria-hidden="true" />
         <span>{t.mapLegend}</span>
       </p>
-      <details>
-        <summary className="min-h-11 cursor-pointer py-3 font-semibold text-primary">{t.mapTitle}</summary>
-        <p className="pb-1 text-muted-foreground">{t.mapExplain}</p>
+      <details className="group">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 py-2.5 font-semibold text-primary [&::-webkit-details-marker]:hidden">
+          <span>{t.mapTitle}</span>
+          <ChevronDown className="size-4 shrink-0 transition-transform duration-200 ease-(--ease-out) group-open:rotate-180" aria-hidden="true" />
+        </summary>
+        <p className="pb-1.5 text-muted-foreground">{t.mapExplain}</p>
       </details>
       <Link href={"/blog/" + GUIDE.wind} locale={locale} className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-primary underline">
         <BookOpen className="size-4" aria-hidden="true" />{t.windGuide}
