@@ -29,7 +29,7 @@ export function Conditions({ c, variant = "compact", dark = false }: { c: Condit
       {c.rainDetail && <p className="text-sm tabular-nums">{c.rainDetail}</p>}
       <dl className="flex flex-wrap gap-1.5">
         {items.map(({ key, Icon, label, value }) => (
-          <div key={key} className={cn("inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold tabular-nums", dark ? "bg-white/15 text-primary-foreground" : "bg-secondary text-secondary-foreground")}>
+          <div key={key} className={cn("inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold tabular-nums", dark ? "bg-primary-foreground/15 text-primary-foreground" : "bg-secondary text-secondary-foreground")}>
             <dt className="inline-flex items-center gap-1"><Icon className="size-3.5 shrink-0" aria-hidden="true" />{label}</dt>
             <dd>{value}</dd>
           </div>

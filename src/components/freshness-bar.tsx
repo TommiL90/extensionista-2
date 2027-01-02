@@ -8,7 +8,7 @@ export function FreshnessBar({ locale, m }: { locale: Locale; m: Messages }) {
   const col = collectionRangeText(m, lang);
   return (
     <div className="space-y-2">
-      <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
+      <p className="text-xs leading-snug text-muted-foreground sm:text-sm sm:leading-relaxed">
         <Clock className="mr-1.5 inline size-3.5 align-[-2px]" aria-hidden="true" />
         {fmt(m.freshness, { date: col, time: formatDateTime(weather.fetched_at, lang) })}
         {" · "}

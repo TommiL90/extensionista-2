@@ -120,4 +120,11 @@ describe("dados enviados ao cliente", () => {
     }
     expect(JSON.stringify([points, top])).not.toContain("e_coli_raw");
   });
+  it("normaliza espaços duplos nos nomes e referências dos pontos", async () => {
+    const points = await getPoints().json();
+    for (const p of points.points) {
+      expect(p.beach_name).not.toMatch(/\s{2,}/);
+      expect(p.reference).not.toMatch(/\s{2,}/);
+    }
+  });
 });

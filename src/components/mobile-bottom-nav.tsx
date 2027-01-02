@@ -29,7 +29,7 @@ export function MobileBottomNav({
     <nav
       aria-label={labels.navigation}
       data-mobile-nav
-      className="fixed inset-x-0 bottom-0 z-40 border-t bg-card/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)] lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t bg-card/95 backdrop-blur-md pb-[env(safe-area-inset-bottom,0px)] lg:hidden"
     >
       <ul className="mx-auto grid h-16 max-w-md grid-cols-3">
         {items.map(({ href, label, active, Icon }) => (

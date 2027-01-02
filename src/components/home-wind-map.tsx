@@ -69,7 +69,7 @@ export function HomeWindMap(props: { locale: Locale; windFlow: WindFlow[]; showL
             setVisible(true);
             if (failed) retry();
           }}
-          className="flex size-full items-center justify-center rounded-2xl border bg-muted text-sm font-semibold text-foreground"
+          className="flex size-full items-center justify-center rounded-2xl border bg-muted text-sm font-semibold text-foreground transition-colors hover:bg-accent tap-press"
         >
           {props.showLabel}
         </button>

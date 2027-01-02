@@ -35,7 +35,7 @@ function StreetPin({
         )}
         aria-hidden="true"
       >
-        <span className={cn("-rotate-45 font-bold text-white", active ? "text-xs" : "text-[9px]")}>✕</span>
+        <span className={cn("-rotate-45 font-bold text-white dark:text-background", active ? "text-xs" : "text-[9px]")}>✕</span>
       </span>
     );
   }
@@ -53,7 +53,7 @@ function StreetPin({
   return (
     <span
       className={cn(
-        "flex items-center justify-center rounded-full border-[2.5px] border-white bg-propria-solid font-bold text-white shadow-md",
+        "flex items-center justify-center rounded-full border-[2.5px] border-white bg-propria-solid font-bold text-white shadow-md dark:text-background",
         active ? "size-8 ring-4 ring-sun text-xs" : "size-5 text-[10px] opacity-85",
       )}
       aria-hidden="true"

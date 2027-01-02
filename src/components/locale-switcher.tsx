@@ -21,7 +21,7 @@ export function LocaleSwitcher({ locale, label, compact = true }: { locale: Loca
         <ChevronDown className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
         <select
           aria-label={label}
-          className="peer absolute -inset-px h-[calc(100%+2px)] w-[calc(100%+2px)] cursor-pointer opacity-0"
+          className="peer absolute -inset-px h-[calc(100%+2px)] w-[calc(100%+2px)] cursor-pointer text-base opacity-0"
           value={locale}
           onChange={(e) => onChange(e.target.value as Locale)}
         >
@@ -41,7 +41,7 @@ export function LocaleSwitcher({ locale, label, compact = true }: { locale: Loca
       <span className="sr-only">{label}</span>
       <select
         aria-label={label}
-        className="min-h-11 cursor-pointer appearance-none rounded-md bg-transparent pr-1 font-semibold"
+        className="min-h-11 cursor-pointer appearance-none rounded-md bg-transparent pr-1 text-base font-semibold"
         value={locale}
         onChange={(e) => onChange(e.target.value as Locale)}
       >

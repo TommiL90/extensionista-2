@@ -98,7 +98,7 @@ export function ComfortBar({
     { key: "temp", weight: 7 },
     { key: "sky", weight: 3 },
   ];
-  const track = variant === "on-dark" ? "bg-white/20" : "bg-muted";
+  const track = variant === "on-dark" ? "bg-primary-foreground/20" : "bg-muted";
   const fill = variant === "on-dark" ? "bg-sun" : "bg-primary";
   const h = size === "md" ? "h-2" : "h-1.5";
 

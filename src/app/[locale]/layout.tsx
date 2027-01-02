@@ -16,7 +16,13 @@ import "../globals.css";
 
 export const generateStaticParams = generateLocaleParams;
 export const dynamicParams = false;
-export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#0A5C7D" }, { media: "(prefers-color-scheme: dark)", color: "#07161F" }] };
+export const viewport: Viewport = {
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FBF8F2" },
+    { media: "(prefers-color-scheme: dark)", color: "#07161F" },
+  ],
+};
 
 const verification = siteVerification(process.env.GOOGLE_SITE_VERIFICATION, process.env.BING_SITE_VERIFICATION);
 export const metadata: Metadata = verification ? { verification } : {};
@@ -32,7 +38,7 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
         <SvgSprite />
         <NextIntlClientProvider locale={locale} messages={{}}>
           <SiteHeader locale={locale} m={m} />
-          <main id="conteudo" className="mx-auto max-w-6xl px-4 pb-6 pt-3 sm:py-6">{children}</main>
+          <main id="conteudo" className="mx-auto max-w-6xl px-4 pb-6 pt-2 sm:py-6">{children}</main>
           <SiteFooter locale={locale} m={m} />
           <MobileBottomNav
             locale={locale}

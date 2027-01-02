@@ -98,14 +98,24 @@ export function HomeRanking({
     };
   }, [eligibleProp, loadedEligible, needsEligible, locale]);
 
-  // Não misturar o ranking geral com os resultados de um filtro ainda em carregamento.
+  // Mantém os cartões anteriores visíveis (com aria-busy + opacidade reduzida) enquanto o filtro carrega,
+  // evitando o colapso de layout (~520px → 24px) sem rotular o Top 5 geral como resultado do filtro.
   const waiting = needsEligible && !eligible && !loadFailed;
+  const showingFiltered = needsEligible && !waiting;
 
   const items = useMemo(() => {
-    if (!eligible) return needsEligible ? [] : top5;
+    if (!eligible) return loadFailed && needsEligible ? [] : top5;
     if (nearby && geo.coords) return nearestSuitable(eligible, geo.coords, 5);
     return pickTop5ForLens(top5, eligible, lens);
-  }, [top5, eligible, lens, nearby, geo.coords, needsEligible]);
+  }, [top5, eligible, lens, nearby, geo.coords, loadFailed, needsEligible]);
+
+  const warmDeferred = () => {
+    if (!eligibleProp && !loadedEligible) {
+      loadHomeDeferred(locale)
+        .then((d) => setLoadedEligible(d.eligible))
+        .catch(() => {});
+    }
+  };
 
   const chooseLens = (next: LensKey) => {
     setLoadFailed(false);
@@ -130,7 +140,7 @@ export function HomeRanking({
   const toggleLens = (key: SportKey | Zone) => chooseLens(isActive(key) ? "all" : key);
   const chip = (active: boolean, outlined = false) =>
     cn(
-      "inline-flex min-h-11 min-w-11 flex-auto items-center justify-center gap-1.5 rounded-full border px-2 py-1 text-sm font-semibold leading-tight transition-colors tap-press sm:px-3.5 lg:flex-none",
+      "inline-flex min-h-11 min-w-11 flex-auto items-center justify-center gap-1 rounded-full border px-2 py-1 text-[13px] font-semibold leading-tight transition-colors tap-press sm:gap-1.5 sm:px-3.5 sm:text-sm lg:flex-none",
       active
         ? "border-primary bg-primary text-primary-foreground"
         : outlined ? "border-border bg-card text-foreground hover:bg-accent" : "border-transparent text-foreground hover:bg-secondary",
@@ -141,17 +151,28 @@ export function HomeRanking({
   const rest = items.slice(1);
   const sport = sports.find(({ key }) => isActive(key));
   const region = regions.find(isActive);
-  const activeLensLabel = nearby ? labels.ux.nearTitle
-    : sport ? labels.sports[sport.key].split("/")[0]
-    : region ? labels.zones[region]
-    : labels.bestToday;
+  const activeLensLabel = !showingFiltered
+    ? labels.bestToday
+    : nearby
+      ? labels.ux.nearTitle
+      : sport
+        ? labels.sports[sport.key].split("/")[0]
+        : region
+          ? labels.zones[region]
+          : labels.bestToday;
 
   const heroRank = top5.findIndex((point) => point.id === hero?.id) + 1;
   const emptyMessage = waiting ? t.loading : !eligible && loadFailed && needsEligible ? t.loadError : labels.noLensResults;
 
   return (
-    <div className="min-w-0 space-y-3" aria-busy={waiting || undefined}>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 py-0.5" role="group" aria-label={labels.ux.filters}>
+    <div className="min-w-0 space-y-2 sm:space-y-3" aria-busy={waiting || undefined}>
+      <div
+        className="flex flex-wrap items-center gap-x-2 gap-y-1 sm:gap-x-3 sm:gap-y-1.5"
+        role="group"
+        aria-label={labels.ux.filters}
+        onPointerEnter={warmDeferred}
+        onFocus={warmDeferred}
+      >
         <div className="flex flex-auto gap-1 rounded-full bg-secondary lg:flex-none">
           <button type="button" aria-pressed={isActive("all")} onClick={() => chooseLens("all")} className={chip(isActive("all"))}>
             <ListOrdered className="size-4 shrink-0" aria-hidden="true" />
@@ -201,11 +222,13 @@ export function HomeRanking({
       </div>
 
       <p className="sr-only" role="status" aria-atomic="true">
-        {hero ? [activeLensLabel, items.length, hero.beach].join(" · ") : emptyMessage}
+        {waiting ? t.loading : hero ? [activeLensLabel, items.length, hero.beach].join(" · ") : emptyMessage}
       </p>
-      {hero && (sport || nearby) && <p className="text-sm text-muted-foreground">{sport ? t.sportOrder : t.distanceOrder}</p>}
+      {needsEligible && hero && (sport || nearby) && (
+        <p className="text-xs leading-snug text-muted-foreground sm:text-sm">{sport ? t.sportOrder : t.distanceOrder}</p>
+      )}
       {hero && items.every((item) => item.conditions?.rainy) && (
-        <p className="rounded-xl bg-warning px-3 py-2 text-sm font-semibold text-warning-foreground">{t.rainDay}</p>
+        <p className="rounded-xl bg-warning px-3 py-1.5 text-xs font-semibold leading-snug text-warning-foreground sm:py-2 sm:text-sm">{t.rainDay}</p>
       )}
       <p role="status" className={cn("text-xs text-muted-foreground", !(geo.state === "error" || nearby) && "sr-only")}>
         {geo.state === "error" ? labels.ux.locationDenied : nearby ? labels.locationNote : ""}
@@ -213,8 +236,8 @@ export function HomeRanking({
 
       {incomplete && !nearby && lens === "all" && <p className="text-sm font-semibold text-warning-foreground">{labels.incomplete}</p>}
 
-      {waiting ? <p>{t.loading}</p> : !hero ? (
-        <div className="rounded-2xl bg-card p-6 text-center card-elevated space-y-3">
+      {!hero ? (
+        <div className="flex min-h-[280px] flex-col items-center justify-center space-y-3 rounded-2xl bg-card p-6 text-center card-elevated sm:min-h-[320px]">
           <p className="font-semibold text-foreground">{emptyMessage}</p>
           <button
             type="button"
@@ -225,17 +248,17 @@ export function HomeRanking({
           </button>
         </div>
       ) : (
-        <div className="grid min-w-0 gap-4 lg:grid-cols-12 lg:items-start">
+        <div className={cn("grid min-w-0 gap-4 transition-opacity duration-150 lg:grid-cols-12 lg:items-start", waiting && "pointer-events-none opacity-60")}>
           {/* #1 Focal Hero Card */}
           <article
             data-point={hero.id}
-            className="group relative min-w-0 rounded-[20px] bg-primary p-4 text-primary-foreground shadow-md tap-press sm:p-5 lg:col-span-7"
+            className="group relative min-w-0 rounded-[20px] bg-primary p-3.5 text-primary-foreground shadow-md card-press sm:p-5 lg:col-span-7"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-sun px-3 py-1 text-xs font-bold text-sun-foreground">
                 <span className="font-display text-sm">#1</span>
                 <span>{activeLensLabel}</span>
-                {needsEligible && heroRank > 0 && <span>· {fill(t.overall, { n: heroRank })}</span>}
+                {showingFiltered && heroRank > 0 && <span>· {fill(t.overall, { n: heroRank })}</span>}
               </span>
               <div className="flex flex-wrap items-center gap-1.5">
                 <StatusBadge condition={hero.condition} label={labels.statusShort[hero.condition]} size="sm" />
@@ -243,11 +266,11 @@ export function HomeRanking({
               </div>
             </div>
 
-            <p className="mt-2 text-sm tabular-nums">
+            <p className="mt-1.5 text-xs tabular-nums sm:mt-2 sm:text-sm">
               {labels.collection}: {hero.collectionLabel ?? labels.notAvailable}
               {hero.coverage && " · " + hero.coverage}
             </p>
-            <div className="mt-3.5 flex items-start justify-between gap-3">
+            <div className="mt-2.5 flex items-start justify-between gap-3 sm:mt-3.5">
               <div className="min-w-0 flex-1 space-y-1">
                 <h2 className="text-xl font-extrabold leading-tight tracking-tight sm:text-2xl">
                   <Link href={"/pontos/" + hero.id} locale={locale} className="card-link card-link-on-dark after:absolute after:inset-0">
@@ -268,7 +291,7 @@ export function HomeRanking({
                   href={`/praias?view=map&point=${hero.id}`}
                   locale={locale}
                   aria-label={labels.mapPinAria.replace("{beach}", hero.beach)}
-                  className="relative z-10 block shrink-0 rounded-xl transition-transform hover:scale-[1.03]"
+                  className="hover-lift relative z-10 block shrink-0 rounded-xl tap-press"
                 >
                   <IslandMiniMap
                     variant="on-dark"
@@ -281,25 +304,25 @@ export function HomeRanking({
             </div>
 
             {hero.score != null && (
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-white/25 pt-3">
-                <span className="font-semibold">{labels.score}</span>
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-primary-foreground/20 pt-2 sm:mt-3 sm:pt-3">
+                <span className="text-sm font-semibold sm:text-base">{labels.score}</span>
                 <span className="font-display text-2xl">{hero.score}<span className="font-sans text-sm">/100</span></span>
               </div>
             )}
-            {!needsEligible && advantage && <p className="mt-1 text-sm">{advantage}</p>}
-            {hero.conditions && <div className="mt-3.5"><Conditions c={hero.conditions} dark /></div>}
+            {!needsEligible && advantage && <p className="mt-1 text-xs leading-snug sm:text-sm">{advantage}</p>}
+            {hero.conditions && <div className="mt-2 sm:mt-3.5"><Conditions c={hero.conditions} dark /></div>}
             {hero.sports.length > 0 && (
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {hero.sports.slice(0, 2).map((sp) => (
-                  <span key={sp} className="rounded-full bg-white/15 px-2 py-0.5 text-[11px] font-bold">
+                  <span key={sp} className="rounded-full bg-primary-foreground/15 px-2 py-0.5 text-[11px] font-bold text-primary-foreground">
                     {labels.sports[sp].split("/")[0]}
                   </span>
                 ))}
               </div>
             )}
 
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-t border-white/15 pt-2.5 text-xs">
-              <Link href={"/pontos/" + hero.id + "#why"} locale={locale} className="focus-on-dark relative z-10 inline-flex min-h-11 items-center text-sm font-bold underline underline-offset-2">
+            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-t border-primary-foreground/15 pt-2 text-xs sm:mt-3 sm:pt-2.5">
+              <Link href={"/pontos/" + hero.id + "#why"} locale={locale} className="focus-on-dark relative z-10 inline-flex min-h-11 items-center text-sm font-bold underline underline-offset-2 tap-press">
                 {fill(t.whyScore, { n: hero.score ?? 0 })}
               </Link>
               <div className="flex shrink-0 items-center gap-3">
@@ -307,7 +330,7 @@ export function HomeRanking({
                   href={gmapsUrl(hero.lat, hero.lng)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="focus-on-dark relative z-10 inline-flex min-h-11 items-center gap-1 rounded-full bg-white/15 px-3 font-semibold text-white hover:bg-white/25"
+                  className="focus-on-dark relative z-10 inline-flex min-h-11 items-center gap-1 rounded-full border border-primary-foreground/20 bg-primary-foreground/15 px-3 font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/20 tap-press"
                 >
                   <Navigation className="size-3.5" aria-hidden="true" />
                   {labels.routesShort}
@@ -329,13 +352,13 @@ export function HomeRanking({
                   <li
                     key={r.id}
                     data-point={r.id}
-                    className="group relative flex min-w-0 flex-wrap items-center gap-3 rounded-2xl bg-card p-3 card-elevated tap-press"
+                    className="group relative flex min-w-0 flex-wrap items-center gap-3 rounded-2xl bg-card p-3 card-elevated card-press"
                   >
                     <Link
                       href={`/praias?view=map&point=${r.id}`}
                       locale={locale}
                       aria-label={labels.mapPinAria.replace("{beach}", r.beach)}
-                      className="relative z-10 block shrink-0 rounded-xl transition-transform hover:scale-[1.03]"
+                      className="hover-lift relative z-10 block shrink-0 rounded-xl tap-press"
                     >
                       <IslandMiniMap
                         label={labels.mapPinAria.replace("{beach}", r.beach)}

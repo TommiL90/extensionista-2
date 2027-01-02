@@ -21,7 +21,7 @@ function Pin({ p, active }: { p: ExplorerPoint; active: boolean }) {
     return (
       <span
         className={cn(
-          "font-display flex size-8 items-center justify-center rounded-full border-[3px] border-sun bg-primary text-sm text-white shadow transition-transform",
+          "font-display flex size-8 items-center justify-center rounded-full border-[3px] border-sun bg-primary text-sm text-primary-foreground shadow transition-transform",
           ring,
         )}
       >
@@ -33,7 +33,7 @@ function Pin({ p, active }: { p: ExplorerPoint; active: boolean }) {
     return (
       <span
         className={cn(
-          "flex size-6 items-center justify-center rounded-full border-[2.5px] border-white bg-propria-solid text-[11px] font-bold text-white shadow transition-transform",
+          "flex size-6 items-center justify-center rounded-full border-[2.5px] border-white bg-propria-solid text-[11px] font-bold text-white shadow transition-transform dark:text-background",
           ring,
         )}
         aria-hidden="true"
@@ -51,7 +51,7 @@ function Pin({ p, active }: { p: ExplorerPoint; active: boolean }) {
         )}
         aria-hidden="true"
       >
-        <span className="-rotate-45 text-[10px] font-bold text-white">✕</span>
+        <span className="-rotate-45 text-[10px] font-bold text-white dark:text-background">✕</span>
       </span>
     );
   }

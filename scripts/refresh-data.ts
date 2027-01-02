@@ -70,9 +70,11 @@ async function refreshIma(): Promise<void> {
     const m = byNumber.get(n)!;
     const lat = Number(m.LATITUDE), lon = Number(m.LONGITUDE);
     if (!(lat < -27.35 && lat > -27.85 && lon < -48.35 && lon > -48.65)) throw new Error("Ponto " + n + " fora de Florianópolis");
+    const beachName = m.BALNEARIO.trim().replace(/\s+/g, " ");
+    const reference = m.LOCALIZACAO.trim().replace(/\s+/g, " ");
     points.push({
-      point_id: n, beach_id: slugify(m.BALNEARIO), beach_name: m.BALNEARIO, reference: m.LOCALIZACAO,
-      municipality: "Florianópolis", zone: zoneForBeach(m.BALNEARIO), latitude: lat, longitude: lon,
+      point_id: n, beach_id: slugify(beachName), beach_name: beachName, reference,
+      municipality: "Florianópolis", zone: zoneForBeach(beachName), latitude: lat, longitude: lon,
       coord_source: "ima_map_payload", coord_precision_m: null, coord_reviewed_at: now.slice(0, 10),
       coord_notes: "Lida do payload JSON do mapa público do IMA (relatorio/mapa). Não é coordenada oficial publicada no PDF.",
     });

@@ -18,14 +18,14 @@ export function SiteHeader({ locale, m }: { locale: Locale; m: Messages }) {
   ] as const;
 
   return (
-    <header className="sticky top-0 z-30 border-b bg-background/95 backdrop-blur-md">
+    <header className="sticky top-0 z-30 border-b bg-background/95 pt-[env(safe-area-inset-top,0px)] backdrop-blur-md">
       <a
         href="#conteudo"
         className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground"
       >
         {m.ux.skip}
       </a>
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 lg:h-16">
+      <div className="mx-auto flex h-12 max-w-6xl items-center justify-between gap-2 px-4 sm:h-14 lg:h-16">
         <Link href="/" locale={locale} className="flex min-h-11 min-w-0 items-center" aria-label="QualPraia">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/logo-b-lockup.svg" alt="QualPraia" width={132} height={35} className="h-7 w-auto max-w-full object-contain sm:h-8 dark:hidden" />

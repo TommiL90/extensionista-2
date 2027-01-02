@@ -73,7 +73,7 @@ export function EditorialCard({
   const sectionLabel = post.kind === "blog" ? m.nav.blog : m.nav.reco;
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl bg-card card-elevated tap-press">
+    <article className="group relative flex flex-col overflow-hidden rounded-2xl bg-card card-elevated card-press">
       <div className="relative aspect-video w-full overflow-hidden bg-muted">
         <Image
           src={post.image.src}
@@ -81,7 +81,7 @@ export function EditorialCard({
           width={post.image.width}
           height={post.image.height}
           sizes={columns === 3 ? CARD_SIZES_3 : CARD_SIZES_2}
-          className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+          className="editorial-zoom size-full object-cover"
         />
         <span className="sr-only">{post.image.credit}</span>
       </div>

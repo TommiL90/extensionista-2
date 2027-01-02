@@ -571,7 +571,7 @@ export function BeachExplorer({
                       onMouseEnter={() => setHover(p.id)}
                       onMouseLeave={() => setHover(null)}
                       className={cn(
-                        "group relative flex min-w-0 flex-wrap items-center gap-3 rounded-2xl bg-card p-3 card-elevated tap-press",
+                        "group relative flex min-w-0 flex-wrap items-center gap-3 rounded-2xl bg-card p-3 card-elevated card-press",
                         hover === p.id && "ring-2 ring-primary/40",
                       )}
                     >
@@ -579,7 +579,7 @@ export function BeachExplorer({
                         type="button"
                         onClick={() => openPointOnMap(p.id)}
                         aria-label={labels.mapPinAria.replace("{beach}", p.beach)}
-                        className="relative z-10 shrink-0 rounded-xl transition-transform hover:scale-[1.03]"
+                        className="hover-lift relative z-10 shrink-0 rounded-xl tap-press"
                       >
                         <IslandMiniMap
                           label={labels.mapPinAria.replace("{beach}", p.beach)}

@@ -112,7 +112,7 @@ export function IslandMiniMap({
     <div
       className={cn(
         "relative shrink-0 overflow-hidden rounded-xl",
-        onDark ? "ring-1 ring-inset ring-white/20" : "ring-1 ring-inset ring-foreground/10",
+        onDark ? "ring-1 ring-inset ring-primary-foreground/20" : "ring-1 ring-inset ring-foreground/10",
         className,
       )}
     >

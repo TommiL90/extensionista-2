@@ -91,20 +91,23 @@ export default async function Home({ params }: LocaleParams) {
         ]}
       />
 
-      {/* Compact Above-the-Fold Masthead + Island Pulse */}
-      <section aria-labelledby="hero" className="space-y-2">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-          <h1 id="hero" className="text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">
-            {m.tagline}
-          </h1>
-          <span className="text-xs font-semibold text-muted-foreground">
-            <time dateTime={rank.date}>{formatDate(rank.date, lang)}</time>
-          </span>
-          <div className="flex flex-wrap items-center gap-1.5 text-xs">
+      {/* Compact Above-the-Fold Masthead + Focal Top 5 */}
+      <div className="space-y-2.5 sm:space-y-4">
+        <section aria-labelledby="hero" className="space-y-1.5 sm:space-y-2">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+            <h1 id="hero" className="text-[22px] font-extrabold leading-tight tracking-tight sm:text-3xl">
+              {m.tagline}
+            </h1>
+            <span className="text-xs font-semibold text-muted-foreground tabular-nums">
+              <time dateTime={rank.date}>{formatDate(rank.date, lang)}</time>
+            </span>
+          </div>
+
+          <div className="inline-flex max-w-full flex-wrap items-center gap-px overflow-hidden rounded-2xl bg-border/60 text-xs card-elevated sm:rounded-full">
             <Link
               href="/praias?status=PROPRIA"
               locale={locale}
-              className="inline-flex min-h-11 items-center gap-1 rounded-full bg-card px-2.5 py-1 font-semibold text-propria-foreground tabular-nums card-elevated hover:bg-accent"
+              className="inline-flex min-h-11 flex-auto items-center justify-center gap-1 bg-card px-2 py-1 font-semibold text-propria-foreground tabular-nums transition-colors hover:bg-accent active:bg-accent sm:flex-none sm:px-3"
             >
               <ShorelineBead condition="PROPRIA" size="xs" />
               {plural(m.plurals.proper, homeData.counts.propria, locale)}
@@ -112,7 +115,7 @@ export default async function Home({ params }: LocaleParams) {
             <Link
               href="/praias?status=IMPROPRIA"
               locale={locale}
-              className="inline-flex min-h-11 items-center gap-1 rounded-full bg-card px-2.5 py-1 font-semibold text-impropria-foreground tabular-nums card-elevated hover:bg-accent"
+              className="inline-flex min-h-11 flex-auto items-center justify-center gap-1 bg-card px-2 py-1 font-semibold text-impropria-foreground tabular-nums transition-colors hover:bg-accent active:bg-accent sm:flex-none sm:px-3"
             >
               <ShorelineBead condition="IMPROPRIA" size="xs" />
               {plural(m.plurals.improper, homeData.counts.impropria, locale)}
@@ -121,20 +124,19 @@ export default async function Home({ params }: LocaleParams) {
               <Link
                 href="/praias?status=SUSPENSO"
                 locale={locale}
-                className="inline-flex min-h-11 items-center gap-1 rounded-full bg-card px-2.5 py-1 font-semibold text-stale-foreground tabular-nums card-elevated hover:bg-accent"
+                className="inline-flex min-h-11 flex-auto items-center justify-center gap-1 bg-card px-2 py-1 font-semibold text-stale-foreground tabular-nums transition-colors hover:bg-accent active:bg-accent sm:flex-none sm:px-3"
               >
                 <ShorelineBead condition="SUSPENSO" size="xs" />
                 {plural(m.plurals.suspended, homeData.counts.suspenso, locale)}
               </Link>
             )}
           </div>
-        </div>
 
-        <FreshnessBar locale={locale} m={m} />
-      </section>
+          <FreshnessBar locale={locale} m={m} />
+        </section>
 
-      {/* Focal Top 5 with Quick Sport/Zone Lenses */}
-      <section aria-labelledby="top5" className="space-y-3">
+        {/* Focal Top 5 with Quick Sport/Zone Lenses */}
+        <section aria-labelledby="top5" className="space-y-3">
         <h2 id="top5" className="sr-only">
           {m.top5Title}
         </h2>
@@ -168,13 +170,14 @@ export default async function Home({ params }: LocaleParams) {
           }}
         />
         <HowToRead t={m.tourist} locale={locale} />
-        <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
-          {m.grid}{" "}
-          <Link className="inline-flex min-h-11 items-center underline" href="/metodologia" locale={locale}>
-            {m.nav.method}
-          </Link>
-        </p>
-      </section>
+          <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
+            {m.grid}{" "}
+            <Link className="inline-flex min-h-11 items-center underline" href="/metodologia" locale={locale}>
+              {m.nav.method}
+            </Link>
+          </p>
+        </section>
+      </div>
 
       {/* Primary Explore All 85 Points CTA */}
       <section>
@@ -212,7 +215,7 @@ export default async function Home({ params }: LocaleParams) {
         <h2 id="zones-pulse" className="text-lg font-extrabold sm:text-xl">
           {m.zonesTitle}
         </h2>
-        <div className="grid grid-cols-2 divide-x divide-y divide-border/60 overflow-hidden rounded-2xl bg-card card-elevated sm:grid-cols-4 sm:divide-y-0">
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-border/60 card-elevated sm:grid-cols-4">
           {homeData.zones.map((z) => {
             const pPct = z.total ? (z.propria / z.total) * 100 : 0;
             const iPct = z.total ? (z.impropria / z.total) * 100 : 0;
@@ -221,7 +224,7 @@ export default async function Home({ params }: LocaleParams) {
                 key={z.zone}
                 href={"/praias?zone=" + z.zone}
                 locale={locale}
-                className="flex flex-col justify-between gap-2 p-3.5 transition-colors hover:bg-accent/50"
+                className="flex flex-col justify-between gap-2 bg-card p-3.5 transition-colors hover:bg-accent/60 active:bg-accent"
               >
                 <div className="space-y-0.5">
                   <p className="text-sm font-bold text-foreground">{m.zones[z.zone]}</p>
